@@ -68,6 +68,9 @@ of the two datasets and can be used for more confident identifications in imagin
 see https://www.nature.com/articles/s41587-023-01690-2)
 <!-- markdown-link-check-enable -->
 
+To inspect the LC fragment spectrum and its matching image together, follow the
+[LC-MS/MS and ion image workflow](lc-msms-ion-images.md).
+
 ![workflow-image](mzmine_workflows_4_integrative_MALDI.png)
 
 ## Feature filtering

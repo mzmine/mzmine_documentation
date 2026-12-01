@@ -195,6 +195,7 @@ nav:
       - Untargeted LC-IMS-MS workflow: workflows/imsworkflow/ion-mobility-data-processing-workflow.md
       - Untargeted GC-MS workflow: workflows/gcmsworkflow/gcms-workflow.md
       - Untargeted MS imaging workflow: workflows/imagingworkflow/imaging-workflow.md
+      - Match LC-MS/MS features to ion images: workflows/imagingworkflow/lc-msms-ion-images.md
       - Batch processing: workflows/batch_processing/batch-processing.md
       - Library generation: workflows/librarygeneration/library_generation.md
       - SIMSEF: workflows/simsef/simsef_workflow.md
