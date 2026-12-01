@@ -146,8 +146,8 @@ If mzmine was installed (see instructions) correctly, run the code below to star
 /opt/mzmine/bin/mzmine -batch /path/to/batch_file.mzbatch
 ```
 
-For a complete Slurm submission with a saved batch, sample inputs and an output check,
-see [Run and verify an unattended mzmine batch with Slurm](workflows/batch_processing/linux-cluster-batch.md).
+[Run and verify an unattended mzmine batch with Slurm](workflows/batch_processing/linux-cluster-batch.md)
+to try the command-line interface with a saved batch, two sample inputs and an output check.
 
 ## Argument table
 

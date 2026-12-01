@@ -9,8 +9,8 @@ Batch files (XML format) are essentially lists of tasks run by mzmine one after 
 methods available in mzmine can be included in the batch file.
 
 ---
-To submit a saved batch to a Linux cluster and verify its outputs, see
-[Run and verify an unattended mzmine batch with Slurm](linux-cluster-batch.md).
+Use the [Slurm walkthrough](linux-cluster-batch.md) to submit a saved batch to a Linux cluster
+and check the job status and output tables.
 
 ## **How to run batch processing**
 

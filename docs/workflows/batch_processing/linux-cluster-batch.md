@@ -24,11 +24,11 @@ in its column headers.
    | B | [171103_PMA_TK_QC_05-4to5min.mzML](https://raw.githubusercontent.com/mzmine/mzmine/0e95d57af6d7ddcf75cc4fe807c6c85aedc39026/mzmine-community/src/test/resources/rawdatafiles/integration_tests/workshop_dataset/171103_PMA_TK_QC_05-4to5min.mzML) | 4.1 MB |
 
 3. Put the four files in a shared working directory that the login node and compute nodes can
-   read and write. The script needs Bash, Python 3 and a mzmine installation on the compute nodes.
-   Keep the provisioned `.mzuser4` file private and pass its path through `MZMINE_USER_FILE`.
-   The file must provide a valid license on the selected compute node. An offline license is
-   bound to one computer, so constrain a job using that license to the node where it was provisioned.
-   [Install mzmine on Linux](../../install_linux.md) · [Select a CLI user](../../commandline_tool.md#selecting-a-user) · [Offline licensing](../../services/users.md#offline-use)
+   read and write. The script needs Bash, Python 3 and a [Linux installation of mzmine](../../install_linux.md)
+   on the compute nodes. Follow the [CLI user setup](../../commandline_tool.md#selecting-a-user)
+   to provision a `.mzuser4` file with a valid license for the selected compute node. Keep the
+   file private and pass its path through `MZMINE_USER_FILE`. If you use an [offline license](../../services/users.md#offline-use),
+   constrain the job to the node where the license was provisioned.
 
 ## Submit the first job
 
@@ -46,15 +46,16 @@ job_a=$(sbatch --parsable --output="$work/logs/%x-%j.log" \
 printf '%s\n' "$job_a"
 ```
 
-If your site requires an account or partition, supply the corresponding `sbatch` options.
+If your site requires an account or partition, supply the corresponding [`sbatch` options](https://slurm.schedmd.com/sbatch.html).
 The example requests two CPUs, 4 GiB of memory and a ten-minute time limit. Its 2 GiB
-Java heap leaves memory for other parts of the process. mzmine stops after eight minutes
-so it has time to exit before Slurm ends the job.
-[Slurm submission options](https://slurm.schedmd.com/sbatch.html) · [mzmine runtime and exit codes](../../commandline_tool.md#max-runtime)
+Java heap leaves memory for other parts of the process. The script sets the
+[mzmine runtime limit](../../commandline_tool.md#max-runtime) to eight minutes so mzmine
+has time to exit before Slurm ends the job.
 
 ## Check the log and output
 
-A job ID tells you Slurm accepted the submission. Check the queue first and the final record
+A job ID tells you Slurm accepted the submission. Check the queue first, then use
+[`sacct` to read the final job status and exit code](https://slurm.schedmd.com/sacct.html)
 after the job leaves the queue.
 
 ```bash
@@ -69,7 +70,7 @@ The script checks that `results/run-a/features_full_feature_table.csv` contains 
 an *m/z*, a retention time column and the expected input file’s columns. It also checks
 that the table contains feature rows. If mzmine exits with an error or the table fails a
 check, read the job log and correct the reported problem before submitting to a fresh result
-directory. [Slurm job accounting](https://slurm.schedmd.com/sacct.html)
+directory.
 
 ## Repeat with the second input
 
@@ -87,10 +88,11 @@ After job B finishes, check its status, log and CSV in the same way. The expecte
 `results/run-b/features_full_feature_table.csv` with the second input file’s name in its
 headers. Save the batch, job script, input paths and both logs so you can reproduce the run.
 
-For a new dataset, first run a small representative input using your saved method.
-Check the expected input, output files and one feature before submitting the full job.
-Adjust the time, memory and temporary storage to the larger workload.
-[Save a batch from mzmine](batch-processing.md) · [CLI input and output overrides](../../commandline_tool.md#argument-table) · [Performance options](../../performance.md)
+For a new dataset, [save the method as a batch](batch-processing.md) and run it on a small
+representative input. Use the [CLI input and output overrides](../../commandline_tool.md#argument-table)
+to point the batch to that input and a fresh destination. Check the expected input, output
+files and one feature before submitting the full job. Adjust the time, memory and
+[temporary storage](../../performance.md#temporary-files) to the larger workload.
 
 !!! info "Verification of the example"
 
