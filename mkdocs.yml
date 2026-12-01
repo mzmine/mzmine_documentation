@@ -196,6 +196,7 @@ nav:
       - Untargeted GC-MS workflow: workflows/gcmsworkflow/gcms-workflow.md
       - Untargeted MS imaging workflow: workflows/imagingworkflow/imaging-workflow.md
       - Batch processing: workflows/batch_processing/batch-processing.md
+      - Run a batch on a Linux cluster: workflows/batch_processing/linux-cluster-batch.md
       - Library generation: workflows/librarygeneration/library_generation.md
       - SIMSEF: workflows/simsef/simsef_workflow.md
       - MRM workflow: workflows/mrmworkflow/mrm-workflow.md
