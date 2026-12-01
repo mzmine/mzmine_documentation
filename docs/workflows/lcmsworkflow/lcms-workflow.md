@@ -56,8 +56,8 @@ This module aligns detected peaks in different samples through a match score. Th
 and retention time of each peak and ranges of tolerance stipulated in the parameter setup dialog.
 For more information, see the [join aligner](../../module_docs/align_join_aligner/join_aligner.md) module. 
 
-If you also imaged tissue from the same specimen, you can compare an LC feature and its
-fragment spectrum with the ion image. [Match LC-MS/MS features to ion images](../imagingworkflow/lc-msms-ion-images.md)
+If you also imaged tissue from the same specimen, [compare the LC feature and its fragment
+spectrum with the ion image](../imagingworkflow/lc-msms-ion-images.md).
 
 ## Gap-filling 
 Absence of features in some samples can either reflect the truth - the metabolite is absent in the given sample, or it can be due to data preprocessing.To account for  this, gap filling is applied as the next step.

@@ -6,8 +6,9 @@
 
 The output starts with one LC feature list. The aligner adds the best matching feature from each
 imaging file to each eligible LC row using *m/z* and, when enabled and available, mobility.
-An image can appear in more than one LC row. Inspect the LC fragment spectrum and potential
-competing matches before using an LC annotation to interpret an image. [Match LC-MS/MS features to ion images](../../workflows/imagingworkflow/lc-msms-ion-images.md)
+An image can appear in more than one LC row. Use the [LC-MS/MS and ion image
+workflow](../../workflows/imagingworkflow/lc-msms-ion-images.md) to inspect the LC fragment
+spectrum and competing matches before using an LC annotation to interpret an image.
 
 ## **Parameters**
 
