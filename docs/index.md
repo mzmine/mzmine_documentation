@@ -11,7 +11,7 @@ Interactive visualization tools allow you to seamlessly
 survey both raw data and processed results.
 mzmine allows you to transform your spectral raw data into meaningful feature lists and offers
 compound annotation approaches by spectral library
-matching, exact mass searches, rule based lipid annotation, and formula prediction.
+matching, exact mass searches, [rule-based lipid annotation from LC-MS/MS data](workflows/lipidomics/lc-msms-lipidomics.md), and formula prediction.
 Furthermore, mzmine allows generation of custom spectral libraries.
 
 ![index_tech_overview.png](img/index_tech_overview.png)

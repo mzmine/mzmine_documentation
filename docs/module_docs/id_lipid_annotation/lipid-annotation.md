@@ -2,38 +2,61 @@
 
 ## Description
 
-:material-menu-open: Feature list methods → Annotation → Search spectra → Lipid annotation
+:material-menu-open: **Feature list methods → Annotation → Search spectra → Lipid Annotation**
 
-This module uses lipid-class-specific and ion-specific fragmentation rules to annotate lipids in feature lists. Candidate lipids are rank lipid annotations by an overall quality score. This score combines MS1 mass accuracy, optional MS/MS explained intensity, adduct agreement, isotope pattern similarity, interference by competing annotations, and analysis-type-specific retention-time behavior.
+Lipid Annotation starts from a processed feature list. It matches the precursor *m/z* and
+polarity to candidate lipid ions, then searches the associated MS/MS spectra using fragmentation
+rules specific to each lipid class and adduct. It ranks the resulting annotations by overall
+quality score.
 
-This rule-based workflow follows Lipidomics Standards Initiative guidelines and uses current shorthand notation to avoid over-annotation. Species-level and molecular-species-level annotations are currently supported.
+For an end-to-end walkthrough from raw data to two reviewed annotations, follow the
+[LC-MS/MS lipidomics workflow](../../workflows/lipidomics/lc-msms-lipidomics.md).
 
 ![featurelist](featurelist-example.png)
 
-!!! tip
+## Configure a search {#configure-a-search}
 
-    Lipid annotations are added directly to the feature list and sorted by their overall quality score. Matched fragments can be inspected quickly. To validate the annotation quality, right click on the annotated feature list row and select Matched lipid signals.
+1. **Select a feature list.** For an MS/MS search, first detect masses in the fragment spectra
+   and associate those spectra with the features. In LC-DDA data, MS/MS scan pairing can run
+   during peak resolving or as the **Assign MS2 to feature** module.
+   [MS2 scan pairing](../featdet_ms2_scan_pairing/ms2_scan_pairing.md)
+2. **Choose the analysis type and candidate space.** Match **Lipid analysis type** to your
+   separation. Select chemically plausible **Lipid classes**, **Side chain parameters**, and
+   **Advanced → Ions to ignore** for your sample, polarity and mobile-phase additives.
+   Use **Show database** to inspect which candidates fall within your precursor mass window.
+3. **Choose the fragment evidence to search.** Enable **Search for lipid class specific
+   fragments in MS/MS spectra**. To inspect matches from individual DDA scans, choose
+   **Merge & select fragment scans → Input scans** and **Select input scans → All scans**.
+   Set the MS1 and MS2 tolerances from mass errors measured at each level. Leave
+   **Keep unconfirmed annotations** off when you need MS/MS-backed results.
+4. **Run the search and review the scores.** Check competing candidates, adducts and matched
+   fragments before reporting a result. Use a fresh feature list when comparing search
+   settings because a rerun can carry forward previous lipid matches.
+   [Lipid dashboard](../../visualization_modules/lipid_annotation_qc_dashboard/lipid_annotation_qc_dashboard.md)
 
-:material-menu-open: Show → Matched lipid signals
-![contextmenu](contextmenu-matched-signals.png)
-![matched-signals](matched-lipid-signals.png)
 
 ## Recommended citations
 
 !!! info
 
-    When using the Lipid annotation module, consider citing the original lipid annotation publication, the custom lipid class publication if applicable, and the MZmine 3 publication.
+    When using the Lipid annotation module, consider citing the original lipid annotation paper and
+    the MZmine 3 paper. For custom lipid classes, cite the lipid A study by Rudt et al., which
+    describes the custom class tool.
 
     1. Korf, A., Jeck, V., Schmid, R., Helmer, P. O., & Hayen, H. (2019). Lipid Species Annotation at Double Bond Position Level with Custom Databases by Extension of the MZmine Open-Source Software Package. Analytical chemistry, 91(8), 5098-5105. doi:10.1021/acs.analchem.8b05493
-    2. Rudt, E., Froning, M., Heuckeroth, S., et al. (2025). Custom lipid classes in MZmine. Analytical Chemistry, 97(14), 7781-7788. doi:10.1021/acs.analchem.4c05989
+    2. Rudt, E., Froning, M., Heuckeroth, S., et al. (2025). [Rapid MALDI-MS/MS-Based Profiling of Lipid A Species from Gram-Negative Bacteria Utilizing Trapped Ion Mobility Spectrometry and mzmine](https://doi.org/10.1021/acs.analchem.4c05989). Analytical Chemistry, 97(14), 7781–7788.
     3. Schmid, R., Heuckeroth, S., Korf, A., et al. Integrative analysis of multimodal mass spectrometry data in MZmine 3, Nature Biotechnology (2023), doi:10.1038/s41587-023-01690-2.
 
 ## Parameters
-![matched-signals](lipid-annotation-parameters.png)
+
+![Lipid Annotation setup with an example class selection and precursor mass tolerance](lipid-annotation-parameters.png)
+
+The screenshots show example selections. Choose tolerances and lipid classes for your acquisition.
 
 #### Lipid analysis type
 
-Select the acquisition or analysis type used for the experiment:
+Select the analysis type used for the experiment. It determines how retention time contributes
+to the annotation score.
 
 - `LC-MS (reversed phase)` enables reversed-phase retention-time trend scoring.
 - `LC-MS (HILIC)` enables HILIC class-window scoring.
@@ -41,18 +64,17 @@ Select the acquisition or analysis type used for the experiment:
 
 #### Lipid classes
 
-This parameter lists all pre-configured lipid classes in mzmine. Each selected lipid class is added to the search scope.
+Expand a category and main class to select individual backbones. Each selected class contributes
+candidate ions and its own fragmentation rules. For example, include diacylglycerophosphocholines
+when looking for diacyl PCs. Include alkylacyl PCs separately if they are plausible in the sample.
 
 #### Side chain parameters
 ![side-chains](side-chain-parameters.png)
 
-Set the allowed minimum and maximum chain length (number of carbons) and double bond equivalents (DBE) for lipid chains. The number of chains is defined by the selected lipid class.
-
-`12` to `26` carbons and `0` to `6` DBEs is a good starting point.
-
-!!! warning
-
-    Lipid chain variation highly depends on the analyzed sample.
+Set the allowed chain lengths (carbons) and double bond equivalents (DBE) **per chain**. Each
+selected class defines how many chains contribute to the lipid. The supplied plasma batch uses
+`12` to `26` carbons and `0` to `6` DBE per chain. Widen the range if expected chains fall
+outside it.
 
 !!! tip
 
@@ -60,14 +82,16 @@ Set the allowed minimum and maximum chain length (number of carbons) and double 
 
 #### m/z tolerance MS1 level
 
-Enter the m/z tolerance for precursor exact-mass matching on the MS1 level. Lipids outside this tolerance are not matched.
+Set the tolerance for matching the feature's average MS1 *m/z* to the theoretical precursor
+ion. At each mass, mzmine uses the larger of the absolute and ppm windows.
 
 #### Minimum overall quality score [%]
 
-Set the minimum QC-based lipid annotation score required to keep an annotation. The overall score combines:
+Set the minimum score for retaining an annotation after mzmine scores the feature list. The
+default is 60%. Use the score to prioritize candidates for review. The components include
 
 - MS1 mass accuracy
-- optional MS/MS explained intensity
+- MS/MS explained intensity when fragment searching is enabled
 - adduct agreement between the lipid annotation and the row ion identity
 - isotope pattern similarity
 - interference by competing annotations in the same row
@@ -80,29 +104,28 @@ Optionally, override the default component weights of the overall quality score.
 For `Direct infusion` and `Imaging`, retention-time-related weights are not used.
 
 #### Search for lipid class-specific fragments in MS/MS spectra
-![msms-parameters](MSMS-Parameters.png)
+![Fragment search parameters with Input scans and All scans selected](MSMS-Parameters.png)
 
-Activate this parameter to increase annotation confidence by searching for class-specific fragments in MS/MS spectra.
+Enable this option to compare the processed MS/MS peaks with the fragmentation rules for each
+candidate class and ion. MS/MS mass detection and scan pairing must have run first.
 
-!!! warning
+- **Merge & select fragment scans** controls which associated spectra are searched. **Input
+  scans → All scans** searches each associated input spectrum individually. Start there when
+  you want to trace an annotation to a specific acquired scan. Use merge options when the associated
+  spectra are comparable and you want a consensus. Check which files and collision energies
+  contribute to the merged spectrum.
+- **m/z tolerance MS2 level** controls matching of fragment ions or neutral losses. Set it
+  for the fragment analyzer and acquisition, independently of the MS1 tolerance.
+- **Keep unconfirmed annotations** allows exact-MS1 candidates to pass to scoring when the
+  feature has no associated spectrum or the searched spectra lack sufficient diagnostic
+  fragments. These candidates carry an unconfirmed status. With the option off, the MS/MS
+  search requires evidence from the fragmentation rules. Turning the entire fragment search
+  off runs a mass-only search, which yields unconfirmed candidates.
 
-    Mass detection on MS2 level needs to be performed first.
-
-This submodule currently provides:
-
-- fragment scan selection and merging settings
-- an MS2 m/z tolerance for fragment matching
-- `Keep unconfirmed annotations`
-
-If `Keep unconfirmed annotations` is enabled, MS1-only matches without sufficient MS/MS evidence are retained and marked with a warning comment in the feature list. Otherwise, only MS/MS-confirmed matches are kept.
-
-!!! info
-
-    In the current implementation, MS/MS explained intensity is no longer configured as a separate hard cutoff. It contributes to the overall quality score instead.
-
-!!! tip
-
-    MS/MS confirmation currently requires at least one major fragment or two minor fragments.
+For fragment validation, mzmine checks for one rule-rated major fragment or two rule-rated
+minor fragments. The molecular-species assignment also depends on whether the matching fragments
+support a consistent chain composition. MS/MS explained intensity contributes to the overall
+quality score.
 
 #### Search for custom lipid class
 ![custom-lipid-class-parameter](custom-lipid-class-parameter.png)
@@ -141,6 +164,8 @@ The generated lipids are displayed in a table and in two Kendrick mass plots &#4
 ## Custom lipid classes and fragmentation rules
 
 As described above, custom lipid classes can be defined, stored, exported, and reused.
+For the lipid A example from Rudt et al., download the raw data, mzmine batch files and custom
+lipid-class JSON files from [MassIVE MSV000096293](https://doi.org/10.25345/C5707X11F).
 
 The following parameters need to be configured:
 
@@ -236,13 +261,23 @@ The following fragmentation rule groups are currently supported:
 
 After annotation, matched lipids are stored directly on the feature list rows together with their annotation status and overall quality score.
 
-- Use `Show lipid annotation QC dashboard` to get a full overview of the annotation quality.
-- Use `Show → Matched lipid signals` to inspect the fragment evidence of a selected annotation.
+If the search returns fewer matches than expected, check the counting unit and follow one
+expected lipid from its chromatographic peak to the search result.
+[Why did mzmine annotate so few lipids?](../../workflows/lipidomics/lc-msms-lipidomics.md#few-lipid-annotations)
+
+- Right-click the feature list and choose **Show lipid dashboard** to compare annotations
+  across the list. Its linked quality, retention-time, isotope and spectrum views help you
+  check why a candidate ranks highly or has been flagged for review.
+  [Lipid dashboard](../../visualization_modules/lipid_annotation_qc_dashboard/lipid_annotation_qc_dashboard.md)
+- Right-click a feature row and choose **Show → Matched lipid signals** to inspect matches
+  and their source scans. Check **Matched Scan number** under **Raw data information**.
 - Use [Lipid annotation summary](../../visualization_modules/lipid_annotation_summary/lipid_annotation_summary.md) for a quick class-level overview of the annotated feature list.
 - Use [ECN plots](../../visualization_modules/ecn_plots/ecn_plots.md) for retention-time trend inspection of annotated lipids.
-- Use [Lipid annotation quality control dashboard](../../visualization_modules/lipid_annotation_qc_dashboard/lipid_annotation_qc_dashboard.md) to inspect lipid annotation summary, Kendrick mass plots, annotation quality, retention-time analysis, matched signals, and isotope patterns in one place.
 - Use [Lipid annotation multi-row cleanup](#lipid-annotation-cleanup) to remove duplicate lipid annotations across rows. Cleanup can be applied globally or only within an RT tolerance window, and can prioritize preferred ionization types for selected lipid classes.
 - Use [Set preferred lipid annotation level](#set-lipid-annotation-level) to switch the displayed annotation level between species and molecular species level.
+
+![Feature row menu showing Matched lipid signals](contextmenu-matched-signals.png)
+![Matched lipid signals with labeled fragment peaks](matched-lipid-signals.png)
 
 ## Lipid annotation multi-row cleanup {#lipid-annotation-cleanup}
 
@@ -324,18 +359,13 @@ Defines which rows compete as duplicates:
 
 :material-menu-open: **Feature list methods → Set preferred lipid annotation level**
 
-Sets which annotation level is displayed by default for all lipid matches of a feature list. Lipid
-annotations can be reported on species level, for example `PC 36:2`, or on molecular species level,
-for example `PC 18:1_18:1`, depending on the available fragment evidence.
+Sets the preferred display level of existing lipid matches. A **species-level** label such as
+`PC 36:2` gives the combined chain composition. A **molecular-species-level** label such as
+`PC 16:0_20:2` gives the individual chain compositions when the fragment evidence supports
+them. The underscore leaves their positions unspecified.
 
-This module only changes the preferred display level; it does not create, remove, or re-score any
-annotation.
-
-!!! warning
-
-    Switching to molecular species level only affects annotations that actually carry enough
-    evidence for a molecular species level assignment. All other annotations keep their species
-    level representation.
+The module changes how existing evidence is displayed. Annotations supported at species level
+retain their summed label when you choose **Molecular species level**.
 
 ### Parameters
 

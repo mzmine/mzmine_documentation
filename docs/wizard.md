@@ -195,7 +195,7 @@ Influences batch steps:
 [Chromatogram builder](module_docs/lc-ms_featdet/featdet_adap_chromatogram_builder/adap-chromatogram-builder.md),
 [Local minimum feature resolver (RT dimension)](module_docs/featdet_resolver_local_minimum/local-minimum-resolver.md),
 [Local minimum feature resolver (IMS dimension)](module_docs/featdet_resolver_local_minimum/local-minimum-resolver.md),
-DIA MS2 grouping (todo documentation),
+[DIA pseudo MS2 builder](module_docs/filter_diams2/dia_pseudo_ms2_builder.md),
 [RT Calibration](module_docs/norm_rt_calibration/norm_rt_calibration.md)
 
 #### Scan-to-scan m/z tolerance
@@ -213,7 +213,7 @@ Influences batch steps:
 [Lipid annotation (MS2)](module_docs/id_lipid_annotation/lipid-annotation.md),
 [Spectral library search](module_docs/id_spectral_library_search/spectral_library_search.md),
 [Spectral/ Molecular Networking](module_docs/group_spectral_net/molecular_networking.md),
-DIA MS2 grouping (todo documentation)
+[DIA pseudo MS2 builder](module_docs/filter_diams2/dia_pseudo_ms2_builder.md)
 
 #### Feature-to-feature m/z tolerance
 
@@ -284,7 +284,13 @@ Influences batch steps:
     - Select data types present in local compound database
 
 #### Annotate lipids
-Select if you want to annotate lipids. Lipid database scope can be defined in the [Lipid annotation](module_docs/id_lipid_annotation/lipid-annotation.md).
+
+For LC lipidomics, choose **DDA** or **DIA** under **Workflow** according to how the
+instrument acquired the fragment spectra. Enable **Annotate lipids** under **Annotation**.
+Select **Create batch**, then open **Lipid Annotation** in the queue to set the
+lipid classes, chain ranges, adduct exclusions and fragment search for your acquisition.
+[Configure the lipid search](module_docs/id_lipid_annotation/lipid-annotation.md#configure-a-search) ·
+[Build and check a lipidomics batch for your samples](workflows/lipidomics/lc-msms-lipidomics.md#using-your-own-data)
 
 #### Spectral library files
 
@@ -325,7 +331,12 @@ this workflow for targeted analysis and combine it with the [Local compound data
 
 #### DIA
 
-The data-independent acquisition workflow is can process any type of MSe, broad band CID, or all ion fragmentation experiments. Add a minimum DIA correlation coefficient and a minimum number correlated data points in of MS2 data points.
+For LC data-independent acquisition, choose **DIA** with an HPLC, UHPLC or HILIC preset.
+The wizard builds fragment chromatograms from MS/MS scans and uses their co-elution with
+MS1 features to assemble pseudo MS/MS spectra before alignment. Under **Minimum DIA correlated
+points**, set how many observations must support the comparison. **Minimum DIA correlation
+coefficient** sets the required similarity of the precursor and fragment peak shapes.
+[DIA processing and spectrum review](module_docs/filter_diams2/dia_pseudo_ms2_builder.md)
 
 #### Library generation
 

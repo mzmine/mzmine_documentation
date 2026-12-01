@@ -13,6 +13,9 @@ The workflow proposed herein is intended as a general pipeline for untargeted LC
 The magenta steps only refer to ion mobility data processing and are omitted here.
 
 
+For LC-MS/MS lipidomics, follow a public Thermo RAW file from import to lipid annotation,
+then choose the DDA or DIA workflow for your samples. [Analyze LC-MS/MS lipidomics data in mzmine](../lipidomics/lc-msms-lipidomics.md)
+
 ## Raw data processing
 The raw data processing consists of essentially two steps: [Data import](../../module_docs/io/data-import.md#ms-data) and [Mass detection](../../module_docs/featdet_mass_detection/mass-detection.md)
   

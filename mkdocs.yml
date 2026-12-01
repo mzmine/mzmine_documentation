@@ -192,6 +192,7 @@ nav:
 
   - Workflows:
       - Untargeted LC-MS workflow: workflows/lcmsworkflow/lcms-workflow.md
+      - LC-MS/MS lipidomics: workflows/lipidomics/lc-msms-lipidomics.md
       - Untargeted LC-IMS-MS workflow: workflows/imsworkflow/ion-mobility-data-processing-workflow.md
       - Untargeted GC-MS workflow: workflows/gcmsworkflow/gcms-workflow.md
       - Untargeted MS imaging workflow: workflows/imagingworkflow/imaging-workflow.md
