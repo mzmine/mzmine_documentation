@@ -39,6 +39,30 @@ Depending on the **MS level** (MS1 or MS2), all corresponding query scans (e.g.,
 - *.msp: MoNA, MassBankEU (NIST compatible), National Institute of Standards and Technology (NIST)
 - *.jdx: JCAMP-DX
 
+## My MS/MS spectrum has no library match. What can I still report? {#no-library-match}
+
+If mzmine searched a usable MS/MS spectrum and no reference passed your criteria, report that
+the feature had no qualifying match in the selected libraries. Keep the feature’s *m/z*, retention
+time and spectrum alongside that result. Its structure remains unresolved.
+
+1. **Verify which spectrum was searched.** In LC-MS/MS data, check that the feature has an
+   assigned fragment spectrum with detected signals. Confirm that **MS level filter** and
+   **Merge & select fragment scans** include that spectrum. For a feature with no assigned
+   spectrum, check scan pairing for DDA or pseudo-spectrum construction for DIA.
+   [MS/MS scan pairing](../featdet_ms2_scan_pairing/ms2_scan_pairing.md) · [DIA pseudo MS2 builder](../filter_diams2/dia_pseudo_ms2_builder.md)
+2. **Check library coverage and search criteria.** Confirm which libraries were selected and
+   whether they cover the expected ion and fragmentation conditions. If a plausible reference
+   is present, check whether its precursor falls within the **Precursor m/z tolerance** and
+   whether it meets the minimum matched signals and similarity criteria.
+3. **Report any additional evidence at the level it supports.** The precursor mass and isotope
+   pattern can help rank candidate molecular formulas. An analog match can suggest related
+   compounds through shared fragments. Treat either result as a lead and report the evidence
+   alongside it. [Chemical formula prediction](../id_spectra_chem_formula/chem-formula-pred.md) · [Analog spectral library search](../id_spectral_library_analog_search/analog-spectral-library-search.md)
+
+For further formula or structure ranking in SIRIUS, use the feature-list exporter. When exporting
+an unannotated feature, leave **Only rows with annotation** off and retain the row ID so you can
+trace the result back to its spectrum. [Export to SIRIUS](../io/data-exchange-with-other-software.md#sirius-csi-fingerid)
+
 ## **Parameters**
 
 ![library_search](spectral_library_search.png)
