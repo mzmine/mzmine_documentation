@@ -17,9 +17,8 @@ For an end-to-end walkthrough from raw data to two reviewed annotations, follow 
 ## Configure a search {#configure-a-search}
 
 1. **Select a feature list.** For an MS/MS search, first detect masses in the fragment spectra
-   and associate those spectra with the features. In LC-DDA data, MS/MS scan pairing can run
-   during peak resolving or as the **Assign MS2 to feature** module.
-   [MS2 scan pairing](../featdet_ms2_scan_pairing/ms2_scan_pairing.md)
+   and associate those spectra with the features. In LC-DDA data, [MS/MS scan pairing](../featdet_ms2_scan_pairing/ms2_scan_pairing.md)
+   can run during peak resolving or as the **Assign MS2 to feature** module.
 2. **Choose the analysis type and candidate space.** Match **Lipid analysis type** to your
    separation. Select chemically plausible **Lipid classes**, **Side chain parameters**, and
    **Advanced → Ions to ignore** for your sample, polarity and mobile-phase additives.
@@ -29,10 +28,10 @@ For an end-to-end walkthrough from raw data to two reviewed annotations, follow 
    **Merge & select fragment scans → Input scans** and **Select input scans → All scans**.
    Set the MS1 and MS2 tolerances from mass errors measured at each level. Leave
    **Keep unconfirmed annotations** off when you need MS/MS-backed results.
-4. **Run the search and review the scores.** Check competing candidates, adducts and matched
-   fragments before reporting a result. Use a fresh feature list when comparing search
-   settings because a rerun can carry forward previous lipid matches.
-   [Lipid dashboard](../../visualization_modules/lipid_annotation_qc_dashboard/lipid_annotation_qc_dashboard.md)
+4. **Run the search and review the scores.** Use the [Lipid dashboard](../../visualization_modules/lipid_annotation_qc_dashboard/lipid_annotation_qc_dashboard.md)
+   to check competing candidates, adducts and matched fragments before reporting a result.
+   Use a fresh feature list when comparing search settings because a rerun can carry forward
+   previous lipid matches.
 
 
 ## Recommended citations
@@ -261,14 +260,13 @@ The following fragmentation rule groups are currently supported:
 
 After annotation, matched lipids are stored directly on the feature list rows together with their annotation status and overall quality score.
 
-If the search returns fewer matches than expected, check the counting unit and follow one
-expected lipid from its chromatographic peak to the search result.
-[Why did mzmine annotate so few lipids?](../../workflows/lipidomics/lc-msms-lipidomics.md#few-lipid-annotations)
+If another program reports more lipids from the same data, [compare the counts and the
+evidence each search accepts](../../workflows/lipidomics/lc-msms-lipidomics.md#few-lipid-annotations).
 
 - Right-click the feature list and choose **Show lipid dashboard** to compare annotations
-  across the list. Its linked quality, retention-time, isotope and spectrum views help you
-  check why a candidate ranks highly or has been flagged for review.
-  [Lipid dashboard](../../visualization_modules/lipid_annotation_qc_dashboard/lipid_annotation_qc_dashboard.md)
+  across the list. Use the [dashboard views](../../visualization_modules/lipid_annotation_qc_dashboard/lipid_annotation_qc_dashboard.md)
+  to check the quality score, retention time, isotope pattern and spectrum for any candidate
+  you select.
 - Right-click a feature row and choose **Show → Matched lipid signals** to inspect matches
   and their source scans. Check **Matched Scan number** under **Raw data information**.
 - Use [Lipid annotation summary](../../visualization_modules/lipid_annotation_summary/lipid_annotation_summary.md) for a quick class-level overview of the annotated feature list.

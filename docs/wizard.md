@@ -287,10 +287,11 @@ Influences batch steps:
 
 For LC lipidomics, choose **DDA** or **DIA** under **Workflow** according to how the
 instrument acquired the fragment spectra. Enable **Annotate lipids** under **Annotation**.
-Select **Create batch**, then open **Lipid Annotation** in the queue to set the
-lipid classes, chain ranges, adduct exclusions and fragment search for your acquisition.
-[Configure the lipid search](module_docs/id_lipid_annotation/lipid-annotation.md#configure-a-search) ·
-[Build and check a lipidomics batch for your samples](workflows/lipidomics/lc-msms-lipidomics.md#using-your-own-data)
+Select **Create batch**, then open **Lipid Annotation** in the queue to [configure the
+lipid search](module_docs/id_lipid_annotation/lipid-annotation.md#configure-a-search).
+Set the lipid classes, chain ranges, adduct exclusions and fragment search for your acquisition.
+Use the [LC-MS/MS lipidomics guide](workflows/lipidomics/lc-msms-lipidomics.md#using-your-own-data)
+to build a batch and check it on a pilot sample.
 
 #### Spectral library files
 

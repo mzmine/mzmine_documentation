@@ -15,8 +15,9 @@ summary and Kendrick plots to decide which rows to inspect first.
    **Show lipid dashboard**. You can also open **Visualization → Feature list → Lipids →
    Lipid dashboard** and select the list.
 
-Follow the two plasma examples to see which fragments support a molecular-species annotation
-and which support a species-level annotation. [Review the two lipids](../../workflows/lipidomics/lc-msms-lipidomics.md#review-the-two-lipids)
+Follow the [two plasma examples](../../workflows/lipidomics/lc-msms-lipidomics.md#review-the-two-lipids)
+to see which fragments support a molecular-species annotation and which support a species-level
+annotation.
 
 ## Typical Review Workflow
 
@@ -50,8 +51,9 @@ once using its preferred lipid match. **Unique annotations** counts distinct ann
 rows. **Preferred level** changes how labels are shown in this dashboard. The fragments in the
 matched spectra determine the level you can report.
 
-If an expected lipid is missing from the summary, trace its peak and fragment spectrum in the
-LC-MS/MS lipidomics workflow. [Why did mzmine annotate so few lipids?](../../workflows/lipidomics/lc-msms-lipidomics.md#few-lipid-annotations)
+If another program reports more lipids from the same data, [compare the two sets of
+annotations](../../workflows/lipidomics/lc-msms-lipidomics.md#few-lipid-annotations) to see
+where the counts diverge.
 
 Click a bar to emphasize that group in the Kendrick plot. Other groups appear in gray. To remove
 that selection, use **Summary filters → Clear filter**. Use the table’s own filters to restrict
@@ -77,7 +79,8 @@ Each card shows the MS1 mass accuracy, MS2 diagnostics, ion-identity agreement, 
 interference with other candidates and, for LC data, elution order. The preferred candidate
 appears first. Scroll to compare alternatives, especially when candidates have the same exact
 mass or similar scores. Read the detail under a score bar to see the basis for that component.
-See how the annotation module calculates and uses the scores. [Lipid annotation parameters](../../module_docs/id_lipid_annotation/lipid-annotation.md#parameters)
+The [Lipid Annotation parameters](../../module_docs/id_lipid_annotation/lipid-annotation.md#parameters)
+explain what goes into the overall score and how it controls which annotations are retained.
 
 ### Retention Time Analysis
 
@@ -85,8 +88,9 @@ For LC data, expand **Retention time analysis options** and choose **ECN carbon 
 **DBE trend** or **Combined C+DBE trends**. In reversed-phase LC, use the carbon trend to
 compare lipids within the same class at fixed double bond equivalents (DBE), or use the DBE
 trend at a fixed total carbon count. **Show all lipids of selected class** broadens the view
-in either single-trend mode. Click a point to inspect that row. Direct infusion and imaging
-analyses have no chromatographic retention trend. [ECN plots](../ecn_plots/ecn_plots.md)
+in either single-trend mode. Click a point to inspect that row. The [ECN plots reference](../ecn_plots/ecn_plots.md)
+describes the carbon trend in more detail. Direct infusion and imaging analyses have no
+chromatographic retention trend.
 
 ### Matched Lipid Signals
 
@@ -104,8 +108,9 @@ the proposed precursor formula and adduct. Use MS/MS to decide which chain detai
 ### Feature Table
 
 The table at the bottom accepts an **ID**, *m/z* or retention-time filter. Use it to select the
-feature you want, or clear its filters to explore from the plots. The standard feature-table
-controls let you show annotation, adduct, formula and quality-score columns. [Feature list filters](../../module_docs/lc-ms_featdet/featdet_results/featdet_results.md#feature-list-filters)
+feature you want, or clear its filters to explore from the plots. Use the standard
+[feature list controls](../../module_docs/lc-ms_featdet/featdet_results/featdet_results.md#feature-list-filters)
+to show annotation, adduct, formula and quality-score columns.
 
 ## Edit annotations after review
 
@@ -114,8 +119,8 @@ controls let you show annotation, adduct, formula and quality-score columns. [Fe
 | **Delete annotation** on a card | Removes that candidate from the selected row after confirmation. |
 | **Add annotation** on a potentially missed candidate | Adds that candidate to the selected row. |
 | **Same annotation rows** | The row numbers let you compare features sharing the annotation. **Delete selected** clears all lipid annotations on the selected row. **Delete others** clears all lipid annotations on the other rows in that group, including any alternative candidates on those rows. |
-| **Annotation actions → Remove multi-row annotations** | Opens the cleanup module to review the rules and retention-time scope before applying them to the list. [Multi-row cleanup parameters](../../module_docs/id_lipid_annotation/lipid-annotation.md#lipid-annotation-cleanup) |
-| **Annotation actions → Set preferred annotation level (global)** | Opens the module that changes the preferred displayed annotation level across the feature list. [Preferred lipid annotation level](../../module_docs/id_lipid_annotation/lipid-annotation.md#set-lipid-annotation-level) |
+| **Annotation actions → Remove multi-row annotations** | Opens [Lipid annotation multi-row cleanup](../../module_docs/id_lipid_annotation/lipid-annotation.md#lipid-annotation-cleanup) to review the rules and retention-time scope before applying them to the list. |
+| **Annotation actions → Set preferred annotation level (global)** | Opens the module for setting the [preferred lipid annotation level](../../module_docs/id_lipid_annotation/lipid-annotation.md#set-lipid-annotation-level) across the feature list. |
 
 ## Related Pages
 
