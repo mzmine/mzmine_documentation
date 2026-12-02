@@ -47,7 +47,7 @@ still track an LC-MS feature by its measured *m/z* and retention time, compare i
 across aligned samples, and inspect its fragment ions.
 
 1. **Was this spectrum searched?** In the feature table, check **Fragment scans** for the row.
-   If the count is zero, the search had no MS/MS spectrum for this feature. Check
+   If the cell is blank or shows zero, the search had no MS/MS spectrum for this feature. Check
    [scan pairing for DDA](../featdet_ms2_scan_pairing/ms2_scan_pairing.md) or
    [pseudo-spectrum construction for DIA](../filter_diams2/dia_pseudo_ms2_builder.md).
    If there are scans, right-click the row and choose **Show → Most intense MS/MS** to see
