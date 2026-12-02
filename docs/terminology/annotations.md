@@ -13,8 +13,8 @@ module. mzmine supports several open library formats (see
 and also features a [workflow](../workflows/librarygeneration/library_generation.md) to build your
 own spectral libraries.
 
-If a feature has no library hit, [check which spectrum was searched and what evidence you can
-still report](../module_docs/id_spectral_library_search/spectral_library_search.md#no-library-match).
+If a feature has no library hit, see [what an empty match means and which settings to
+check](../module_docs/id_spectral_library_search/spectral_library_search.md#no-library-match).
 
 ## Compound database annotations
 

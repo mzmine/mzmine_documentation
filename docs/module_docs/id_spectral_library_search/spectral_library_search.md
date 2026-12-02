@@ -39,31 +39,22 @@ Depending on the **MS level** (MS1 or MS2), all corresponding query scans (e.g.,
 - *.msp: MoNA, MassBankEU (NIST compatible), National Institute of Standards and Technology (NIST)
 - *.jdx: JCAMP-DX
 
-## My MS/MS spectrum has no library match. What can I still report? {#no-library-match}
+## My MS/MS spectrum has no library match. What does that mean? {#no-library-match}
 
-If mzmine searched a usable MS/MS spectrum and no reference passed your criteria, report that
-the feature had no qualifying match in the selected libraries. Keep the feature’s *m/z*, retention
-time and spectrum alongside that result. Its structure remains unresolved.
+If mzmine searched your spectrum, an empty library match means that no reference spectrum in
+the selected libraries met your search criteria. In LC-MS/MS data, you can still track the
+feature by its measured *m/z* and retention time, compare its peak area across aligned samples,
+and inspect its fragment ions. Assigning a compound name requires additional evidence.
 
-1. **Verify which spectrum was searched.** In LC-MS/MS data, check that the feature has an
-   assigned fragment spectrum with detected signals. Confirm that **MS level filter** and
-   **Merge & select fragment scans** include that spectrum. For a feature with no assigned
-   spectrum, check [MS/MS scan pairing for DDA](../featdet_ms2_scan_pairing/ms2_scan_pairing.md)
+1. **Was this spectrum searched?** In the feature table, check the row for an assigned MS/MS
+   spectrum with detected fragment peaks. Verify that **MS level filter** and **Merge & select
+   fragment scans** include it. If the row has no spectrum, check [scan pairing for DDA](../featdet_ms2_scan_pairing/ms2_scan_pairing.md)
    or [pseudo-spectrum construction for DIA](../filter_diams2/dia_pseudo_ms2_builder.md).
-2. **Check library coverage and search criteria.** Confirm which libraries were selected and
-   whether they cover the expected ion and fragmentation conditions. If a plausible reference
-   is present, check whether its precursor falls within the **Precursor m/z tolerance** and
-   whether it meets the minimum matched signals and similarity criteria.
-3. **Report any additional evidence at the level it supports.** Use the precursor mass and isotope
-   pattern to [rank candidate molecular formulas](../id_spectra_chem_formula/chem-formula-pred.md).
-   An [analog spectral library search](../id_spectral_library_analog_search/analog-spectral-library-search.md)
-   can suggest related compounds through shared fragments. Treat either result as a lead and report
-   the evidence alongside it.
-
-[Export the feature to SIRIUS](../io/data-exchange-with-other-software.md#sirius-csi-fingerid)
-for further formula or structure ranking. When exporting an unannotated feature, leave
-**Only rows with annotation** off and retain the row ID so you can trace the result back
-to its spectrum.
+2. **If I expected a particular match, does the library contain a suitable reference for that
+   ion?** Look in the selected libraries for the same precursor ion (polarity and adduct)
+   measured under comparable fragmentation conditions. If you find a reference, compare its
+   precursor *m/z* with the feature’s and check whether the spectra meet your **Precursor m/z
+   tolerance**, **Min matched signals**, and **Similarity** settings.
 
 ## **Parameters**
 
