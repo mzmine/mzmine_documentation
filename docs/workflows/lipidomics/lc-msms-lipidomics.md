@@ -23,8 +23,7 @@ data to a feature in the table, then check what lipid name its fragments support
 one LC-MS/MS file, use that file. If you have a series acquired with the same method,
 choose a pooled quality-control (QC) injection or a sample representative of the study.
 Include a second injection with peaks in common, such as a repeat QC, to check alignment.
-If you acquired a blank, keep it for the
-background check when you run the batch.
+If you acquired a blank, include it in the processing run to check for background signal.
 
 You can [ask mzassist to set up and run the workflow](#set-up-with-mzassist) or
 [configure it yourself in mzwizard](#build-an-lc-batch). If you already have a feature list
@@ -63,9 +62,10 @@ For infusion, imaging, targeted MRM or MS1-only data, see [Other acquisition typ
 
 <a id="estimate-lc-settings-with-mzassist"></a>
 
-[Connect mzassist to mzmine](../../pro/mzassist-setup.md), select your test files in mzmine,
-and tell the assistant what you acquired and what you want to learn. Here is a request for
-a positive-mode DDA study.
+[Connect mzassist to mzmine](../../pro/mzassist-setup.md) and tell the assistant what you
+acquired and what you want to learn. Ask it to import the test files and select them in
+mzmine’s file chooser. If the files are already loaded, ask it to use them. Here is a
+request for a positive-mode DDA study.
 
 > I want to know which lipids I can annotate in these positive-mode LC-DDA files and which
 > individual chains the fragments support. Configure the processing wizard for this acquisition,
@@ -107,8 +107,9 @@ fragment search. Check both against weak, known fragment ions. The [estimation r
 explains how each value is obtained.
 
 Use **Optimize** when you have a specific processing problem and at least three comparable
-LC files. For example, if the same QC peak falls into different rows across injections,
-ask mzassist to compare candidate alignment settings, or click **Optimize** in the wizard.
+LC files. For example, if a QC peak shifts in retention time and falls into different rows
+across injections, ask mzassist to compare retention-time alignment settings or select
+**Inter sample RT tolerance** under **Optimize** in the wizard.
 The optimizer starts from a data-based estimate, runs trials and scores their feature lists.
 Compare the candidates, apply one, and check that the QC peak now aligns in the lipidomics
 batch. The trials skip lipid annotation, so their scores tell you about feature processing.
@@ -122,9 +123,10 @@ the wizard’s **Customization** step.
 
 ### Check the processing settings {#follow-a-feature-through-the-batch}
 
-Review the batch preview with mzassist, or click **Create batch** in the wizard. In the
-batch window, select a step and click **Setup** to inspect or change its settings. In
-**Import MS data**, confirm the test files and include your blank here if you acquired one.
+Review the batch preview with mzassist. If you want to edit a step or add a blank,
+ask it to open the batch in mzmine. In the manual workflow, click **Create batch** in
+the wizard. In either case, select a step and click **Setup** to inspect or change it.
+Under **Import MS data**, confirm the test files and add your blank if you acquired one.
 
 The same LC processing steps carry over between vendors. Review the import filters and use
 your own peak widths, noise levels and mass errors. The supplied plasma batch uses an
