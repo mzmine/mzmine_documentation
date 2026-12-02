@@ -291,7 +291,7 @@ Select **Create batch**, then open **Lipid Annotation** in the queue to [configu
 lipid search](module_docs/id_lipid_annotation/lipid-annotation.md#configure-a-search).
 Set the lipid classes, chain ranges, adduct exclusions and fragment search for your acquisition.
 Use the [LC-MS/MS lipidomics guide](workflows/lipidomics/lc-msms-lipidomics.md#using-your-own-data)
-to build a batch and check it on a pilot sample.
+to set up a batch with mzassist or in the wizard and check a lipid assignment on your own files.
 
 #### Spectral library files
 

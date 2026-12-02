@@ -18,6 +18,21 @@ example](#get-the-raw-file-and-batch). One spectrum supports individual chains
 
 ## Using your own data
 
+Start with a **test run on your own files**. Its purpose is to follow a peak in the raw
+data to a feature in the table, then check what lipid name its fragments support. If you have
+one LC-MS/MS file, use that file. If you have a series acquired with the same method,
+choose a pooled quality-control (QC) injection or a sample representative of the study.
+Include a second injection with peaks in common, such as a repeat QC, to check alignment.
+If you acquired a blank, keep it for the
+background check when you run the batch.
+
+You can [ask mzassist to set up and run the workflow](#set-up-with-mzassist) or
+[configure it yourself in mzwizard](#build-an-lc-batch). If you already have a feature list
+with assigned MS/MS spectra, you can skip raw-data processing. Run **Feature list methods →
+Annotation → Search spectra → Lipid Annotation** on that list with your chosen
+[lipid search settings](../../module_docs/id_lipid_annotation/lipid-annotation.md#configure-a-search),
+then [inspect a lipid annotation](#verify-a-lipid-annotation).
+
 ### Choose the workflow for your acquisition {#choose-how-to-obtain-a-spectrum-for-each-feature}
 
 <a id="build-a-batch-for-your-lc-dda-study"></a>
@@ -42,68 +57,74 @@ and file format can be used for both.
   so you can check fragment assignments in the precursor’s retention time and mobility ranges.
   Follow the [LC ion mobility workflow](../imsworkflow/ion-mobility-data-processing-workflow.md).
 
-If your feature list already has assigned fragment spectra, run **Feature list methods →
-Annotation → Search spectra → Lipid Annotation** on that list. When it finishes, use the
-same steps to [verify a lipid annotation](#verify-a-lipid-annotation). See the
-[Lipid Annotation search settings](../../module_docs/id_lipid_annotation/lipid-annotation.md#configure-a-search)
-to configure the search on an existing list.
 For infusion, imaging, targeted MRM or MS1-only data, see [Other acquisition types](#other-acquisition-types).
 
-### Build a batch for a pilot sample {#build-an-lc-batch}
+### Set up the analysis with mzassist {#set-up-with-mzassist}
 
-Install and sign in to the desktop application before opening the wizard. See
-[Getting started](../../getting_started.md#install-update).
+<a id="estimate-lc-settings-with-mzassist"></a>
 
-1. Open **mzwizard → Processing wizard**. In **Data**, add a pooled quality control (QC) or
-   representative sample, plus a blank if available. Add multiple injections if you need
-   to check alignment. Choose the supported native file or
-   acquisition directory for your instrument. If conversion is required, use mzML that retains
+[Connect mzassist to mzmine](../../pro/mzassist-setup.md), select your test files in mzmine,
+and tell the assistant what you acquired and what you want to learn. Here is a request for
+a positive-mode DDA study.
+
+> I want to know which lipids I can annotate in these positive-mode LC-DDA files and which
+> individual chains the fragments support. Configure the processing wizard for this acquisition,
+> enable lipid annotation, and estimate peak-detection settings from the selected samples.
+> Show me the batch before running it. After the run, help me inspect a lipid feature and its spectrum.
+
+mzassist can set the chromatography, instrument, ion mobility and acquisition presets, apply
+wizard settings such as **Annotate lipids**, and show the resulting batch. For DIA, it can
+also set the minimum correlation and number of points used to associate fragments with a
+precursor. You can ask it to [compare candidate settings](#estimate-the-peak-detection-settings),
+run the reviewed batch and open the resulting feature table. To change lipid-specific
+controls such as chain ranges or adduct exclusions, ask mzassist to open the batch, then
+edit **Lipid Annotation → Setup** in mzmine. The
+[mzassist method guide](../../pro/mzassist-methods.md) covers reviewing, editing and running a method.
+
+### Set up the analysis in mzwizard {#build-an-lc-batch}
+
+1. [Install mzmine and sign in](../../getting_started.md). Open **mzwizard → Processing wizard**.
+   In **Data**, select the study injections you chose for the test. Use the supported native
+   file or acquisition directory for your instrument. If you need to convert to mzML, retain
    MS1 and MS/MS scans, precursor information and retention times. Check the [file format
    and conversion options](../../data_conversion.md).
-2. Select your **Sample introduction** and **Mass spectrometer** presets. Set **Ion mode** for
-   the polarity to analyze. For a polarity-switching file, prepare separate positive and negative
-   runs. Leave **Ion mobility** off for data acquired without mobility separation.
-3. Choose **Workflow → DDA** or **Workflow → DIA** as above. Enable
-   [**Annotation → Annotate lipids**](../../wizard.md#annotate-lipids). For DIA, **Minimum
-   DIA correlated points** and **Minimum DIA correlation coefficient** are under **Workflow**.
-   Check those values using the precursor and fragment traces from the pilot.
+2. Select your **Sample introduction** and **Mass spectrometer** presets. Set **Ion mode**
+   to the polarity you want to analyze. Prepare separate positive and negative runs for a
+   polarity-switching file. Leave **Ion mobility** off unless your acquisition measured it.
+3. Choose **Workflow → DDA** or **Workflow → DIA** and enable
+   [**Annotation → Annotate lipids**](../../wizard.md#annotate-lipids). For DIA, **Workflow**
+   also contains **Minimum DIA correlated points** and **Minimum DIA correlation coefficient**.
 
-### Estimate the peak detection settings
+### When should I use Estimate or Optimize? {#estimate-the-peak-detection-settings}
 
-Click **Estimate** in the wizard to get starting values from your files. Review the
-results and confirm the ion mode before creating the batch.
+Use **Estimate** for a starting method. From one LC file it can estimate quantities such as
+peak width, minimum consecutive scans, minimum feature height and scan-to-scan *m/z* tolerance.
+With features shared by at least two files it can also estimate sample-to-sample *m/z* and
+retention-time tolerances. Click **Estimate** in the wizard or ask mzassist to run it and
+show which values changed. The MS2 noise threshold starts at the MS1 setting divided by 2.5,
+and the wizard uses the scan-to-scan *m/z* tolerance as a starting value for the lipid
+fragment search. Check both against weak, known fragment ions. The [estimation reference](../../module_docs/wizard_optimizer/wizard_estimate.md#estimated-parameters)
+explains how each value is obtained.
 
-#### Estimate LC settings with mzassist
+Use **Optimize** when you have a specific processing problem and at least three comparable
+LC files. For example, if the same QC peak falls into different rows across injections,
+ask mzassist to compare candidate alignment settings, or click **Optimize** in the wizard.
+The optimizer starts from a data-based estimate, runs trials and scores their feature lists.
+Compare the candidates, apply one, and check that the QC peak now aligns in the lipidomics
+batch. The trials skip lipid annotation, so their scores tell you about feature processing.
+You assess the lipid assignments from the fragments in the completed test run. The
+[optimizer guide](../../module_docs/wizard_optimizer/wizard_optimize.md#parameters-to-optimize)
+lists the settings and scoring options.
 
-To run the same estimate from an assistant, [set up mzassist](../../pro/mzassist-setup.md) to connect a desktop AI assistant to mzmine.
-Select your files in **mzwizard → Processing wizard → Data**, then ask the connected
-assistant to run the estimate.
-
-> Estimate feature-detection settings for my LC lipidomics files. Show the before-and-after
-> values, how many files contributed, and which values came from a rule. Stop before batch processing.
-
-mzassist runs mzmine’s native estimator and reports the changes it applied to the wizard.
-From MS1 isotope traces, mzmine can estimate peak width (full width at half maximum, FWHM),
-minimum consecutive scans, minimum feature height and MS1 scan-to-scan *m/z* tolerance.
-With features matched across at least two files, it can also estimate alignment tolerances
-for *m/z* and retention time. Run estimation before customizing the batch. It replaces the
-selected files’ MS1 mass lists and resets the wizard’s **Customization** step. The
-[estimation reference](../../module_docs/wizard_optimizer/wizard_estimate.md#estimated-parameters)
-explains how mzmine chooses files and calculates each value.
-
-**Check the fragment settings separately.** In absolute-intensity mode, mzmine estimates
-MS1 noise from isotope traces. In factor-of-lowest-signal mode, it starts with a factor of 5.
-The MS2 noise setting is the MS1 value divided by 2.5 in either mode. The wizard also copies
-the scan-to-scan *m/z* tolerance into the lipid fragment search. Inspect a weak diagnostic
-ion and the mass errors of known fragments to check both settings on your instrument. See
-the [first analysis with mzassist](../../pro/mzassist-first-analysis.md#prepare-a-simple-method)
-to follow the estimation step in context.
+Estimate or optimize before making custom batch edits. Estimation replaces the selected
+files’ MS1 mass lists, and applying either the estimates or an optimizer candidate resets
+the wizard’s **Customization** step.
 
 ### Check the processing settings {#follow-a-feature-through-the-batch}
 
-Click **Create batch** in the wizard to open the queue of processing steps. Select a step
-and click **Setup** to inspect it. Check feature detection, spectrum assignment and lipid
-search settings before running the queue.
+Review the batch preview with mzassist, or click **Create batch** in the wizard. In the
+batch window, select a step and click **Setup** to inspect or change its settings. In
+**Import MS data**, confirm the test files and include your blank here if you acquired one.
 
 The same LC processing steps carry over between vendors. Review the import filters and use
 your own peak widths, noise levels and mass errors. The supplied plasma batch uses an
@@ -111,7 +132,10 @@ your own peak widths, noise levels and mass errors. The supplied plasma batch us
 review **Import MS data → Advanced import → Scan filters**. Clear **Scan definition** if
 you want to include scans with other descriptions.
 
-| When you check this step | What to look for |
+Use the table to choose the starting settings and to find the step to revisit if a peak or
+fragment is lost in the test run.
+
+| Batch step | What to check on your test files |
 | --- | --- |
 | **Import MS data → Advanced import** | Check scan levels and polarity. Set MS1 and MS2 noise separately so weak reproducible peaks and diagnostic fragments survive mass detection. In the [raw data overview](../../visualization_modules/raw_data_overview/raw_data_overview.md), inspect the spectrum and enable **Show mass list** to see which ions survived. |
 | **Chromatogram builder**, **Smoothing**, and **Local minimum feature resolver** | Open extracted-ion chromatograms of standards or representative peaks. Make sure a narrow peak has enough scans to meet the minimum scan count. Check that the *m/z* window covers the measured drift and that smoothing preserves separate peak apices. |
@@ -120,14 +144,18 @@ you want to include scans with other descriptions.
 | **Lipid Annotation** | Choose the separation under **Lipid analysis type**, such as reversed phase or HILIC. Select **Lipid classes** and click **Show** beside **Side chain parameters** to set chain lengths and double bond equivalents. Use **Advanced → Ions to ignore** to exclude adducts incompatible with your polarity and mobile-phase additives. |
 | **Lipid Annotation → Search for lipid class specific fragments in MS/MS spectra** | Enable the search and click **Show** to configure the fragment tolerance and which spectra to search. Leave **Keep unconfirmed annotations** off for assignments that require fragment evidence. Set MS1 and MS2 tolerances from mass errors measured at each level. See the [Lipid Annotation settings reference](../../module_docs/id_lipid_annotation/lipid-annotation.md#configure-a-search) for the search options. |
 
-### Check a pilot before processing the full study
+### Run the test files and inspect the result {#check-a-pilot-before-processing-the-full-study}
 
-In the batch window, click **Save** to keep the edited queue as a `.mzbatch` file, then
-click **OK** to process the pilot. Find the result in the main window’s **Feature lists** pane.
+When the batch contains your test files and lipid settings, ask mzassist to run it. If you
+edited the queue in **Batch mode**, click **Save** to keep that version as a `.mzbatch` file
+and **OK** to run it. When processing finishes, open the resulting list in **Feature lists**
+or ask mzassist to open it and help you inspect a row.
 
 #### Verify a lipid annotation
 
 1. Pick a standard or familiar lipid with an expected precursor *m/z* and retention time.
+   If you have no standard, choose an annotated row with a clear peak and use its *m/z* and
+   retention time to locate the signal in the raw data.
    In **MS data files**, double-click the raw file to open **Raw data overview**. Select
    **Show XIC** and enter a mass range around the expected *m/z* to display its extracted-ion
    chromatogram. Find the peak at the expected retention time, then look for the corresponding
@@ -138,11 +166,12 @@ click **OK** to process the pilot. Find the result in the main window’s **Feat
 2. Check the spectrum associated with the row. For DDA, right-click the row and choose
    **Show → Most intense MS/MS** to see whether it has a paired scan. Compare the scan time
    with the feature’s peak boundaries and check the isolation window for nearby precursors.
+   If the row has no paired scan, check whether the instrument fragmented that precursor
+   during the peak before changing the pairing settings.
    For DIA, right-click the row and choose **Show → Pseudo spectrum** to compare each
    diagnostic fragment trace with the precursor peak. Co-eluting lipids can contribute
    fragments to the same window. See the [DIA spectrum view](../../module_docs/filter_diams2/dia_pseudo_ms2_builder.md#visualization)
-   for details. If the row has no assigned spectrum, check scan pairing or pseudo-spectrum
-   construction for that feature.
+   for details.
 3. If the row has a lipid annotation, right-click the list in **Feature lists** and choose
    **Show lipid dashboard**. Select the row in the table and read the annotation and adduct in
    **Lipid annotation quality**. In **Matched lipid signals**, check whether the highlighted
@@ -151,15 +180,25 @@ click **OK** to process the pilot. Find the result in the main window’s **Feat
    [cutoff example](#few-lipid-annotations) to see how score filtering affects retained results.
    To review more rows, follow the [dashboard review workflow](../../visualization_modules/lipid_annotation_qc_dashboard/lipid_annotation_qc_dashboard.md#typical-review-workflow).
 
-#### Run the full study
+#### Decide whether to use the method on more files {#run-the-full-study}
 
-For a cohort, confirm that the same standard or QC feature aligns across the pilot injections.
-Check the sample and blank signals if you have a blank.
-Adjust the [alignment tolerances](../lcmsworkflow/lcms-workflow.md#feature-alignment) from the
-observed *m/z* and retention-time differences. Save the batch again if you change any settings
-during the pilot. To run the full study, open **Project → Batch mode**, load that batch, and
-select the study files in **Import MS data → Setup**. Recheck
-the pilot if the acquisition method, sample matrix, instrument or collision energy changes.
+With repeat injections, inspect the chromatograms for the same lipid. Its measured peaks
+should fall in the same aligned row. If you included a blank, compare its signal at that
+*m/z* and retention time with the sample signal before attributing the peak to your sample.
+If processing splits a peak, pairs the wrong spectrum or filters out a fragment visible in
+the raw spectrum, adjust the relevant step and rerun the same files to see whether it fixes
+that problem. For an alignment problem, use the measured differences between injections
+to check the [alignment tolerances](../lcmsworkflow/lcms-workflow.md#feature-alignment).
+
+Once the settings preserve the peaks and fragment evidence you inspected, save the
+[batch that produced the result](../batch_processing/batch-processing.md#recreating-a-batch-from-processed-results).
+For a single file, continue reviewing lipids in that table. For a larger study acquired with
+the same method, ask mzassist to use the verified settings with the complete set of files and
+show you the batch. To reuse the saved batch yourself, open **Project → Batch mode**, load it
+and select the complete set in **Import MS data → Setup**. Include the test injections when
+aligning the study together. Check the files, alignment step and lipid settings, run the
+batch, and locate the checked feature in the resulting table. Repeat the small test when
+the acquisition method changes.
 
 ??? example "Why run each polarity separately?"
 
