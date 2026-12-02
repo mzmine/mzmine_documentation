@@ -260,8 +260,8 @@ The following fragmentation rule groups are currently supported:
 
 After annotation, matched lipids are stored directly on the feature list rows together with their annotation status and overall quality score.
 
-If another program reports more lipids from the same data, [compare the counts and the
-evidence each search accepts](../../workflows/lipidomics/lc-msms-lipidomics.md#few-lipid-annotations).
+If you expected more lipid annotations, [see how changing the minimum overall quality score
+affects which candidates mzmine retains](../../workflows/lipidomics/lc-msms-lipidomics.md#few-lipid-annotations).
 
 - Right-click the feature list and choose **Show lipid dashboard** to compare annotations
   across the list. Use the [dashboard views](../../visualization_modules/lipid_annotation_qc_dashboard/lipid_annotation_qc_dashboard.md)

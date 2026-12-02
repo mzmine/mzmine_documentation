@@ -51,9 +51,8 @@ once using its preferred lipid match. **Unique annotations** counts distinct ann
 rows. **Preferred level** changes how labels are shown in this dashboard. The fragments in the
 matched spectra determine the level you can report.
 
-If another program reports more lipids from the same data, [compare the two sets of
-annotations](../../workflows/lipidomics/lc-msms-lipidomics.md#few-lipid-annotations) to see
-where the counts diverge.
+If you expected more annotated rows, [follow the plasma example to see how the quality
+cutoff affects the count](../../workflows/lipidomics/lc-msms-lipidomics.md#few-lipid-annotations).
 
 Click a bar to emphasize that group in the Kendrick plot. Other groups appear in gray. To remove
 that selection, use **Summary filters → Clear filter**. Use the table’s own filters to restrict

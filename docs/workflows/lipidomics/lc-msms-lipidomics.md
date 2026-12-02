@@ -311,56 +311,29 @@ widths on that instrument.
   can return unconfirmed candidates. Report them as such. Resolving individual chains from
   fragment ions requires an MS/MS measurement.
 
-## Why did mzmine annotate fewer lipids than MS-DIAL or another tool? {#few-lipid-annotations}
+## Why did I get fewer lipid annotations than I expected? {#few-lipid-annotations}
 
-mzmine can report fewer lipids because it detected fewer peaks, assigned MS/MS to fewer of
-the same peaks, or searched a different set of lipid classes and adducts. Even for the same
-spectrum, the two programs can require different fragments or scores to accept a lipid name.
-You can distinguish these causes by comparing the feature tables from both programs.
-
-For example, the supplied plasma batch retained lipid annotations on **270 rows** at a
-minimum overall quality score of **60%**. Changing only that cutoff to **50%** gave **313
-annotated rows**. Both runs detected the same **2,836 features**, and **1,100** had assigned
-MS/MS. The lower cutoff admitted candidates on 43 more rows. Their fragment evidence still
-needs review.
+In the plasma example, lowering **Minimum overall quality score** from **60% to 50%**
+increased the number of features with a lipid annotation from **270 to 313**. Both runs
+detected the same **2,836 features**, and the same **1,100** had assigned MS/MS spectra.
+The cutoff determines which candidate annotations mzmine keeps. To choose a cutoff for
+your data, inspect the fragment evidence for candidates that appear when you lower it.
 
 ??? example "Reproduce the cutoff test in mzmine 4.11"
 
     Run the [plasma example](#get-the-raw-file-and-batch) at 60%. In a fresh project, load
-    the same RAW file and batch. In **Lipid Annotation → Setup**, change **Minimum overall
-    quality score [%]** to **50%**. Keep the fragment search enabled and **Keep unconfirmed
-    annotations** off, and run the batch. In each full feature table, set the
-    [**Fragment scans** filter](../../module_docs/lc-ms_featdet/featdet_results/featdet_results.md#search-types)
-    to a minimum of **1** to see the 1,100 rows with spectra. In the Lipid dashboard, compare
-    annotated rows using **Summary filters → Count mode → Rows**.
+    the same batch and select the same RAW file. In **Lipid Annotation → Setup**, change
+    **Minimum overall quality score [%]** to **50%**. Keep the fragment search enabled and
+    **Keep unconfirmed annotations** off. Run the batch and compare the totals in the Lipid
+    dashboard using **Summary filters → Count mode → Rows**.
 
-    Row **4272** (*m/z* 958.87890, 29.633 min) is present in both feature lists. At 60% it
-    has no retained lipid name. At 50% the proposed `TG 18:1_18:2_22:0` scores **57%**.
-    Right-click that row in the 50% result and choose **Show → Matched lipid signals** to inspect the
-    three chain losses in HCD scan **5442**.
+    Row **4272** (*m/z* 958.87890, 29.633 min) is present in both feature lists. Its proposed
+    `TG 18:1_18:2_22:0` scores **57%**, so the lipid name appears only in the 50% result.
+    Right-click that row and choose **Show → Matched lipid signals** to inspect the three
+    chain losses in HCD scan **5442**.
 
-**Compare like with like.** Start with the same QC injection and polarity in both programs
-and apply the same blank and sample filters. In an aligned MS-DIAL 5 table, check **Spectrum
-reference file name** to see which injection supplied the spectrum. [Export the complete mzmine feature list as
-CSV](../../module_docs/io/feat-list-export.md#csv) and keep unnamed peaks in both exports.
-Count each feature with an MS/MS-supported lipid annotation once. In MS-DIAL,
-**MS/MS assigned** indicates a spectrum is available. Check **MS/MS matched** for evidence
-of a spectral match. Tally [suggestions without MS2](https://systemsomicslab.github.io/msdial5tutorial/Explanation%20on%20each%20parameter%20of%20MS-Dial%205.html)
-separately. The supplied mzmine batch leaves **Keep unconfirmed annotations** off.
+When comparing counts across programs, check whether both require MS/MS evidence and report lipids at the same structural level.
 
-If you want to count *distinct lipid names*, count each name once across adducts and use the
-same structural level in both tables. For example, `TG 16:0_18:0_18:1` and `TG 52:1`
-agree at sum composition. Only the first name specifies the chains.
-
-**Find where the counts diverge.** Match rows across tables by measured precursor *m/z* and
-retention time, using tolerances appropriate for your data. Check the adduct where known and
-flag ambiguous pairs. For each class, tally peaks annotated by both tools, by mzmine alone,
-and by the other tool alone. In the class with the largest gap, look up those peaks in the
-complete tables, including the rows without names.
-
-| What you find in the two tables | What explains the difference or narrows it down |
-| --- | --- |
-| The other program reports peaks with no corresponding mzmine feature. | Check whether those peaks are present in the raw chromatograms. A peak present there can be lost at import, peak detection or filtering. Compare polarity, minimum peak height and blank filtering for that group. |
-| Both detected the peaks, but only one has usable MS/MS for them. | For DDA, compare which MS/MS scans were paired to each peak. For DIA, compare the reconstructed spectra. The [DDA and DIA instructions](#choose-how-to-obtain-a-spectrum-for-each-feature) show where to inspect each. |
-| Both have spectra, but a whole class or adduct is missing from mzmine. | Compare the lipid classes and adducts covered by the other program’s library or rules with mzmine’s [Lipid Annotation settings](../../module_docs/id_lipid_annotation/lipid-annotation.md#configure-a-search). Use **Show database** to check whether the selected classes and chain ranges generate the expected precursor. This plasma batch searches ten classes. |
-| Both searched the same candidate and only one accepted it, or they assigned different names to the same ion. | Compare the matched fragments for a representative spectrum. Do they support the class, the sum composition or the individual chains? The programs score candidates differently. To test a suspected cutoff, change only that setting in a fresh run and check which candidates appear, as in the plasma example. |
+If expected chromatographic peaks are missing from the feature table itself, use the
+[workflow optimization guide](../optimization/workflow_optimization.md#determine-which-step-to-optimize)
+to find the processing step where they disappear.
