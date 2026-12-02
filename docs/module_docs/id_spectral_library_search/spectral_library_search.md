@@ -41,20 +41,28 @@ Depending on the **MS level** (MS1 or MS2), all corresponding query scans (e.g.,
 
 ## My MS/MS spectrum has no library match. What does that mean? {#no-library-match}
 
-If mzmine searched your spectrum, an empty library match means that no reference spectrum in
-the selected libraries met your search criteria. In LC-MS/MS data, you can still track the
-feature by its measured *m/z* and retention time, compare its peak area across aligned samples,
-and inspect its fragment ions. Assigning a compound name requires additional evidence.
+If mzmine searched your MS/MS spectrum and returned no match, none of the reference spectra in
+the selected libraries met your search criteria. The compound’s identity remains open. You can
+still track an LC-MS feature by its measured *m/z* and retention time, compare its peak area
+across aligned samples, and inspect its fragment ions.
 
-1. **Was this spectrum searched?** In the feature table, check the row for an assigned MS/MS
-   spectrum with detected fragment peaks. Verify that **MS level filter** and **Merge & select
-   fragment scans** include it. If the row has no spectrum, check [scan pairing for DDA](../featdet_ms2_scan_pairing/ms2_scan_pairing.md)
-   or [pseudo-spectrum construction for DIA](../filter_diams2/dia_pseudo_ms2_builder.md).
+1. **Was this spectrum searched?** In the feature table, check **Fragment scans** for the row.
+   If the count is zero, the search had no MS/MS spectrum for this feature. Check
+   [scan pairing for DDA](../featdet_ms2_scan_pairing/ms2_scan_pairing.md) or
+   [pseudo-spectrum construction for DIA](../filter_diams2/dia_pseudo_ms2_builder.md).
+   If there are scans, right-click the row and choose **Show → Most intense MS/MS** to see
+   whether it contains fragment peaks. For a search run on a whole feature list, right-click
+   the list in **Feature lists**, choose **Show feature list summary**, and select the spectral
+   library search in the applied methods log. Check which libraries it used and whether
+   **MS level filter** and **Merge & select fragment scans** included the spectrum you expected.
 2. **If I expected a particular match, does the library contain a suitable reference for that
-   ion?** Look in the selected libraries for the same precursor ion (polarity and adduct)
-   measured under comparable fragmentation conditions. If you find a reference, compare its
-   precursor *m/z* with the feature’s and check whether the spectra meet your **Precursor m/z
-   tolerance**, **Min matched signals**, and **Similarity** settings.
+   ion?** [Browse the entries in the selected library](../tools_spectral_library_to_feature_list/spectral_library_to_feature_list.md#use-case-inspecting-a-spectral-library)
+   for the expected compound. Check the polarity and adduct. A library may contain a compound
+   measured as `[M+H]+` when your feature is `[M+Na]+`. If you find a reference for the same
+   ion, compare the precursor masses and fragment peaks. Precursor masses outside **Precursor
+   m/z tolerance**, too few shared peaks for **Min matched signals**, or a score below the
+   **Similarity** cutoff can each exclude that reference. Different fragmentation conditions
+   can change which peaks the two spectra share.
 
 ## **Parameters**
 
