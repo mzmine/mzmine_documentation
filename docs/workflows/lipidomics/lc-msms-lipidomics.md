@@ -18,7 +18,7 @@ example](#get-the-raw-file-and-batch). One spectrum supports individual chains
 
 ## Using your own data
 
-### Choose the workflow for your acquisition
+### Choose the workflow for your acquisition {#choose-how-to-obtain-a-spectrum-for-each-feature}
 
 <a id="build-a-batch-for-your-lc-dda-study"></a>
 
@@ -49,7 +49,7 @@ same steps to [verify a lipid annotation](#verify-a-lipid-annotation). See the
 to configure the search on an existing list.
 For infusion, imaging, targeted MRM or MS1-only data, see [Other acquisition types](#other-acquisition-types).
 
-### Build a batch for a pilot sample
+### Build a batch for a pilot sample {#build-an-lc-batch}
 
 Install and sign in to the desktop application before opening the wizard. See
 [Getting started](../../getting_started.md#install-update).
