@@ -59,7 +59,7 @@ Isotope filtering, pattern finding, and feature annotation can be performed anal
 
 Find co-located molecules using the [Image co-localization module](../../module_docs/group_imagecorrelate/image-colocalization.md).  
 
-## LC-Image aligner
+## If you also have LC-MS/MS data from the same specimen. { #lc-image-aligner }
 
 <!-- markdown-link-check-disable -->
 If an LC-MS dataset was acquired for the imaging sample, the results can be aligned using
