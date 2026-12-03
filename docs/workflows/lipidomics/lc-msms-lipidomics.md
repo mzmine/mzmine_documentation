@@ -147,12 +147,11 @@ build the method for your data. Feature detection, lipid annotation and fragment
 carry over between vendors. How you associate fragments with a feature depends on the
 acquisition method.
 
-Choose a **first test injection** acquired with your study method. Use your only file, a pooled
-quality-control (QC) injection or a representative sample. Add a repeat injection to check
-alignment. Use the sample or QC files to estimate settings. If you have a blank, set it
-aside for the processing run so that background signal does not influence the estimate.
-You will follow one peak from these files into the feature table and inspect its fragments
-before deciding whether to reuse the method.
+Start with a representative study sample or a pooled quality-control (QC) injection acquired
+with your LC method. One injection is enough to follow a peak into the feature table and
+inspect its MS/MS spectrum. To check how well the same peak aligns across injections,
+include a second sample or QC with peaks in common. If you want to compare alternative
+processing settings, [use Optimize with at least three comparable injections](#estimate-the-peak-detection-settings).
 
 ### Choose the workflow for your acquisition {#choose-how-to-obtain-a-spectrum-for-each-feature}
 
@@ -224,6 +223,8 @@ edit **Lipid Annotation → Setup** in mzmine. The
 
 Use **Estimate** for a starting method. From one LC file it can estimate quantities such as
 peak width, minimum consecutive scans, minimum feature height and scan-to-scan *m/z* tolerance.
+With the absolute-intensity detector, it estimates MS1 noise from the intensities at which
+isotope signals fade into noise in that file.
 With features shared by at least two files it can also estimate sample-to-sample *m/z* and
 retention-time tolerances. Click **Estimate** in the wizard or ask mzassist to run it and
 show which values changed. The wizard derives starting MS2 settings from MS1. Check that the
@@ -235,12 +236,22 @@ Use **Optimize** when you have a specific processing problem and at least three 
 LC files. For example, if a QC peak shifts in retention time and falls into different rows
 across injections, ask mzassist to compare retention-time alignment settings or select
 **Inter sample RT tolerance** under **Optimize** in the wizard.
-The optimizer starts from a data-based estimate, runs trials and scores their feature lists.
-Compare the candidates, apply one, and check that the QC peak now aligns in the lipidomics
-batch. The trials skip lipid annotation, so their scores tell you about feature processing.
-You assess the lipid assignments from the fragments in the completed test run. The
+The optimizer starts from a data-based estimate and runs trials with different settings.
+Its default score rewards consistent isotope ratios across injections. Repeat injections
+of a pooled QC work well for this comparison. You can also use similar study samples
+acquired with the same method. Apply a candidate and check that the peak now aligns in
+the lipidomics batch. The trials skip lipid annotation. Check the fragments in the
+completed test run to assess the lipid assignment. The
 [optimizer guide](../../module_docs/wizard_optimizer/wizard_optimize.md#parameters-to-optimize)
 lists the settings and scoring options.
+
+**Where does a blank fit?** A blank lets you check whether a peak also occurs in the
+background. Both Estimate and Optimize can run on study samples alone. The wizard
+[chooses files for tuning by filename](../../module_docs/wizard_optimizer/wizard_estimate.md#representative-files).
+For example, with two sample injections and one blank selected, it uses all three.
+In that case, estimate settings on the two samples, then include the blank when you
+process them together. With three QC injections recognized by filename and a blank,
+the wizard uses the three QCs for tuning.
 
 Estimate or optimize before making custom batch edits. Estimation replaces the selected
 files’ MS1 mass lists, and applying either the estimates or an optimizer candidate resets
@@ -248,10 +259,10 @@ the wizard’s **Customization** step.
 
 ### Check the processing settings {#follow-a-feature-through-the-batch}
 
-Review the batch preview with mzassist. If you want to edit a step or add a blank,
-ask it to open the batch in mzmine. In the manual workflow, click **Create batch** in
-the wizard. In either case, select a step and click **Setup** to inspect or change it.
-Under **Import MS data**, confirm the test files and add your blank if you acquired one.
+Review the batch preview with mzassist, or click **Create batch** in mzwizard. To change
+a step with mzassist, ask it to open the batch in mzmine. Select the step and click **Setup**.
+Under **Import MS data**, confirm that the batch includes the test injections and any blank
+you want to use for the background comparison.
 
 If you loaded the plasma batch as a starting point, check **Import MS data → Advanced import
 → Scan filters**. Its `FTMS*` filter keeps the high-resolution scans in the example. Clear
