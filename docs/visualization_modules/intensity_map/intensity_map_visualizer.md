@@ -38,7 +38,7 @@ that were already read stay sharp while panning.
 - **Right-click on raw data files → Show 2D visualizer** or **Show 3D visualizer** does the same
   from the raw data list.
 - **Double-click on an imaging file** opens it as an image in the 2D visualizer.
-- **Right-click on a feature list row:**
+- **Right-click on a feature list row → Show:**
     - **Feature in 2D** and **Feature in 3D** open the feature in all raw data files of the feature
       list, side by side, see [Features from the feature table](#features-from-the-feature-table).
     - **Image** opens the image of an imaging feature.
@@ -266,6 +266,30 @@ in pixels. As in the image viewer of mzmine, the origin is at the top left, and 
 with its color range at the 50 % and 98 % quantiles of its intensities.
 
 ![Image with scale bar](img/image_2d.png)
+
+<span id="try-the-imzml-example"></span>
+
+???+ "Reproduce this pixel spectrum in mzmine 4.11"
+
+    1. Save [image-centroid.imzML](https://raw.githubusercontent.com/mzmine/mzmine/0b8392161d8aca1fb6cb836d26830aa73ed7b280/mzmine-community/src/test/resources/rawdatafiles/additional/image-centroid.imzML)
+       and [image-centroid.ibd](https://raw.githubusercontent.com/mzmine/mzmine/0b8392161d8aca1fb6cb836d26830aa73ed7b280/mzmine-community/src/test/resources/rawdatafiles/additional/image-centroid.ibd)
+       in the same folder (about 63 MB together). If your browser displays the XML, right-click
+       the link and use **Save Link As** to keep the original filename. This is an electrospray imaging acquisition.
+    2. In **MS data files**, double-click `image-centroid.imzML` to open the 2D visualizer.
+       If it is your first time opening these data, drag only the `.imzML` file into the tab first.
+    3. Select pixel **(43, 8)**, near **(3,870 µm, 720 µm)** on the map. Its spectrum (scan 1116) has
+       its strongest peak at **m/z 281.2487**. Under **Overlays**, enter `281.2437-281.2537`
+       in **m/z or range** and press **Enter**. Look for stronger signal along parts of the upper
+       and left edges.
+    4. Select the imaging file in **MS data files**, then choose **Visualization → Raw data →
+       3D visualizer**. Set **Data source** to **Raw data**. In the two **m/z** fields, enter
+       `281.2437` for the lower bound and `281.2537` for the upper bound. Select **OK**. The
+       bright band from the 2D map appears as a raised band in the 3D view.
+
+    [![Raw 3D ion image from mzmine 4.11.0 showing the raised band along the upper-left edge](img/imzml-example-ion-map-3d.png)](img/imzml-example-ion-map-3d.png)
+
+    To find this signal in a processed feature table, follow the
+    [imzML feature example in the imaging workflow](../../workflows/imagingworkflow/imaging-workflow.md#reproduce-the-imzml-feature).
 
 - Several m/z windows of one file are shown side by side, one image each. The titles show the m/z
   and, with a feature list chosen in the labels menu, the annotations in this window.
