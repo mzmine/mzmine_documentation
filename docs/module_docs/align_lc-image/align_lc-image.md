@@ -2,9 +2,14 @@
 
 ## **Description**
 
-:material-menu-open: **Feature list methods → Alignment → LC-Image-Aligner**
+:material-menu-open: **Feature list methods → Alignment → LC-Image Aligner**
 
-Aligns LC and imaging measurements based on m/z and mobility.Images are aligned to all LC features that match, only the best match is retained.
+The aligner takes one (pre-aligned) LC feature list and one or more imaging feature lists. It
+creates a new feature list from the LC rows and adds to each LC row the best matching feature
+from each imaging file, using *m/z* and, when enabled and available, mobility.
+An image can appear in more than one LC row. Use the [LC-MS/MS and ion image
+workflow](../../workflows/imagingworkflow/lc-msms-ion-images.md) to inspect the LC fragment
+spectrum and competing matches before using an LC annotation to interpret an image.
 
 ## **Parameters**
 
