@@ -5,41 +5,163 @@ description: Annotate lipids in LC-MS/MS data with mzmine. Set up DDA or DIA pro
 
 # Analyze LC-MS/MS lipidomics data in mzmine
 
-Which lipids can you annotate in your LC-MS/MS data, and how specific can you be about their
-structure? mzmine detects chromatographic peaks and assigns tandem mass spectra where available.
-**Lipid Annotation** proposes lipid names from the precursor mass and checks the spectra
-for fragments expected for each lipid class and adduct. The built-in rules work without
-a spectral library.
+How specifically can you name a lipid from an LC-MS/MS measurement? In mzmine, start with a
+chromatographic feature and its associated MS/MS spectrum. **Lipid Annotation** uses the
+precursor *m/z* to propose candidate lipid ions and checks their expected fragments against
+the spectrum. Headgroup fragments can support the lipid class while leaving several chain
+combinations consistent with the precursor mass. Chain-specific fragments can show how that
+total is divided among the fatty acyl chains.
 
-Use the [workflow for your own data](#using-your-own-data) to build a batch and verify a
-first annotation. To learn what the fragments can tell you, [run the Thermo RAW plasma
-example](#get-the-raw-file-and-batch). One spectrum supports individual chains
-(**TG 16:0_18:0_18:1**) and another supports the combined chain composition (**PC 38:4**).
+- **Learning to interpret an annotation?** [Run the plasma example](#get-the-raw-file-and-batch)
+  and compare two features in the Lipid dashboard. One spectrum supports the three chains of
+  **TG 16:0_18:0_18:1**. The other supports **PC 38:4**, the sum across two chains.
+- **Starting with your own LC files?** [Set up a DDA or DIA lipidomics workflow](#using-your-own-data)
+  for your acquisition and test it on a representative injection.
+- **Already have a feature list?** [Search its associated spectra or review an existing lipid
+  match](#start-from-a-feature-list). The built-in fragmentation rules work without a spectral library.
+
+## Run the Thermo RAW plasma example {#get-the-raw-file-and-batch}
+
+Use a fresh mzmine 4.11 project to reproduce two different levels of lipid annotation
+from the same positive-ion DDA acquisition. mzmine reads this Thermo `.raw` file directly on
+Windows, Linux and macOS. Follow the [installation](../../getting_started.md#install-update)
+and [sign-in instructions](../../getting_started.md#sign-in-sign-up) if you are new to mzmine.
+
+1. Download the [NIST plasma RAW file (44.8 MB)](https://massive.ucsd.edu/ProteoSAFe/DownloadResultFile?file=f.MSV000085508/raw/Raw_Spectrum_Files/Reference_pop_plasma_lipid/UDN_BG_B_P_QC-NIST_L_002_POS_22Sep16_Lola-WCSH8005.raw&forceDownload=true)
+   and the [processing batch (.mzbatch)](nist-plasma-hcd-4.11.mzbatch). The RAW file contains
+   the spectra. The batch stores the seven processing steps and their settings for this single
+   positive-mode injection.
+2. Open **Project → Batch mode**. Click **Load** and select
+   `nist-plasma-hcd-4.11.mzbatch`. In **Add Batch Steps**, choose **Replace**. You can inspect
+   the [plasma batch settings](#inspect-the-settings-used-in-the-example) in this queue.
+3. Select **Import MS data**, the first step, and click **Setup**. Next to **File names**,
+   click **Select files** and choose the downloaded `.raw` file. Click **OK** to return to the
+   queue. Click **OK** in the batch window to start processing.
+4. Follow progress in the task overview. When processing finishes, open the **Feature lists**
+   tab on the left and look for the list ending in **eics sm r deiso**. In mzmine 4.11.0
+   on macOS (Apple Silicon), it contained **2,836 feature rows**, of which **270** had
+   lipid annotations.
+
+??? note "Acquisition and file details"
+    This is a NIST SRM 1950 plasma quality-control injection from a Thermo Scientific Orbitrap
+    Velos Pro with reversed-phase LC and positive electrospray ionization. The instrument
+    selected four DDA precursors per survey scan and fragmented each by higher-energy
+    collisional dissociation (HCD, normalized collision energy 30) and ion-trap
+    collision-induced dissociation (CID, 35). Kyle and colleagues describe the full acquisition
+    in the [dataset paper](https://doi.org/10.1038/s41597-021-00894-y). The file is available under
+    CC0 in [MassIVE deposit MSV000085508](https://doi.org/10.25345/C5P11F).
+
+    The RAW is 44,805,896 bytes. Its SHA-256 checksum is
+    `fb4a1b63b4655281a2b695cecc5a14833bd522eaf0a8b7a761279ca7f5d6945b`.
+
+<a id="inspect-the-two-spectra"></a>
+
+### Review the two lipids in the dashboard {#review-the-two-lipids}
+
+1. In the main window’s **Feature lists** pane, right-click the list ending in **eics sm r
+   deiso** and choose **Show lipid dashboard**.
+2. In the table at the bottom of the dashboard, enter **4102** in the **ID** filter and
+   select the row. **ID** identifies the feature in this list. Read the preferred annotation
+   and its adduct in **Lipid annotation quality**, then check the highlighted peaks in
+   **Matched lipid signals**.
+3. Right-click the row and choose **Show → Matched lipid signals** to open the spectrum
+   separately. Under **Raw data information → Matched Scan number**, check for scan **5285**.
+   The scan number identifies the spectrum in the RAW file. The plot marks calculated masses,
+   which can differ slightly from the measured values in the tables below.
+
+[![Lipid dashboard with 4102 in the ID filter at the bottom, the TG quality card in the upper center and the three annotated fragment peaks at upper right.](nist-plasma-lipid-dashboard.png)](nist-plasma-lipid-dashboard.png)
+
+With row 4102 selected, **Lipid annotation summary** still counts all 270 annotated rows.
+The **68% Overall quality** and **60% explained intensity** in the quality card refer to the
+selected TG match.
+
+#### TG chain losses support a molecular-species annotation {#row-4102-identifies-three-fatty-acyl-chains}
+
+Keep row **4102** selected (*m/z* **878.81614**, **28.820 min**). In HCD scan **5285**
+at **28.864 min**, look for three products of the ammonium adduct `[M+NH4]+`. Each product
+forms when the precursor loses ammonia and one fatty acid. The mass lost identifies the
+carbon count and number of double bonds in that chain.
+
+| Measured product *m/z* | Fatty acid lost with ammonia |
+| ---: | --- |
+| 605.5516 | 16:0 |
+| 577.5195 | 18:0 |
+| 579.5343 | 18:1 |
+
+![HCD scan 5285, enlarged around the three chain-loss peaks at m/z 577.5195, 579.5343 and 605.5516.](tg-chain-losses.png)
+
+For example, the product at *m/z* 579.5343 supports an 18-carbon fatty acid with one
+double bond (18:1). Together, these losses support the triacylglycerol **TG 16:0_18:0_18:1** at
+*molecular-species level*. The underscores leave the positions on glycerol unspecified.
+The 18:1 loss also leaves the position of its double bond open. To compare with the authors’ result, open
+[Kyle et al.’s supplementary Table S5](https://doi.org/10.6084/m9.figshare.12440351). Row 291 of
+the `lipid_mz_rt_ions` sheet reports the same TG and three losses at 28.81 min.
+
+#### PC precursor mass and headgroup fragments support the sum composition {#row-1992-supports-only-the-combined-chain-composition}
+
+Return to the dashboard and replace **4102** with **1992** in the **ID** filter. Select
+the feature at *m/z* **832.58110** and **20.693 min**. Open **Show → Matched lipid signals**
+from the row and inspect HCD scan **3413** at **20.630 min**. The precursor is the sodium
+adduct `[M+Na]+`. All three matched products reflect the phosphocholine headgroup.
+
+| Measured product *m/z* | Assignment |
+| ---: | --- |
+| 146.9818 | Sodium-containing headgroup ion, C₂H₅O₄PNa⁺ |
+| 649.5171 | Loss of phosphocholine (C₅H₁₄NO₄P) from the precursor |
+| 773.5097 | Loss of trimethylamine (C₃H₉N) from the precursor |
+
+![HCD scan 3413 showing the three matched phosphocholine headgroup signals.](pc-headgroup-signals.png)
+
+The precursor mass and those fragments support **PC 38:4** at *species level*. Its two
+chains contain 38 carbons and four double bonds in total. Both 18:0 + 20:4 and 18:1 + 20:3
+fit that sum. A weak peak at *m/z* 526.3277 is compatible with loss of a 20:3 fatty acid,
+but the complementary 18:1 products are absent.
+Keep the summed label. This PC scores **74% overall quality**, higher than the TG at
+**68%**. The matched ions determine which chain details you can report.
+
+To extend the review to other rows, clear the table’s **ID** filter. Click a lipid class in
+**Lipid annotation summary**, then click a point in the **Kendrick mass plot** to select its
+row and inspect its spectrum. Follow the [dashboard review workflow](../../visualization_modules/lipid_annotation_qc_dashboard/lipid_annotation_qc_dashboard.md#typical-review-workflow)
+to assess outliers, compare candidates and decide whether to edit an annotation.
+
+## Start from a processed feature list {#start-from-a-feature-list}
+
+If your feature list already contains lipid matches, right-click it under **Feature lists** and
+choose **Show lipid dashboard**. Select the row you want to review. Read its proposed name and
+adduct in **Lipid annotation quality**, then check the highlighted ions in **Matched lipid signals**.
+Use the [two annotated plasma spectra](#review-the-two-lipids) to recognize the difference
+between chain and headgroup evidence.
+
+If the list has associated MS/MS spectra and you still need lipid names, open **Feature list
+methods → Annotation → Search spectra → Lipid Annotation**. Select the list, choose the
+classes and adducts relevant to your sample and enable the fragment search. The
+[Lipid Annotation setup](../../module_docs/id_lipid_annotation/lipid-annotation.md#configure-a-search)
+shows where to set the tolerances and require fragment evidence. When the search finishes,
+open the Lipid dashboard for the resulting list.
 
 ## Using your own data
 
-Start with a **test run on your own files**. Its purpose is to follow a peak in the raw
-data to a feature in the table, then check what lipid name its fragments support. If you have
-one LC-MS/MS file, use that file. If you have a series acquired with the same method,
-choose a pooled quality-control (QC) injection or a sample representative of the study.
-Include a second injection with peaks in common, such as a repeat QC, to check alignment.
-If you acquired a blank, include it in the processing run to check for background signal.
+The plasma batch processes one positive-mode DDA injection. For another acquisition, use
+your instrument’s [supported file format or conversion route](../../data_conversion.md) and
+build the method for your data. Feature detection, lipid annotation and fragment review
+carry over between vendors. How you associate fragments with a feature depends on the
+acquisition method.
 
-You can [ask mzassist to set up and run the workflow](#set-up-with-mzassist) or
-[configure it yourself in mzwizard](#build-an-lc-batch). If you already have a feature list
-with assigned MS/MS spectra, you can skip raw-data processing. Run **Feature list methods →
-Annotation → Search spectra → Lipid Annotation** on that list with your chosen
-[lipid search settings](../../module_docs/id_lipid_annotation/lipid-annotation.md#configure-a-search),
-then [inspect a lipid annotation](#verify-a-lipid-annotation).
+Choose a **first test injection** acquired with your study method. Use your only file, a pooled
+quality-control (QC) injection or a representative sample. Add a repeat injection to check
+alignment. Use the sample or QC files to estimate settings. If you have a blank, set it
+aside for the processing run so that background signal does not influence the estimate.
+You will follow one peak from these files into the feature table and inspect its fragments
+before deciding whether to reuse the method.
 
 ### Choose the workflow for your acquisition {#choose-how-to-obtain-a-spectrum-for-each-feature}
 
 <a id="build-a-batch-for-your-lc-dda-study"></a>
 
-In **mzwizard → Processing wizard**, choose **Workflow** by how the instrument acquired the
-fragment spectra (labeled MS2 in mzmine). Check the acquisition method or ask the facility whether it used
-data-dependent acquisition (DDA) or data-independent acquisition (DIA). The same vendor
-and file format can be used for both.
+The acquisition method determines how mzmine associates fragments with a feature. Check the
+instrument method for data-dependent acquisition (DDA) or data-independent acquisition (DIA).
+Use that information with mzassist or in **mzwizard → Processing wizard**. mzmine labels fragment
+spectra **MS2** in these controls.
 
 - **LC-DDA.** Choose **Workflow → DDA**. In DDA, the instrument selects a precursor for each
   MS/MS scan. mzmine pairs the acquired scans to chromatographic peaks using precursor
@@ -56,27 +178,30 @@ and file format can be used for both.
   so you can check fragment assignments in the precursor’s retention time and mobility ranges.
   Follow the [LC ion mobility workflow](../imsworkflow/ion-mobility-data-processing-workflow.md).
 
-For infusion, imaging, targeted MRM or MS1-only data, see [Other acquisition types](#other-acquisition-types).
+For one of these LC methods, [configure the wizard with mzassist](#set-up-with-mzassist) or
+[set it up yourself](#build-an-lc-batch). For infusion, imaging, targeted MRM or MS1-only data,
+see [other acquisition types](#other-acquisition-types).
 
 ### Set up the analysis with mzassist {#set-up-with-mzassist}
 
 <a id="estimate-lc-settings-with-mzassist"></a>
 
 [Connect mzassist to mzmine](../../pro/mzassist-setup.md) and tell the assistant what you
-acquired and what you want to learn. Ask it to import the test files and select them in
-mzmine’s file chooser. If the files are already loaded, ask it to use them. Here is a
+acquired and what you want to learn. Ask it to import the test files, then select them
+yourself in mzmine’s file chooser. If the files are already loaded, ask it to use them. Here is a
 request for a positive-mode DDA study.
 
 > I want to know which lipids I can annotate in these positive-mode LC-DDA files and which
 > individual chains the fragments support. Configure the processing wizard for this acquisition,
 > enable lipid annotation, and estimate peak-detection settings from the selected samples.
-> Show me the batch before running it. After the run, help me inspect a lipid feature and its spectrum.
+> Show me the batch before running it. Help me check a peak and its matched fragments afterward.
 
 mzassist can set the chromatography, instrument, ion mobility and acquisition presets, apply
 wizard settings such as **Annotate lipids**, and show the resulting batch. For DIA, it can
 also set the minimum correlation and number of points used to associate fragments with a
-precursor. You can ask it to [compare candidate settings](#estimate-the-peak-detection-settings),
-run the reviewed batch and open the resulting feature table. To change lipid-specific
+precursor. If the first method splits a peak or aligns repeat injections poorly, mzassist can
+[optimize selected settings and compare the trial results](#estimate-the-peak-detection-settings).
+It can also run the reviewed batch and open the resulting feature table. To change lipid-specific
 controls such as chain ranges or adduct exclusions, ask mzassist to open the batch, then
 edit **Lipid Annotation → Setup** in mzmine. The
 [mzassist method guide](../../pro/mzassist-methods.md) covers reviewing, editing and running a method.
@@ -101,10 +226,10 @@ Use **Estimate** for a starting method. From one LC file it can estimate quantit
 peak width, minimum consecutive scans, minimum feature height and scan-to-scan *m/z* tolerance.
 With features shared by at least two files it can also estimate sample-to-sample *m/z* and
 retention-time tolerances. Click **Estimate** in the wizard or ask mzassist to run it and
-show which values changed. The MS2 noise threshold starts at the MS1 setting divided by 2.5,
-and the wizard uses the scan-to-scan *m/z* tolerance as a starting value for the lipid
-fragment search. Check both against weak, known fragment ions. The [estimation reference](../../module_docs/wizard_optimizer/wizard_estimate.md#estimated-parameters)
-explains how each value is obtained.
+show which values changed. The wizard derives starting MS2 settings from MS1. Check that the
+MS2 noise threshold retains weak diagnostic ions and that the fragment tolerance covers their
+measured mass errors. The [estimation reference](../../module_docs/wizard_optimizer/wizard_estimate.md#estimated-parameters)
+explains how the values are obtained.
 
 Use **Optimize** when you have a specific processing problem and at least three comparable
 LC files. For example, if a QC peak shifts in retention time and falls into different rows
@@ -128,11 +253,10 @@ ask it to open the batch in mzmine. In the manual workflow, click **Create batch
 the wizard. In either case, select a step and click **Setup** to inspect or change it.
 Under **Import MS data**, confirm the test files and add your blank if you acquired one.
 
-The same LC processing steps carry over between vendors. Review the import filters and use
-your own peak widths, noise levels and mass errors. The supplied plasma batch uses an
-`FTMS*` scan filter specific to that file. If you reuse its queue for a different file,
-review **Import MS data → Advanced import → Scan filters**. Clear **Scan definition** if
-you want to include scans with other descriptions.
+If you loaded the plasma batch as a starting point, check **Import MS data → Advanced import
+→ Scan filters**. Its `FTMS*` filter keeps the high-resolution scans in the example. Clear
+**Scan definition** to include other scan descriptions and check the polarity and MS levels
+you intend to process. Choose noise levels, peak widths and mass tolerances from your own data.
 
 Use the table to choose the starting settings and to find the step to revisit if a peak or
 fragment is lost in the test run.
@@ -148,14 +272,14 @@ fragment is lost in the test run.
 
 ### Run the test files and inspect the result {#check-a-pilot-before-processing-the-full-study}
 
-When the batch contains your test files and lipid settings, ask mzassist to run it. If you
-edited the queue in **Batch mode**, click **Save** to keep that version as a `.mzbatch` file
-and **OK** to run it. When processing finishes, open the resulting list in **Feature lists**
+When the batch contains your test files and lipid settings, ask mzassist to run the reviewed
+method. If you have the queue open in **Batch mode**, click **Save** to keep that version as a
+`.mzbatch` file and **OK** to run it. When processing finishes, open the resulting list in **Feature lists**
 or ask mzassist to open it and help you inspect a row.
 
 #### Verify a lipid annotation
 
-1. Pick a standard or familiar lipid with an expected precursor *m/z* and retention time.
+1. **Find the peak.** Pick a standard or familiar lipid with an expected precursor *m/z* and retention time.
    If you have no standard, choose an annotated row with a clear peak and use its *m/z* and
    retention time to locate the signal in the raw data.
    In **MS data files**, double-click the raw file to open **Raw data overview**. Select
@@ -165,16 +289,16 @@ or ask mzassist to open it and help you inspect a row.
    If the raw peak is missing from the list, use the
    [workflow optimization guide](../optimization/workflow_optimization.md#determine-which-step-to-optimize)
    to find where it disappears.
-2. Check the spectrum associated with the row. For DDA, right-click the row and choose
+2. **Check which fragments belong to it.** For DDA, right-click the row and choose
    **Show → Most intense MS/MS** to see whether it has a paired scan. Compare the scan time
    with the feature’s peak boundaries and check the isolation window for nearby precursors.
    If the row has no paired scan, check whether the instrument fragmented that precursor
    during the peak before changing the pairing settings.
-   For DIA, right-click the row and choose **Show → Pseudo spectrum** to compare each
+   For DIA, right-click the row and choose **Show → Show Pseudo Spectrum** to compare each
    diagnostic fragment trace with the precursor peak. Co-eluting lipids can contribute
    fragments to the same window. See the [DIA spectrum view](../../module_docs/filter_diams2/dia_pseudo_ms2_builder.md#visualization)
    for details.
-3. If the row has a lipid annotation, right-click the list in **Feature lists** and choose
+3. **Choose the structural detail you can report.** If the row has a lipid annotation, right-click the list in **Feature lists** and choose
    **Show lipid dashboard**. Select the row in the table and read the annotation and adduct in
    **Lipid annotation quality**. In **Matched lipid signals**, check whether the highlighted
    peaks establish the class or also support individual chains. For a row with an assigned
@@ -230,141 +354,6 @@ the acquisition method changes.
   can return unconfirmed candidates. Report them as such. Resolving individual chains from
   fragment ions requires an MS/MS measurement.
 
-## Run the Thermo RAW plasma example {#get-the-raw-file-and-batch}
-
-Use a fresh mzmine 4.11 project to reproduce two different levels of lipid annotation
-from the same positive-ion DDA acquisition. mzmine reads this Thermo `.raw` file directly on
-Windows, Linux and macOS. Follow the [installation](../../getting_started.md#install-update)
-and [sign-in instructions](../../getting_started.md#sign-in-sign-up) if you are new to mzmine.
-
-1. Download the [NIST plasma RAW file (44.8 MB)](https://massive.ucsd.edu/ProteoSAFe/DownloadResultFile?file=f.MSV000085508/raw/Raw_Spectrum_Files/Reference_pop_plasma_lipid/UDN_BG_B_P_QC-NIST_L_002_POS_22Sep16_Lola-WCSH8005.raw&forceDownload=true)
-   and the [processing batch (.mzbatch)](nist-plasma-hcd-4.11.mzbatch). The RAW file contains
-   the spectra. The batch stores the seven processing steps and their settings for this single
-   positive-mode injection.
-2. Open **Project → Batch mode**. Click **Load** and select
-   `nist-plasma-hcd-4.11.mzbatch`. In **Add Batch Steps**, choose **Replace**. The queue now
-   shows the seven steps in the order mzmine will run them.
-3. Select **Import MS data**, the first step, and click **Setup**. Next to **File names**,
-   click **Select files** and choose the downloaded `.raw` file. Click **OK** to return to the
-   queue. Click **OK** in the batch window to start processing.
-4. Follow progress in the task overview. When processing finishes, open the **Feature lists**
-   tab on the left and look for the list ending in **eics sm r deiso**. In mzmine 4.11.0
-   on macOS 27.0.1 (Apple Silicon), it contained **2,836 feature rows**, of which **270** had
-   lipid annotations. [Open the Lipid dashboard and inspect the two results](#review-the-two-lipids).
-
-??? note "Acquisition and file details"
-    This is a NIST SRM 1950 plasma quality-control injection from a Thermo Scientific Orbitrap
-    Velos Pro with reversed-phase LC and positive electrospray ionization. The instrument
-    selected four DDA precursors per survey scan and fragmented each by higher-energy
-    collisional dissociation (HCD, normalized collision energy 30) and ion-trap
-    collision-induced dissociation (CID, 35). Kyle and colleagues describe the full acquisition
-    in the [dataset paper](https://doi.org/10.1038/s41597-021-00894-y). The file is available under
-    CC0 in [MassIVE deposit MSV000085508](https://doi.org/10.25345/C5P11F).
-
-    The RAW is 44,805,896 bytes. Its SHA-256 checksum is
-    `fb4a1b63b4655281a2b695cecc5a14833bd522eaf0a8b7a761279ca7f5d6945b`.
-
-<a id="inspect-the-two-spectra"></a>
-
-### Review the two lipids in the dashboard {#review-the-two-lipids}
-
-1. In the main window’s **Feature lists** pane, right-click the list ending in **eics sm r
-   deiso** and choose **Show lipid dashboard**.
-2. In the table at the bottom of the dashboard, enter **4102** in the **ID** filter and
-   select the row. **ID** identifies the feature in this list. Read the preferred annotation
-   and its adduct in **Lipid annotation quality**, then check the highlighted peaks in
-   **Matched lipid signals**.
-3. Right-click the row and choose **Show → Matched lipid signals** to open the spectrum
-   separately. Under **Raw data information → Matched Scan number**, check for scan **5285**.
-   The scan number identifies the spectrum in the RAW file. The plot marks calculated masses,
-   which can differ slightly from the measured values in the tables below.
-4. Return to the dashboard and replace **4102** with **1992** in the **ID** filter. Select
-   the second row and open its matched spectrum the same way. Check for scan **3413** and
-   compare what the highlighted ions tell you about the two lipids.
-
-[![Lipid dashboard with 4102 in the ID filter at the bottom, the TG quality card in the upper center and the three annotated fragment peaks at upper right.](nist-plasma-lipid-dashboard.png)](nist-plasma-lipid-dashboard.png)
-
-With row 4102 selected, the summary still counts 270 annotated rows across the list. The
-**68% Overall quality** and **60% explained intensity** in the quality card refer to this TG
-match.
-
-#### TG chain losses support a molecular-species annotation {#row-4102-identifies-three-fatty-acyl-chains}
-
-In the NIST plasma run, three fragment ions support reporting the triacylglycerol
-**TG 16:0_18:0_18:1** at *molecular-species level*. Each ion forms when the ammonium
-adduct loses ammonia and one fatty acid. The mass lost identifies the carbon count and
-number of double bonds in that chain.
-
-Row **4102** is the feature at **m/z 878.81614** and **28.820 min**. In HCD scan
-**5285** at **28.864 min**, look for these products of `[M+NH4]+`.
-
-| Measured product *m/z* | Fatty acid lost with ammonia |
-| ---: | --- |
-| 605.5516 | 16:0 |
-| 577.5195 | 18:0 |
-| 579.5343 | 18:1 |
-
-![HCD scan 5285, enlarged around the three chain-loss peaks at m/z 577.5195, 579.5343 and 605.5516.](tg-chain-losses.png)
-
-For example, the product at *m/z* 579.5343 supports an 18-carbon fatty acid with one
-double bond (18:1). Together, the three chains sum to TG 52:1. The underscores in
-`TG 16:0_18:0_18:1` leave their positions on glycerol unspecified. The 18:1 loss also leaves the
-position of its double bond open. To compare with the authors’ result, open
-[Kyle et al.’s supplementary Table S5](https://doi.org/10.6084/m9.figshare.12440351). Row 291 of
-the `lipid_mz_rt_ions` sheet reports the same TG and three losses at 28.81 min.
-
-#### PC precursor mass and headgroup fragments support the sum composition {#row-1992-supports-only-the-combined-chain-composition}
-
-In the NIST plasma run, the sodiated precursor mass and three headgroup-related fragments
-support reporting the phosphatidylcholine **PC 38:4** at *species level*. Its two fatty acyl
-chains contain 38 carbons and four double bonds in total. The matched fragments carry no
-information about how those carbons and double bonds are divided between the chains.
-
-Row **1992** is the feature at **m/z 832.58110** and **20.693 min**. The quality card
-gives the `[M+Na]+` match **74% overall quality**. Look for its three products in HCD
-scan **3413** at **20.630 min**.
-
-| Measured product *m/z* | Assignment |
-| ---: | --- |
-| 146.9818 | Sodium-containing headgroup ion, C₂H₅O₄PNa⁺ |
-| 649.5171 | Loss of phosphocholine (C₅H₁₄NO₄P) from the precursor |
-| 773.5097 | Loss of trimethylamine (C₃H₉N) from the precursor |
-
-![HCD scan 3413 showing the three matched phosphocholine headgroup signals.](pc-headgroup-signals.png)
-
-Both 18:0 + 20:4 and 18:1 + 20:3 fit the sum PC 38:4. A weak peak at *m/z* 526.3277
-is compatible with loss of a 20:3 fatty acid, but the complementary 18:1 products are absent.
-Keep the summed label when reporting this feature.
-
-To extend the review to other rows, clear the table’s **ID** filter. Click a lipid class in
-**Lipid annotation summary**, then click a point in the **Kendrick mass plot** to select its
-row and inspect its spectrum. Follow the [dashboard review workflow](../../visualization_modules/lipid_annotation_qc_dashboard/lipid_annotation_qc_dashboard.md#typical-review-workflow)
-to assess outliers, compare candidates and decide whether to edit an annotation.
-
-### Inspect the settings used in the example
-
-In **Project → Batch mode**, select a step and click **Setup**. The import filter keeps
-668 survey scans and 2,672 HCD scans, leaving out 2,672 lower-resolution CID scans. Check
-the scan definitions and analyzers in your own file before applying any scan filter.
-
-| Batch step | Setting in the plasma batch |
-| --- | --- |
-| **Import MS data → Advanced import** | Under **Scan filters**, **Scan definition** is `FTMS*`. **MS1 detector** and **MS2 detector** both use **Auto**, with noise levels of 2,000 and 100 respectively. |
-| **Chromatogram builder** and **Smoothing** | Select positive MS1. Require 3 consecutive scans at 5,000 intensity and a peak height of 30,000. The scan-to-scan tolerance is 0.003 Da or 7 ppm. Smooth with a 5-scan Savitzky–Golay window. |
-| **Local minimum feature resolver → MS/MS scan pairing** | Resolve peaks with at least 3 scans and a height of 30,000. Pair within the feature edges using a precursor tolerance of 0.01 Da or 10 ppm. |
-| **¹³C isotope filter** and **Isotopic peaks finder** | Keep **Never remove feature with MS2** enabled. The finder records the isotope envelope on the retained feature. |
-| **Lipid Annotation** | Choose **LC-MS (reversed phase)**. The batch searches 10 lipid classes, with 12–26 carbons and 0–6 double bond equivalents per chain. Odd chains are allowed. |
-| **Lipid Annotation → Search for lipid class specific fragments in MS/MS spectra** | Enable the search. Select **Input scans → All scans** and leave **Keep unconfirmed annotations** off. Use 0.005 Da or 5 ppm for MS1, 0.005 Da or 10 ppm for MS/MS, and a minimum overall quality score of 60%. |
-
-[![Lipid Annotation setup showing TG and PC subclasses, the precursor tolerance and the enabled MS/MS search.](nist-plasma-lipid-settings.png)](nist-plasma-lipid-settings.png)
-
-??? note "Which ten lipid classes are selected?"
-    The batch includes DG, TG, diacyl PC, alkylacyl PC, LPC, PE, LPE, ceramides
-    (N-acylsphingosines and N-acylsphinganines), sphingomyelins and cholesterol esters.
-    For the two examples, the relevant selections are **TG Triacylglycerols** and
-    **PC Diacylglycerophosphocholines**. See the [Lipid Annotation setup](../../module_docs/id_lipid_annotation/lipid-annotation.md#configure-a-search)
-    for class selection, adduct exclusions and the settings that control which matches are retained.
-
 ## Why did I get fewer lipid annotations than I expected? {#few-lipid-annotations}
 
 In the plasma example, lowering **Minimum overall quality score** from **60% to 50%**
@@ -393,3 +382,27 @@ report lipids at the same structural level.
 If expected chromatographic peaks are missing from the feature table itself, use the
 [workflow optimization guide](../optimization/workflow_optimization.md#determine-which-step-to-optimize)
 to find the processing step where they disappear.
+
+## Inspect the settings used in the example
+
+In **Project → Batch mode**, select a step and click **Setup**. The import filter keeps
+668 survey scans and 2,672 HCD scans, leaving out 2,672 lower-resolution CID scans. Check
+the scan definitions and analyzers in your own file before applying any scan filter.
+
+| Batch step | Setting in the plasma batch |
+| --- | --- |
+| **Import MS data → Advanced import** | Under **Scan filters**, **Scan definition** is `FTMS*`. **MS1 detector** and **MS2 detector** both use **Auto**, with noise levels of 2,000 and 100 respectively. |
+| **Chromatogram builder** and **Smoothing** | Select positive MS1. Require 3 consecutive scans at 5,000 intensity and a peak height of 30,000. The scan-to-scan tolerance is 0.003 Da or 7 ppm. Smooth with a 5-scan Savitzky–Golay window. |
+| **Local minimum feature resolver → MS/MS scan pairing** | Resolve peaks with at least 3 scans and a height of 30,000. Pair within the feature edges using a precursor tolerance of 0.01 Da or 10 ppm. |
+| **¹³C isotope filter** and **Isotopic peaks finder** | Keep **Never remove feature with MS2** enabled. The finder records the isotope envelope on the retained feature. |
+| **Lipid Annotation** | Choose **LC-MS (reversed phase)**. The batch searches 10 lipid classes, with 12–26 carbons and 0–6 double bond equivalents per chain. Odd chains are allowed. |
+| **Lipid Annotation → Search for lipid class specific fragments in MS/MS spectra** | Enable the search. Select **Input scans → All scans** and leave **Keep unconfirmed annotations** off. Use 0.005 Da or 5 ppm for MS1, 0.005 Da or 10 ppm for MS/MS, and a minimum overall quality score of 60%. |
+
+[![Lipid Annotation setup showing TG and PC subclasses, the precursor tolerance and the enabled MS/MS search.](nist-plasma-lipid-settings.png)](nist-plasma-lipid-settings.png)
+
+??? note "Which ten lipid classes are selected?"
+    The batch includes DG, TG, diacyl PC, alkylacyl PC, LPC, PE, LPE, ceramides
+    (N-acylsphingosines and N-acylsphinganines), sphingomyelins and cholesterol esters.
+    For the two examples, the relevant selections are **TG Triacylglycerols** and
+    **PC Diacylglycerophosphocholines**. See the [Lipid Annotation setup](../../module_docs/id_lipid_annotation/lipid-annotation.md#configure-a-search)
+    for class selection, adduct exclusions and the settings that control which matches are retained.
