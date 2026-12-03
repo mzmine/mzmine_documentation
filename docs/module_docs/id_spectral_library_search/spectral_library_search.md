@@ -68,9 +68,14 @@ area across aligned samples.
    reference, leave the feature unnamed or search a library that contains that ion. If you
    find a reference for the same ion, compare the precursor masses against **Precursor m/z tolerance** and the fragment
    peaks against **Spectral m/z tolerance**. Even within those tolerances, too few paired
-   peaks for **Min matched signals** or a score below the **Similarity** cutoff can exclude
+   peaks for **Minimum matched signals** or a score below the **Similarity** cutoff can exclude
    a reference. Check the collision energy if the reference lists it. Differences in
    fragmentation can change which peaks the spectra share.
+
+    If **Advanced** is enabled, also check the optional filters there. A reference outside an
+    enabled **Retention time tolerance** or **Retention index tolerance** is excluded. With
+    **CCS tolerance** enabled, a reference is excluded whenever the row or the library entry
+    has no CCS value, so libraries without ion mobility data return no matches.
 
 ## **Parameters**
 
@@ -124,7 +129,7 @@ Depending on the fragmentation method, e.g., collision induced dissociation (CID
 
 Therefore, this option enables the removal of the precursor signal (± 4 Da) prior to the matching. 
 
-#### **Min matched signals**
+#### **Minimum matched signals**
 
 The query mass list and spectral library entry must contain at least this number of matched (paired) m/z values (+- m/z tolerance). 
 
