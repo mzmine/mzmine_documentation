@@ -90,6 +90,9 @@ carbon count and number of double bonds in that chain.
 
 ![HCD scan 5285, enlarged around the three chain-loss peaks at m/z 577.5195, 579.5343 and 605.5516.](tg-chain-losses.png)
 
+*Redrawn from mzmine's matched-signal data for scan 5285, not a screenshot. The
+**Matched lipid signals** view in mzmine looks different.*
+
 For example, the product at *m/z* 579.5343 supports an 18-carbon fatty acid with one
 double bond (18:1). Together, these losses support the triacylglycerol **TG 16:0_18:0_18:1** at
 *molecular-species level*. The underscores leave the positions on glycerol unspecified.
@@ -112,10 +115,21 @@ adduct `[M+Na]+`. All three matched products reflect the phosphocholine headgrou
 
 ![HCD scan 3413 showing the three matched phosphocholine headgroup signals.](pc-headgroup-signals.png)
 
-The precursor mass and those fragments support **PC 38:4** at *species level*. Its two
-chains contain 38 carbons and four double bonds in total. Both 18:0 + 20:4 and 18:1 + 20:3
-fit that sum. A weak peak at *m/z* 526.3277 is compatible with loss of a 20:3 fatty acid,
-but the complementary 18:1 products are absent.
+*Redrawn from mzmine's matched-signal data for scan 3413, not a screenshot. The
+**Matched lipid signals** view in mzmine looks different.*
+
+The precursor mass alone does not settle the ion. The protonated `[M+H]+` ion of PC 40:7
+(theoretical *m/z* 832.5851) is about 5 ppm from this feature, inside the batch's 0.005 Da MS1
+window. The sodium-specific evidence supports `[M+Na]+` of PC 38:4: the sodium-containing ion at
+*m/z* 146.9818, and the losses of trimethylamine (59 Da) and phosphocholine (183 Da) from the
+precursor. The protonated phosphocholine ion at *m/z* 184.0733, which typically dominates
+spectra of `[M+H]+` PCs, is not visible in this spectrum. An unlabeled peak near *m/z* 627.5 is
+consistent with loss of sodium cholinephosphate (205 Da, theoretical *m/z* 627.5347).
+
+Together, these support **PC 38:4** at *species level*. Its two chains contain 38 carbons and
+four double bonds in total. Several chain pairs fit that sum, for example 18:0 + 20:4,
+18:1 + 20:3 or 16:0 + 22:4. A weak peak at *m/z* 526.3277 is compatible with loss of a 20:3
+fatty acid, but the complementary 18:1 products are absent.
 Keep the summed label. This PC scores **74% overall quality**, higher than the TG at
 **68%**. The matched ions determine which chain details you can report.
 
@@ -218,6 +232,10 @@ edit **Lipid Annotation → Setup** in mzmine. The
 3. Choose **Workflow → DDA** or **Workflow → DIA** and enable
    [**Annotation → Annotate lipids**](../../wizard.md#annotate-lipids). For DIA, **Workflow**
    also contains **Minimum DIA correlated points** and **Minimum DIA correlation coefficient**.
+4. Click **Create batch** and review the **Lipid Annotation** step. The wizard starts with all
+   lipid classes selected and chains of 4 to 26 carbons. The plasma batch is narrower, with
+   10 classes and 12 to 26 carbons per chain. Reduce the classes and chain range to those
+   plausible in your samples, as described in [Check the processing settings](#follow-a-feature-through-the-batch).
 
 ### When should I use Estimate or Optimize? {#estimate-the-peak-detection-settings}
 
@@ -278,7 +296,7 @@ fragment is lost in the test run.
 | **Chromatogram builder**, **Smoothing**, and **Local minimum feature resolver** | Open extracted-ion chromatograms of standards or representative peaks. Make sure a narrow peak has enough scans to meet the minimum scan count. Check that the *m/z* window covers the measured drift and that smoothing preserves separate peak apices. |
 | **MS/MS scan pairing** for DDA | Compare the recorded precursor *m/z* with the feature *m/z* to check the pairing tolerance. **Use feature edges** limits pairing to scans acquired within the peak boundaries. Inspect the isolation window for nearby precursors that could contribute fragments. |
 | **DIA pseudo MS2 builder** for DIA | Check the minimum points against the number of scans that sampled the window across a typical peak. Use a standard or familiar lipid to check the minimum correlation. Look for settings that retain diagnostic fragments that follow the precursor peak and exclude fragment traces that peak elsewhere. |
-| **Lipid Annotation** | Choose the separation under **Lipid analysis type**, such as reversed phase or HILIC. Select **Lipid classes** and click **Show** beside **Side chain parameters** to set chain lengths and double bond equivalents. Use **Advanced → Ions to ignore** to exclude adducts incompatible with your polarity and mobile-phase additives. |
+| **Lipid Annotation** | Choose the separation under **Lipid analysis type**, such as reversed phase or HILIC. Select **Lipid classes** and click **Show** beside **Side chain parameters** to set chain lengths and double bond equivalents. Use **Advanced → Ions to ignore** to exclude adducts incompatible with your polarity and mobile-phase additives. Every checked ion type is excluded. Wizard-built batches save every ion type as checked, so clear the list before you enable **Advanced**, then check only the adducts to exclude. |
 | **Lipid Annotation → Search for lipid class specific fragments in MS/MS spectra** | Enable the search and click **Show** to configure the fragment tolerance and which spectra to search. Leave **Keep unconfirmed annotations** off for assignments that require fragment evidence. Set MS1 and MS2 tolerances from mass errors measured at each level. See the [Lipid Annotation settings reference](../../module_docs/id_lipid_annotation/lipid-annotation.md#configure-a-search) for the search options. |
 
 ### Run the test files and inspect the result {#check-a-pilot-before-processing-the-full-study}
@@ -339,14 +357,25 @@ the acquisition method changes.
 
 ??? example "Why run each polarity separately?"
 
+    The **Chromatogram builder** builds features from MS1 scans of the polarity selected in
+    its scan filter. The plasma batch selects positive scans, so a negative-mode feature list
+    needs a second run. **Lipid Annotation** only matches each row to candidate ions of the
+    row's polarity. Positive and negative ions form different adducts, are checked against
+    different fragmentation rules, and depend on different mobile-phase additives. A separate
+    run per polarity lets you set **Advanced → Ions to ignore** for that polarity, for example
+    to keep either formate or acetate adducts in negative mode, and review each list on its own.
+
     We also ran the plasma batch settings on a polarity-switching Q Exactive HF file.
     To repeat the test, find `raw/Lipidomics/1-1.raw` in the
     [MassIVE MSV000084187 file list](https://massive.ucsd.edu/ProteoSAFe/dataset_files.jsp?task=4e56eb11276f4e9b9a80552b50b5c986).
     All 7,465 scans passed the `FTMS*` import filter, including 627 MS1 surveys of each polarity.
     With the builder set to positive, mzmine returned 255 rows with positive-ion lipid matches.
     A separate run selecting negative polarity at import and in the builder returned
-    93 rows with negative-ion matches. Review the adducts and spectra for each run to
-    judge the quality of those assignments.
+    93 rows with negative-ion matches. That negative run excluded no ion types, so formate and
+    acetate adducts were both searched. Because they differ by CH₂, the same mass difference as one
+    chain carbon, the [Lipid Annotation page](../../module_docs/id_lipid_annotation/lipid-annotation.md#ions-to-ignore)
+    warns that this combination can produce false positives. Treat the 93 rows as unreviewed
+    candidates, and check the adducts and spectra for each run before reporting them.
 
 ### Other acquisition types
 

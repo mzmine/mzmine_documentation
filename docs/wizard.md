@@ -290,6 +290,17 @@ instrument acquired the fragment spectra. Enable **Annotate lipids** under **Ann
 Select **Create batch**, then open **Lipid Annotation** in the queue to [configure the
 lipid search](module_docs/id_lipid_annotation/lipid-annotation.md#configure-a-search).
 Set the lipid classes, chain ranges, adduct exclusions and fragment search for your acquisition.
+
+The wizard's lipid step starts broad. It selects **all** lipid classes and allows chains of 4 to
+26 carbons with 0 to 6 double bond equivalents. The MS1 tolerance comes from
+[Sample-to-sample m/z tolerance](#sample-to-sample-mz-tolerance) (for QTOF presets, its absolute
+value with 5 ppm), and the MS2 tolerance from [Scan-to-scan m/z tolerance](#scan-to-scan-mz-tolerance).
+**Lipid analysis type** follows the **Sample introduction** preset, and the fragment search uses
+**Input scans → All scans**. The supplied plasma example batch is narrower: 10 classes and 12 to
+26 carbons per chain. Under **Advanced**, the generated step lists every ion type in **Ions to
+ignore**. If you enable **Advanced**, clear that list first and select only the adducts you want
+to exclude. Otherwise every ion type is excluded and no lipid is annotated.
+
 Use the [LC-MS/MS lipidomics guide](workflows/lipidomics/lc-msms-lipidomics.md#using-your-own-data)
 to set up a batch with mzassist or in the wizard and check a lipid assignment on your own files.
 
@@ -332,12 +343,14 @@ this workflow for targeted analysis and combine it with the [Local compound data
 
 #### DIA
 
-For LC data-independent acquisition, choose **DIA** with an HPLC, UHPLC or HILIC preset.
+The data-independent acquisition workflow processes MSe, broadband CID and all-ion fragmentation
+experiments, as well as windowed DIA. Choose **DIA** with an HPLC, UHPLC or HILIC preset.
 The wizard builds fragment chromatograms from MS/MS scans and uses their co-elution with
 MS1 features to assemble pseudo MS/MS spectra before alignment. Under **Minimum DIA correlated
 points**, set how many observations must support the comparison. **Minimum DIA correlation
 coefficient** sets the required similarity of the precursor and fragment peak shapes.
-[DIA processing and spectrum review](module_docs/filter_diams2/dia_pseudo_ms2_builder.md)
+The [DIA pseudo MS2 builder](module_docs/filter_diams2/dia_pseudo_ms2_builder.md) page describes
+spectrum construction and how to review the resulting spectra.
 
 #### Library generation
 

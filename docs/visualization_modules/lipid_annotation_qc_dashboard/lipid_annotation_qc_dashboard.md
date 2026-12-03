@@ -25,8 +25,9 @@ annotation.
    select the row. To explore a class, click its bar in **Lipid annotation summary**, then
    click a point in the **Kendrick mass plot**. The same row is selected in the table.
 2. **Check which candidate you are reviewing.** In **Lipid annotation quality**, read the
-   annotation and adduct on the first card, then check its mass error, MS2 diagnostics and
-   competing candidates. A missing ion identity means there is no independent adduct assignment
+   annotation and adduct on the first annotation card, then check its mass error, MS2 diagnostics
+   and competing candidates. Read any warnings above the cards. A card titled **Potentially
+   missed annotation** proposes a candidate that is not yet in the feature list. A missing ion identity means there is no independent adduct assignment
    from ion identity networking to cross-check. The lipid annotation can still specify an adduct.
 3. **Decide what the fragments support.** In **Matched lipid signals**, distinguish class or
    headgroup fragments from chain-specific fragments and neutral losses. To check the exact scan
@@ -54,9 +55,10 @@ matched spectra determine the level you can report.
 If you expected more annotated rows, [follow the plasma example to see how the quality
 cutoff affects the count](../../workflows/lipidomics/lc-msms-lipidomics.md#few-lipid-annotations).
 
-Click a bar to emphasize that group in the Kendrick plot. Other groups appear in gray. To remove
-that selection, use **Summary filters → Clear filter**. Use the table’s own filters to restrict
-the rows shown there.
+Click one or more bars to select those groups, and click a bar again to deselect it. The Kendrick
+plot colors the rows of the selected groups and shows all other rows in gray. The feature table
+is sorted by preferred annotation but still lists all rows. To remove the selection, use
+**Summary filters → Clear filter**. Use the table’s own filters to restrict the rows shown there.
 
 ### Kendrick Mass Plot
 
@@ -78,6 +80,14 @@ Each card shows the MS1 mass accuracy, MS2 diagnostics, ion-identity agreement, 
 interference with other candidates and, for LC data, elution order. The preferred candidate
 appears first. Scroll to compare alternatives, especially when candidates have the same exact
 mass or similar scores. Read the detail under a score bar to see the basis for that component.
+
+Above the cards, the pane shows warnings when something needs a closer look:
+
+- **Potential interference** from other annotations in the same row
+- **Potential false positive**, with the reason
+- **Potential isomer tie** when two candidates have the same overall quality score
+- **Potential false negative**, followed by a card for the possibly missed annotation
+
 The [Lipid Annotation parameters](../../module_docs/id_lipid_annotation/lipid-annotation.md#parameters)
 explain what goes into the overall score and how it controls which annotations are retained.
 

@@ -284,67 +284,7 @@
             <parameter name="Custom lipid classes" />
         </parameter>
         <parameter name="Advanced" selected="false">
-            <parameter name="Ions to ignore">
-                <item>No ionization</item>
-                <item>[2M+H]+</item>
-                <item>[2M+K-H2O]+</item>
-                <item>[2M+K]+</item>
-                <item>[2M+Na-H2O]+</item>
-                <item>[2M+Na]+</item>
-                <item>[2M-H]-</item>
-                <item>[3M+H-H2O]+</item>
-                <item>[3M+H]+</item>
-                <item>[3M+K-H2O]+</item>
-                <item>[3M+K]+</item>
-                <item>[3M-H]-</item>
-                <item>[M+2H+Na]3+</item>
-                <item>[M+2H]2+</item>
-                <item>[M+2Na]2+</item>
-                <item>[M+3Na]3+</item>
-                <item>[M+Br]-</item>
-                <item>[M+CF3COO]-</item>
-                <item>[M+CH3COO]-</item>
-                <item>[M+CO3]-</item>
-                <item>[M+Cl]-</item>
-                <item>[M+H+2Na]3+</item>
-                <item>[M+H+H2O]+</item>
-                <item>[M+H+K]2+</item>
-                <item>[M+H+Na]2+</item>
-                <item>[M+H-H2O]+</item>
-                <item>[M+H-NH3]+</item>
-                <item>[M+H-OH]+</item>
-                <item>[M+H2O]+</item>
-                <item>[M+H2PO4]-</item>
-                <item>[M+HCOO]-</item>
-                <item>[M+H]+</item>
-                <item>[M+H]2+</item>
-                <item>[M+K-2H]-</item>
-                <item>[M+K-H2O]+</item>
-                <item>[M+K]+</item>
-                <item>[M+Li]+</item>
-                <item>[M+NH4]+</item>
-                <item>[M+Na-2H]-</item>
-                <item>[M+Na-3H]2-</item>
-                <item>[M+Na-H2O]+</item>
-                <item>[M+Na]+</item>
-                <item>[M-2H+3K]+</item>
-                <item>[M-2H+3Na]+</item>
-                <item>[M-2H]-</item>
-                <item>[M-2H]2-</item>
-                <item>[M-CO2H+H]+</item>
-                <item>[M-H+2K]+</item>
-                <item>[M-H+2Na]+</item>
-                <item>[M-H+H2O]-</item>
-                <item>[M-H-H2O]-</item>
-                <item>[M-H-NH3]-</item>
-                <item>[M-H2O]+</item>
-                <item>[M-H]+</item>
-                <item>[M-H]-</item>
-                <item>[M]+</item>
-                <item>[M]-</item>
-                <item>[M]2+</item>
-                <item>[M]3+</item>
-            </parameter>
+            <parameter name="Ions to ignore" />
         </parameter>
     </batchstep>
 </batch>

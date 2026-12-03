@@ -18,7 +18,7 @@ For an end-to-end walkthrough from raw data to two reviewed annotations, follow 
 
 1. **Select a feature list.** For an MS/MS search, first detect masses in the fragment spectra
    and associate those spectra with the features. In LC-DDA data, [MS/MS scan pairing](../featdet_ms2_scan_pairing/ms2_scan_pairing.md)
-   can run during peak resolving or as the **Assign MS2 to feature** module.
+   can run during peak resolving or as the **Group MS2 scans with features** module.
 2. **Choose the analysis type and candidate space.** Match **Lipid analysis type** to your
    separation. Select chemically plausible **Lipid classes**, **Side chain parameters**, and
    **Advanced → Ions to ignore** for your sample, polarity and mobile-phase additives.
@@ -144,6 +144,8 @@ If selected, user-defined custom lipid classes are added to the search scope. Cl
 Selected ion notations can be excluded from annotation. This is especially important in negative mode when acetate or formate buffers are used as LC eluents. Many preset lipid classes contain fragmentation rules for both ion types, so excluding chemically implausible adducts can strongly reduce false positives.
 
 Since mzmine does not know the exact LC setup, it is recommended to rule out ion types that are unlikely to form in the experiment.
+
+The list only takes effect when **Advanced** is enabled. Every checked ion type is excluded, so check only the adducts you want to remove. A batch created by the processing wizard saves every ion type as checked with **Advanced** off. Clear the list before you enable **Advanced**, otherwise no lipid is annotated.
 
 !!! danger
 
@@ -279,7 +281,7 @@ affects which candidates mzmine retains](../../workflows/lipidomics/lc-msms-lipi
 
 ## Lipid annotation multi-row cleanup {#lipid-annotation-cleanup}
 
-:material-menu-open: **Feature list methods → Lipid annotation multi-row cleanup**
+:material-menu-open: **Feature list methods → Annotation → Lipid annotation multi-row cleanup**
 
 The same lipid is frequently annotated on several feature list rows, because it was detected as
 different ion species. If for example PC 36:2 is annotated as `[M+H]+` on one row and as `[M+Na]+`
@@ -355,7 +357,7 @@ Defines which rows compete as duplicates:
 
 ## Set preferred lipid annotation level {#set-lipid-annotation-level}
 
-:material-menu-open: **Feature list methods → Set preferred lipid annotation level**
+:material-menu-open: **Feature list methods → Annotation → Set preferred lipid annotation level**
 
 Sets the preferred display level of existing lipid matches. A **species-level** label such as
 `PC 36:2` gives the combined chain composition. A **molecular-species-level** label such as
