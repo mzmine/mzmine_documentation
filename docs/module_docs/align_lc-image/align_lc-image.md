@@ -2,7 +2,7 @@
 
 ## **Description**
 
-:material-menu-open: **Feature list methods → Alignment → LC-Image-Aligner**
+:material-menu-open: **Feature list methods → Alignment → LC-Image Aligner**
 
 The output starts with one LC feature list. The aligner adds the best matching feature from each
 imaging file to each eligible LC row using *m/z* and, when enabled and available, mobility.
