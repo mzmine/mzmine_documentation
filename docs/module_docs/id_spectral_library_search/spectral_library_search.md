@@ -41,28 +41,36 @@ Depending on the **MS level** (MS1 or MS2), all corresponding query scans (e.g.,
 
 ## My MS/MS spectrum has no library match. What does that mean? {#no-library-match}
 
-If mzmine searched your MS/MS spectrum and returned no match, none of the reference spectra in
-the selected libraries met your search criteria. The compound’s identity remains open. You can
-still track an LC-MS feature by its measured *m/z* and retention time, compare its peak area
-across aligned samples, and inspect its fragment ions.
+A blank library match leaves the feature’s identity open. If mzmine searched its MS/MS
+spectrum, none of the references in the selected libraries passed the search criteria.
+A row can also be blank when the search had no eligible spectrum for it. You can still
+track the LC-MS feature by its measured *m/z* and retention time and compare its peak
+area across aligned samples.
 
 1. **Was this spectrum searched?** In the feature table, check **Fragment scans** for the row.
-   If the cell is blank or shows zero, the search had no MS/MS spectrum for this feature. Check
-   [scan pairing for DDA](../featdet_ms2_scan_pairing/ms2_scan_pairing.md) or
+   A blank or zero means the row has no assigned fragment spectrum. If you acquired MS/MS,
+   check [scan pairing for DDA](../featdet_ms2_scan_pairing/ms2_scan_pairing.md) or
    [pseudo-spectrum construction for DIA](../filter_diams2/dia_pseudo_ms2_builder.md).
-   If there are scans, right-click the row and choose **Show → Most intense MS/MS** to see
-   whether it contains fragment peaks. For a search run on a whole feature list, right-click
-   the list in **Feature lists**, choose **Show feature list summary**, and select the spectral
-   library search in the applied methods log. Check which libraries it used and whether
-   **MS level filter** and **Merge & select fragment scans** included the spectrum you expected.
+
+    If the row has scans, right-click it and choose **Show → Most intense MS/MS** to inspect
+    an assigned spectrum. The scan count tells you what is attached to the row. The search
+    settings determine which spectra mzmine uses. For a whole-list search, right-click the
+    list in **Feature lists**, choose **Show feature list summary**, and select the spectral
+    library search in the applied methods. Check **Spectral libraries**,
+    **MS level filter** and **Merge & select fragment scans**. If the original settings are
+    unavailable, right-click the row and choose **Search → Spectral library search** to test
+    that row with MS2 and the libraries you intend to use.
+
 2. **If I expected a particular match, does the library contain a suitable reference for that
-   ion?** [Browse the entries in the selected library](../tools_spectral_library_to_feature_list/spectral_library_to_feature_list.md#use-case-inspecting-a-spectral-library)
-   for the expected compound. Check the polarity and adduct. A library may contain a compound
-   measured as `[M+H]+` when your feature is `[M+Na]+`. If you find a reference for the same
-   ion, compare the precursor masses and fragment peaks. Precursor masses outside **Precursor
-   m/z tolerance**, too few shared peaks for **Min matched signals**, or a score below the
-   **Similarity** cutoff can each exclude that reference. Different fragmentation conditions
-   can change which peaks the two spectra share.
+   ion?** Look up the expected compound in the [selected library’s entries](../tools_spectral_library_to_feature_list/spectral_library_to_feature_list.md#use-case-inspecting-a-spectral-library).
+   Check its polarity and adduct. An entry measured as `[M+H]+` has a different precursor
+   *m/z* from the same compound measured as `[M+Na]+`. If the library has no comparable
+   reference, leave the feature unnamed or search a library that contains that ion. If you
+   find a reference for the same ion, compare the precursor masses against **Precursor m/z tolerance** and the fragment
+   peaks against **Spectral m/z tolerance**. Even within those tolerances, too few paired
+   peaks for **Min matched signals** or a score below the **Similarity** cutoff can exclude
+   a reference. Check the collision energy if the reference lists it. Differences in
+   fragmentation can change which peaks the spectra share.
 
 ## **Parameters**
 
