@@ -38,7 +38,7 @@ from the paired specimen in the same mzmine project.
    there is an LC spectrum you can use to review the annotation.
 2. Choose **Feature list methods → Alignment → LC-Image Aligner**. Under **Feature lists**,
    select those lists. Keep the source lists open for comparison.
-3. Set **m/z tolerance** using the differences measured for reference ions present in both
+3. Set **m/z tolerance (sample-to-sample)** using the differences measured for reference ions present in both
    acquisitions. If both lists have comparable mobility measurements, use the same
    reference ions to set **Mobility tolerance**. Otherwise, search by mass and treat close
    candidates as unresolved unless you have other evidence to distinguish them. Use LC
@@ -64,8 +64,8 @@ from the paired specimen in the same mzmine project.
    candidate adducts, isotope patterns and mobility profiles where available. If one
    pairing is supported, record the image’s measured *m/z* and describe the name as
    an association supported by LC-MS/MS. Include the LC row ID and spectrum’s source file.
-   If several LC peaks still fit, label the image by measured *m/z* and record the candidate
-   LC row IDs, even if they share the same annotation.
+   If several LC peaks still fit, compare their areas and retention time ranges. Record the
+   candidate LC row IDs with the image’s measured *m/z*, even if they share the same annotation.
 
 ### What if the aligned row has no image?
 
@@ -83,7 +83,7 @@ The study combined HILIC–IMS–MS/MS measurements of a sheep-brain extract wit
 MALDI–IMS–MS acquisition of a thin section. In the published aligned row below, look for the
 LC chromatograms and mobility traces on the left and the MALDI image on the right. The authors
 associated the MALDI feature at *m/z* 762.5992 with protonated `PC 34:0` using LC-MS/MS evidence.
-They used mobility to distinguish it from a nearby carbon-13 isotope peak of `PC 34:1` with
+They used mobility to distinguish it from a nearby isotope peak of `PC 34:1` with
 a different spatial distribution.
 See [Figure 4 in the study supplement](https://static-content.springer.com/esm/art%3A10.1038%2Fs41587-023-01690-2/MediaObjects/41587_2023_1690_MOESM1_ESM.pdf)
 and [Box 10 in the published protocol](https://doi.org/10.1038/s41596-024-00996-y).
@@ -97,7 +97,9 @@ published in Nature Biotechnology (2023) under [CC BY 4.0](https://creativecommo
 
 Use these exported CSVs in a spreadsheet to check which candidates fall within the
 example tolerances. The IDs below come from the protocol exports. Row **1288** above
-belongs to the published figure.
+belongs to the published figure. The LC export contains only the 330 rows with a lipid
+annotation, so this exercise can only check annotated LC peaks. Unannotated LC features
+inside the same windows would not appear in it.
 
 1. Download and extract the [**Supplementary Data 1** archive (47 MB)](https://static-content.springer.com/esm/art%3A10.1038%2Fs41596-024-00996-y/MediaObjects/41596_2024_996_MOESM2_ESM.zip).
    In `MZmine3_protocol/output_files/`, open the LC table
@@ -118,19 +120,32 @@ belongs to the published figure.
 
 For LC row 2753, both imaging rows pass the mass window. Image row 144 also passes the
 mobility window (difference **0.0041 V·s/cm²**). Row 470 falls outside it (difference
-**0.0261 V·s/cm²**).
+**0.0261 V·s/cm²**). Row 470 is consistent with the M+2 isotope peak of `PC 34:1 [M+H]+`
+(about 760.5851 + 2 × 1.00335 ≈ 762.592), which matches the published separation by
+mobility. The tables alone do not prove that assignment.
 
 Now look from the image back to the LC peaks. Image row 144 also fits LC row 3556
-(differences **0.00082 Da** and **0.0070 V·s/cm²**). The LC rows share the annotation
-`PC 34:0 [M+H]+` but have different retention times. Record image **144** at
-*m/z* **762.59944** as consistent with that LC annotation, with **2753** and **3556**
-both viable LC matches. A measurement that distinguishes the two candidates in the
-imaging acquisition would be needed to link the image to a single LC peak.
+(differences **0.00082 Da** and **0.0070 V·s/cm²**). Both LC rows carry the annotation
+`PC 34:0 [M+H]+`, but compare their size and elution in the `area` and `rt_range` columns:
+
+| LC row | Area | RT range (min) |
+| --- | ---: | ---: |
+| 2753 | 9.1E5 | 6.608–7.633 |
+| 3556 | 2.9E3 | 7.286–7.642 |
+
+Row 3556 has about 0.3 % of the area of row 2753, and its retention time range lies within
+the tail of row 2753. Row 2753 is the dominant LC peak consistent with image 144. Row 3556
+is a minor late-eluting signal, likely a shoulder or split of the same peak. It would matter
+for the image only if it were a different compound, and the imaging acquisition, which has
+no chromatographic separation, cannot tell the two apart. Record image **144** at
+*m/z* **762.59944** as consistent with the `PC 34:0 [M+H]+` annotation of LC row **2753**,
+and note row **3556** as a minor candidate within the same windows.
 
 ### Use the raw acquisitions
 
 The files and original batches below are the starting inputs for rerunning the example.
-Reprocessing the paired raw acquisitions in mzmine 4.11 remains to be verified.
+The protocol batches were saved in an older mzmine version and may need adjusting in
+mzmine 4.11.
 
 For a native rerun, download the complete `raw/E39c10_100ms_RC2_*.d` LC acquisition
 directories and `raw/Imaging/E39c_DHB_pos2.d` from the

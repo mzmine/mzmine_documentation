@@ -4,8 +4,9 @@
 
 :material-menu-open: **Feature list methods → Alignment → LC-Image Aligner**
 
-The output starts with one LC feature list. The aligner adds the best matching feature from each
-imaging file to each eligible LC row using *m/z* and, when enabled and available, mobility.
+The aligner takes one (pre-aligned) LC feature list and one or more imaging feature lists. It
+creates a new feature list from the LC rows and adds to each LC row the best matching feature
+from each imaging file, using *m/z* and, when enabled and available, mobility.
 An image can appear in more than one LC row. Use the [LC-MS/MS and ion image
 workflow](../../workflows/imagingworkflow/lc-msms-ion-images.md) to inspect the LC fragment
 spectrum and competing matches before using an LC annotation to interpret an image.

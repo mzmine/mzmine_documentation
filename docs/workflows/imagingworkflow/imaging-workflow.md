@@ -11,7 +11,7 @@ If you already have imaging and LC-MS/MS feature lists from the same specimen,
 ## Import your imaging data { #supported-data-formats }
 
 Open the **MS data files** tab in the mzmine main window. In your computer’s file browser, locate the
-data from your imaging experiment.
+data from your imaging experiment. For import options, see [Raw data import](../../module_docs/io/data-import.md).
 
 - **imzML files (Windows, macOS or Linux).** Drag only the `.imzML` file into the tab. Leave the
   matching `.ibd` file in the same folder. For example, if your files are named `sample.imzML` and
@@ -41,10 +41,15 @@ acquisition, build a feature list.
 1. Open **mzwizard**. In the **Data** tab, add the acquisition under **File names**. For a MALDI
    image, select **MALDI** under **Sample introduction** and **Imaging** under **Workflow**. Choose
    the **Ion mobility** and **Mass spectrometer** settings that match the acquisition.
-2. Use the raw spectra to choose an MS1 noise threshold. The scan-to-scan m/z tolerance controls
+2. Use the raw spectra to choose an MS1 noise threshold. Imaging spectra are dense and every pixel
+   adds a spectrum, so this [mass detection](../../module_docs/featdet_mass_detection/mass-detection.md)
+   threshold largely determines processing time and memory use. If mzmine runs out of memory,
+   raise the noise level. The scan-to-scan m/z tolerance controls
    which peaks mzmine groups across pixels. The minimum pixel count controls how small a spatial
    feature it can retain. If the structure you care about spans only a few pixels, a larger minimum
-   can discard it. See the [imaging settings in mzwizard](../../wizard.md#imaging-based).
+   can discard it. Leave **Enable deisotoping** off unless you need it. Without chromatographic
+   separation, deisotoping can remove unique features that overlap isotope signals. See the
+   [imaging settings in mzwizard](../../wizard.md#imaging-based).
 3. Choose **Create batch** and review the queue. Mass detection supplies the peaks and **Image
    builder** groups them into ion images. For mobility-resolved TDF imaging, check mass detection at
    frame and mobility-scan levels, followed by the
@@ -82,9 +87,10 @@ and select **OK**. For scale bars, comparing several m/z windows and other displ
 
 ### Reproduce the imzML feature
 
-This example uses one electrospray imaging acquisition from an Orbitrap without ion mobility.
-In mzmine 4.11.0, you can reproduce the feature at **m/z 281.2487** and see where its signal
-appears across the sample.
+This example uses one imaging acquisition from an Orbitrap without ion mobility, recorded in
+negative ion mode. Its imzML header lists a nanospray inlet as the ion source. In mzmine 4.11.0,
+you can reproduce the feature at **m/z 281.2487** and see where its signal appears across the
+sample.
 
 1. Save [image-centroid.imzML](https://raw.githubusercontent.com/mzmine/mzmine/0b8392161d8aca1fb6cb836d26830aa73ed7b280/mzmine-community/src/test/resources/rawdatafiles/additional/image-centroid.imzML)
    and [image-centroid.ibd](https://raw.githubusercontent.com/mzmine/mzmine/0b8392161d8aca1fb6cb836d26830aa73ed7b280/mzmine-community/src/test/resources/rawdatafiles/additional/image-centroid.ibd)
@@ -96,19 +102,23 @@ appears across the sample.
 3. Double-click the first step, **Import MS data**. Under **File names**, add your copy of
    `image-centroid.imzML` with `image-centroid.ibd` beside it. Choose **OK** to save the input,
    then **OK** in the batch window to run the queue. Wait for all seven steps to finish.
+   The last step, **Save current batch**, has no **Save batch to** path set. It therefore writes
+   a copy of the queue as `autosave_batch.mzbatch` into the folder of the imported data.
 4. Open **Aligned feature list peak** under **Feature lists**. The example produced 16 rows.
    Enter `281.2437 - 281.2537` in the **m/z** filter. Only **row 3** matches, at **m/z 281.2487**
    with a height of about **5,500**. Its **Images** cell shows a band of detected signal along the
    upper and left edges, where the raw ion image also shows stronger signal. The feature image can
-   be sparser because it includes only detected signal. A compound assignment requires additional evidence.
+   be sparser because it includes only detected signal. In negative mode, this m/z is within
+   1 ppm of a deprotonated C18H34O2 ion (`[M-H]-`, calculated m/z 281.2486). Several isomers,
+   such as octadecenoic acids, share this formula, so a compound assignment requires additional evidence.
 
 [![Raw 2D ion image at m/z 281.2437–281.2537 with stronger signal along the upper and left edges](imzml-example-ion-map-2d.png)](imzml-example-ion-map-2d.png)
 
 Raw ion image from mzmine 4.11.0 for comparison with the image in row 3. To inspect the raw signal
 yourself, [open the acquisition in the 2D visualizer and inspect pixel (43, 8)](../../visualization_modules/intensity_map/intensity_map_visualizer.md#try-the-imzml-example).
 
-To build the same method in mzwizard, use **DESI** as the imaging processing preset, select
-**Orbitrap** and **Imaging**, and leave **Ion mobility** blank. Set **Absolute intensity** to 500
+To build the same method in mzwizard, select **DESI** under **Sample introduction**, **Orbitrap**
+under **Mass spectrometer** and **Imaging** under **Workflow**, and leave **Ion mobility** blank. Set **Absolute intensity** to 500
 for **MS1** and 100 for **MS2..MSn**, **Minimum feature height** to 1,000, **m/z tolerance
 (scan-to-scan)** to 0.005 m/z or 10 ppm, and **Minimum number of pixels** to 25. Turn off
 **Enable deisotoping**, **Co-localize images** and **Annotate lipids**. The saved batch also
@@ -119,12 +129,16 @@ records the Image builder's consecutive-scan setting of 5.
 - <span id="co-localization"></span>**Spatial distribution.** Run [image co-localization](../../module_docs/group_imagecorrelate/image-colocalization.md), then
   right-click a feature and select **Show → Co-located images** to compare ions with similar distributions.
   Shared spatial patterns can guide follow-up. Several compounds can share a pattern.
-- <span id="isotope-pattern-and-annotation"></span>**MS/MS associated with the imaging feature.** If
+- <span id="isotope-pattern-and-annotation"></span>**Isotope pattern.** If your method ran the
+  [Isotopic peaks finder](../../module_docs/filter_isotope_finder/isotope_finder.md), right-click
+  the feature and select **Show → Isotope pattern**. Compare the measured pattern with the one
+  expected for a candidate formula.
+- **MS/MS associated with the imaging feature.** If
   you acquired and assigned a fragmentation spectrum, import a reference library, right-click the
   feature row and choose **Search → Spectral library search**. Examine the [matched fragment peaks](../../module_docs/id_spectral_library_search/spectral_library_search.md)
   before reporting a candidate annotation. An MS1 image alone describes where a signal occurs.
 
-### If you also have LC-MS/MS data from the same specimen. { #lc-image-aligner }
+### If you also have LC-MS/MS data from the same specimen { #lc-image-aligner }
 
 With an imaging feature list and an LC-MS/MS feature list from the same specimen, you can ask
 whether an LC annotation helps explain a signal in the image. Follow

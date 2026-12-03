@@ -274,9 +274,10 @@ with its color range at the 50 % and 98 % quantiles of its intensities.
     1. Save [image-centroid.imzML](https://raw.githubusercontent.com/mzmine/mzmine/0b8392161d8aca1fb6cb836d26830aa73ed7b280/mzmine-community/src/test/resources/rawdatafiles/additional/image-centroid.imzML)
        and [image-centroid.ibd](https://raw.githubusercontent.com/mzmine/mzmine/0b8392161d8aca1fb6cb836d26830aa73ed7b280/mzmine-community/src/test/resources/rawdatafiles/additional/image-centroid.ibd)
        in the same folder (about 63 MB together). If your browser displays the XML, right-click
-       the link and use **Save Link As** to keep the original filename. This is an electrospray imaging acquisition.
-    2. In **MS data files**, double-click `image-centroid.imzML` to open the 2D visualizer.
-       If it is your first time opening these data, drag only the `.imzML` file into the tab first.
+       the link and use **Save Link As** to keep the original filename. This Orbitrap imaging
+       acquisition was recorded in negative ion mode.
+    2. If the file is not yet in **MS data files**, drag only the `.imzML` file into the tab.
+       Then double-click `image-centroid.imzML` to open the 2D visualizer.
     3. Select pixel **(43, 8)**, near **(3,870 µm, 720 µm)** on the map. Its spectrum (scan 1116) has
        its strongest peak at **m/z 281.2487**. Under **Overlays**, enter `281.2437-281.2537`
        in **m/z or range** and press **Enter**. Look for stronger signal along parts of the upper
