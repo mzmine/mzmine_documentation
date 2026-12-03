@@ -84,7 +84,7 @@ with \(\{ \}\) being the fractional part function defined as \(x=x-floor(x)\)
 
 ## **Parameters**
 
-![Kendrick parameters](kendrick_mass_plot_parameters.png)
+![Kendrick mass plot setup with axis, repeating unit, color scale, and bubble size settings](kendrick_mass_plot_parameters.png)
 
 #### **Feature List**
 

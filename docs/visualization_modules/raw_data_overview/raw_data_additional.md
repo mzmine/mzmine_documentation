@@ -2,13 +2,13 @@
 
 ### **Description**
 
-:material-menu-open: **Visualization → Chromatogram plot**
+:material-menu-open: **Visualization → Raw data → TIC/XIC visualizer**
 
 There is a possibility to display chromatographic peaks outside of raw data overview. This standalone two-dimensional plot visualizes TIC/XIC data. All the chromatograms are displayed in the same plot.
 
 The x-axis corresponds to retention time and the y-axis is the intensity level of the signal.
 
-![Chromatogram example](TIC_double_plot.png)
+![Total ion chromatograms from two LC-MS runs overlaid in the standalone chromatogram plot](TIC_double_plot.png)
 
 ### **Parameters**
 
@@ -69,21 +69,27 @@ Shows raw data as a three-dimensional relief with the intensity as height. See
 
 ### **Description**
 
-:material-menu-open: **Visualization → Scan histogram**
+:material-menu-open: **Visualization → Raw data → Scan histograms**
 
-This module creates m/z distribution histograms of all m/z values in mass lists across specified scans. The binning width, in which the m/z values are counted, can be changed dynamically. The number of scans that contain a specific m/z value (bin) are plotted.
+This module creates histograms from signals across the selected scans. For an m/z histogram, each
+bar shows how many signals fall in that m/z bin. Adjust the bin width to change the resolution.
 
-![Scan histogram dialog](scan-histogram-dialog.PNG)
+![Histogram of MS1 signals in a narrow m/z window, with the largest count near m/z 371.101](scan-histogram-plot.png)
 
-[//]: # (TODO Maybe change the picture)
+![Scan histogram setup with scan filters, data selection, histogram type, and bin width](scan-histogram-setup.png)
 
 <https://youtu.be/31hwc74vUjA>
 
 ### **Parameters**
 
-#### **Scans**
+#### **Scan filters**
 
-Here user can set up the level (MS1,MS2,... ,MSn), polarity, retention time, and the other parameters of the scans to be used.
+Select scans by MS level, polarity, retention time, and other
+[scan selection filters](../../module_docs/scan_selection/scan_selection.md).
+
+#### **MS data selection**
+
+Use mass lists from mass detection or select raw data for centroided scans.
 
 #### **m/z**
 

@@ -17,7 +17,7 @@ match the modelled envelope is reported as the most probable one, and other high
 states are flagged (for example overlapping [M+H]+ and [2M+2H]2+ patterns). The resulting pattern is
 intentionally inclusive so that downstream formula prediction can refine it further.
 
-![](Isotope_pattern_finder.png)
+![Automatic isotope finder settings for mass tolerance, the carbon-13 peak, and maximum charge](Isotope_pattern_finder.png)
 
 ### Parameters
 

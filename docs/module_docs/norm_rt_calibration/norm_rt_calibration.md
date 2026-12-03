@@ -73,7 +73,7 @@ Minimum height of a feature to be selected as RT correction standard
 
 If REMOVE option is selected, the original feature list is  removed, allowing to save memory.
 
-![retention_time_correction_parameters.png](retention_time_correction_parameters.png)
+![Example retention time correction settings with a minimum standard intensity of 1.0E5](retention_time_correction_parameters.png)
 
 {{ git_page_authors }}
 

@@ -6,15 +6,15 @@ you work and returns once you close mzmine or leave it unused for a longer time.
 ## Sign up / Registration
 
 Users can sign in to an existing account or sign up (register) a new free account within seconds.
-Open mzmine and navigate to **Users → Manage users**, alternatively click on the user icon on the
+Choose **Users → Sign in / Sign up**, or click the user icon on the
 mzmine landing page. If you have a user account, sign in. Otherwise, click on **register**.
 If you experience any issues with the built-in webview, click the external browser button and sign
 up online. Or go directly to the mzio
 [user management website](https://auth.mzio.io/realms/mzio/account/).
 
-![users_menu.png](img/users_menu.png)
+![Sign in / Sign up in the Users menu](img/users_menu.png){ width="260" }
 
-![users_signin.png](img/users_signin.png)
+![Sign-in form with the Register link and buttons to refresh or open the page in a browser](img/users_signin.png){ width="440" }
 
 Fill in the registration form and provide all details including:
 
@@ -23,14 +23,12 @@ Fill in the registration form and provide all details including:
   **non-profit academic use**
 - **Email**: Either an academic or company email address. It is required to use an academic email
   address to gain a non-profit academic license.
-- **Read and accept the [Terms and Conditions](https://mzio.io/general-terms-and-conditions/)**
+- Review the **Data Processing Agreement** and select **I accept** to continue.
 
-![users_register.png](img/users_register.png)
+![Registration form showing the use case, affiliation, and Data Processing Agreement fields](img/users_register.png){ width="370" }
 
 After clicking the register button, a verification email is sent to the provided address. This can
 take a few minutes.
-
-![users_email.png](img/users_email.png)
 
 1. Please open the email
 2. Click the verification link that redirects to the user portal

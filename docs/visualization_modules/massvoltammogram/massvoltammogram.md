@@ -13,14 +13,13 @@ Using a mass voltammogram it is very easy to observe the different transformatio
 
 ## Description
 
-:material-menu-open: **Visualization → Massvoltammogram**
-
 The "massvoltammogram" module allows the visualisation of EC/MS-data in the form of mass voltammograms. 
-The screenshot below shows a mass voltammogram generated with MZmine3. 
 Mass voltammograms can be generated directly from the raw data files without the need for any other processing steps. 
 Otherwise ist is also possible to create mass voltammograms from processed feature lists.
 
-![massvoltammogram](massvoltammogram.png)
+The example below shows how the spectrum changes across the potential ramp. It was generated with mzmine 3.
+
+![Mass spectra plotted against the applied potential in an earlier EC/MS example](massvoltammogram.png)
 
 The mass voltammogram can be moved and rotated via the first two buttons in the toolbar and scaled by using the mouse wheel.
 The third button in the toolbar can be used to reset the view.
@@ -36,11 +35,11 @@ The mass voltammogram can be exported as an image to a png-file or all mass spec
 
 ### From raw data file
 
-:material-menu-open: **Visualization → Massvoltammogram → From Raw Data File**
+:material-menu-open: **Visualization → Raw data → Massvoltammogram (raw data)**
 
 This module generates the mass voltammogram from a raw data file.
 
-![parametersFromFile](parametersFromFile.png)
+![Massvoltammogram setup for raw data, including scan selection and potential ramp settings](parametersFromFile.png)
 
 **Raw data files**
 
@@ -56,11 +55,11 @@ criteria and combination rules.
 
 ### From feature list
 
-:material-menu-open: **Visualization → Massvoltammogram → From Feature List**
+:material-menu-open: **Visualization → Feature list → Massvoltammogram (feature list)**
 
 This module generates the mass voltammogram from a feature list.
 
-![parametersFromList](parametersFromList.png)
+![Massvoltammogram setup for a feature list, including potential ramp and m/z range settings](parametersFromList.png)
 
 **Feature lists**
 
