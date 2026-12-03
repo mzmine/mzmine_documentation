@@ -102,7 +102,7 @@
       </parameter>
       <parameter name="Denormalize fragment scans (traps)">true</parameter>
     </parameter>
-    <parameter name="Metadata file" selected="true">
+    <parameter name="Metadata file" selected="false">
             </parameter>
     <parameter name="Extract sample metadata" selected="false">
       <parameter name="Overwrite existing values">true</parameter>
