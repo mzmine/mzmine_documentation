@@ -65,7 +65,7 @@ Download: https://proteowizard.sourceforge.io/download.html
     mzmine can use MSConvert automatically. Make sure to setup the MSConvert installation path in 
     the mzmine preferences. (only supported on Windows)
 
-![MSConvert_settings](MSConvert_settings.png)
+![MS data import preferences filtered to show the MSConvert path and Select button](MSConvert_settings.png)
 
 MSConvert supports the conversion of AB SCIEX, Agilent, Bruker, Shimadzu, Thermo Scientific, MOBILion,
 and [Waters](data_conversion.md#waters) raw data. More information about the formats can be found in

@@ -10,7 +10,7 @@
 
 This module connects mzmine feature finding results to the [GNPS](https://gnps.ucsd.edu/) workflows for [Feature-based Molecular Networking (FBMN)](https://ccms-ucsd.github.io/GNPSDocumentation/featurebasedmolecularnetworking/) and [Ion Identity Molecular Networking (IIMN)](https://ccms-ucsd.github.io/GNPSDocumentation/fbmn-iin).
 
-![](gnps_export.png)
+![Molecular networking export settings for an output filename, row filtering, fragmentation, and GNPS submission](gnps_export.png)
 
 Using this module, the user can export the feature list needed for the manual submission to GNPS' feature based molecular networking (GNPS FBMN) or directly submit the job to the GNPS platform from mzmine. In both cases, two files are created:
 

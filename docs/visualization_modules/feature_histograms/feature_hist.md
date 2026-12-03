@@ -1,45 +1,26 @@
-# **Histogram plot**
+# Feature histograms
 
-[//]: # (TODO Change "Histogram" name to "Feature list histogram")
+:material-menu-open: **Visualization → Feature list → Feature histograms**
 
-## **Description**
+Use this plot to see the distribution of a numeric feature value. Each bar counts feature values
+within one interval. In an aligned list, a row can contribute a value from each sample where that
+feature has the selected value.
 
-:material-menu-open: **Visualization  → Histogram plot**
+1. Select the feature list and open **Feature histograms**.
+2. In **Data type**, select a numeric field available in the list, such as **RT** (retention time),
+   **m/z**, **Height**, or **Area**.
+3. Open **Histogram** below the plot to adjust the **bin width**. Use **Ranges** to set axis limits.
 
-This plot displays a graphic representation of frequencies. Each rectangle represents an interval of frequency. The height is also equal to the frequency density in that interval. The total area of the histogram is equal to the number of data. This tool can use the m/z value, height, area or retention time as frequency value (X axis) and number of peaks in each interval (Y axis).
+## Historical example charts
 
-## **Parameters**
+These examples show the original feature distributions from an older mzmine release. The retention
+time histogram has its tallest bar near 17 minutes.
 
-#### **Raw data files**
+![Historical retention time histogram with the tallest bar near 17 minutes](historical-retention-time-histogram.png)
 
-Column of peaks to be plotted.
+The m/z histogram spans approximately 350 to 1400 m/z, with most features in the lower part of
+that range.
 
-#### **Plotted data type**
-
-Peak's data to be plotted ( m/z value, height, area or retention time)
-
-#### **Plotted data range**
-
-Range of data to be plotted. This range is automatically loaded with max values from the raw data.
-
-#### **Number of bins**
-
-The plot is divides into this number of bins.
-
-## **Functionality**
-
-This plot is using the third part library JfreeChart for its basic functionality.
-
-To zoom in, drag the mouse from left to right, selecting the area to zoom. To zoom out drag the zoom from right to left.
-
-The next figure shows a histogram using the retention time value. This data is coming from a raw data with a duration of 60 min. Most of the peaks appears around 17 min.
-
-![RT histogram](histogram_rt.png)
-
-The next figure shows a histogram using the m/z value. This data is coming from a raw data with a range from 350 to 1400 m/z.
-
-![mz histogram](histogram_mz.png)
-
-[//]: # (TODO rewrite)
+![Historical feature m/z histogram with fewer features at higher m/z](historical-mz-histogram.png)
 
 {{ git_page_authors }}

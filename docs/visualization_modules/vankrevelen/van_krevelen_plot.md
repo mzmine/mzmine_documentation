@@ -15,7 +15,7 @@ The diagram cross-plots the hydrogen:carbon (hydrogen index) as a function of th
 ![vankrevelenexample](van_krevelen_example.png)
 
 ### Parameters
-![vankrevelenparameters](vankrevelenparameters.png)
+![Van Krevelen diagram setup with feature list, color scale, and bubble size settings](vankrevelenparameters.png)
 #### Feature lists
 Select feature list to display as Van Krevelen diagram.
 

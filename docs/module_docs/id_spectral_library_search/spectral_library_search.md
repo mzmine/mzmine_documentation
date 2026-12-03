@@ -41,7 +41,7 @@ Depending on the **MS level** (MS1 or MS2), all corresponding query scans (e.g.,
 
 ## **Parameters**
 
-![library_search](spectral_library_search.png)
+![Spectral library search settings showing fragment scan selection, mass tolerances, and weighted cosine similarity](spectral_library_search.png)
 
 #### **Spectral libraries**
 

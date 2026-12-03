@@ -29,9 +29,13 @@ This parameter applies only to IM data and determines if _mobility scans_, _fram
 Select the algorithm to be used for the mass detection. Several mass detection algorithms are available and can be selected in the drop-down menu. The choice depends on the raw data characteristics (profile/centroided, mass resolution, etc.). The _Centroid_ algorithm must be used for already-centroided data. A step-by-step guide to convert profile into centroided data is provided in the [GNPS documentation](https://ccms-ucsd.github.io/GNPSDocumentation/fileconversion/) Other algorithms are available for profile raw data and are described in more details [here](mass-detection-algorithms.md). The _Exact mass_ algorithm is highly recommended for profile HRMS data. When _Auto_ is selected, the _Centroid_ and _Exact mass_ algorithms are used by default for centroided and profile data, respectively.
 
 #### **Setting the noise level**
-All the mass detection algorithms allow to set a threshold for the noise filtering (_i.e._ _Noise level_) by hitting the _Setup_ button next to the _Mass detector_ field. A dialog box like the following will open up:
-![Noise level](noise_level.png)
-The noise threshold can be entered either in standard or scientific notation. By checking the _Show preview_ box, an interactive visualization panel will open to help the user to adjust the noise level (see also [How do I determine the noise level in my data?](#how-do-i-determine-the-noise-level-in-my-data)). The red dots denotes the mass signals retained in the mass list according to the set threshold. Different data files and scan numbers can be visualized using the corresponding drop-down menus.
+Choose a **Mass detector** and set its noise filter in the fields below it. For **Auto**, enter a
+**Noise level** in standard or scientific notation. Enable **Show preview** to inspect the effect on
+a selected scan. Choose the **Data file** and **Scan number** below the plot. The red dots mark the
+signals retained in the mass list at the current threshold. See also
+[How do I determine the noise level in my data?](#how-do-i-determine-the-noise-level-in-my-data).
+
+![Mass detection preview showing the Auto detector and retained mass signals in an MS1 scan](noise_level.png)
 
 #### **Denormalize fragment scans (traps)**
 This option denormalizes scans with MS level > 1, acquired with trap instruments, including Orbitrap or trapped ion mobility

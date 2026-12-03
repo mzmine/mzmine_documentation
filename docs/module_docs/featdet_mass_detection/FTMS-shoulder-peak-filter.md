@@ -4,7 +4,7 @@
 
 :warning: This module should be used after mass detection step is performed.
 
-:material-menu-open: **Raw data methods → Mass detection → FTMS shoulder peak filter**
+:material-menu-open: **Raw data methods → Spectra processing → FTMS shoulder peaks filter**
 
 Raw data obtained from FTMS (Fourier Transform Mass Spectrometer) instruments often contains false signals around high-intensity m/z peaks, called **"shoulder peaks"**. These signals are residues of the Fourier Transform function and their intensity is usually below 5% of the main (true) m/z peak. 
 
@@ -12,13 +12,18 @@ The FTMS shoulder peaks filter attempts to remove these false signals. Ions in t
 
 The method offers three theoretical peak models.
 
-Example of running the shoulder peaks filter on LTQ Orbitrap data:
-![Example FTMS](example-ftms.png)
+Enable **Show preview** to inspect a scan. Select the **Data file** and **Scan number** below the plot.
 
+![Earlier LTQ Orbitrap spectrum showing one removed peak and two remaining peaks](example-ftms.png)
+
+*Earlier LTQ Orbitrap example from scan 12477, processed with the Lorentzian extended model and
+a mass resolution of 10,000.*
 
 ## **Parameters**
 
-#### **Mass resolution of the data**
+![FTMS shoulder peaks filter settings with mass resolution 10,000 and Lorentzian extended selected](ftms-filter-parameters.png)
+
+#### **Mass resolution**
 
 Defines the width of the model, which should be equal to the estimated resolution of the peaks in the raw data. Mass resolution is the dimensionless ratio of the mass of the peak divided by its width. Peak width is taken as the full width at half maximum intensity (FWHM).
 

@@ -106,28 +106,22 @@ settings to your instrument set up, e.g., Flow inject, and Orbitrap, and to **Li
 For more information, go to the [Processing wizard](../../wizard.md) page. The default settings are
 only suggestions and need to be updated and optimized for each dataset.
 
-Under the **Annotation** tab you need to upload your metadata sheet (Local CSV database):
-- Tick the checkbox and Show
-- Set the path to your metadata file
-- Set if the precursor should be calculated by neutral mass (or structure)+adduct or the precursor
-m/z is stored in the table for each compound individually (important, if the adduct formation is very
-different in one dataset
-  - If you want to use the adduct calculation, the adducts can be selected after batch creation
-- Tick the filename column and type in the column name header
-  - You need a unique sample id in the metadata table that is included in the filename. It can be
-    the whole filename or just a part of it, so you can use the same table if only the date in your 
-    filename changes. If you use the metadata cleanup (creates the unique sample id) and the sequence
-creation, the filename is created by the date, unique sample id, method suffix and polarity.
-  - The unique sample id should not end on a number, as this will enable false matches, e.g., A2 is
-  also in A20, A200,... 
-- Select all column you want to import
-  - Enable the Neutral mass type in mzmine, if you want to calculate the precursors, otherwise use the 
-  Precursor m/z type
-  - you can change the name by double click, changing the name,
-  and pressing enter
-    - To press enter is important as the name will not be saved otherwise
+On the **Annotation** tab, enable **Local compound database search** and click **Show** to
+configure your metadata sheet.
 
-![processing_wizard_library_annotation.png](processing_wizard_library_annotation.png)
+- Under **Database file**, select the CSV or TSV file that contains the compound metadata.
+- Under **Use precursor m/z**, choose whether to read precursor m/z values from the file or
+  calculate them from the neutral mass, formula, or SMILES and adducts. When calculating precursor
+  m/z values, enable **Specific adducts** to customize the adduct list.
+- Enable **Filename column (for library generation)** and enter the header of the column with
+  the unique sample ID, for example `unique_sample_id`. The ID can match the entire raw data
+  filename or a stable part of it. Use delimiters such as `_A2_` to avoid matching similar IDs
+  such as `_A20_`.
+- Under **Columns**, enable the columns you want to import. Select **Neutral mass** if the file
+  provides the mass for calculating precursors, or **Precursor m/z** to import the measured values.
+  To change a column name, double-click it, edit it, and press **Enter**.
+
+[![Processing wizard with the Annotation tab open and Local compound database search expanded to show precursor m/z options, the filename column, specific adducts, and column mappings](processing_wizard_library_annotation.png)](processing_wizard_library_annotation.png)
 
 Go to **Library generation** tab:
 - You can add specific information to your library, e.g., what was the library, which instrument, who

@@ -2,7 +2,7 @@
 
 ## **Description**
 
-:material-menu-open: **Visualization → MS/MS scatter plot**
+:material-menu-open: **Visualization → Raw data → MS/MS scatter plot**
 
 This module provides a colored scatter plot of the MS/MS data. There are 4 options for X and Y axes:
 retention time, precursor ion m/z, product ion m/z, neutral loss and 3 options for Z axis (color):
@@ -12,7 +12,7 @@ focus on the values of interest you can highlight specific data points and sort 
 This tool can be very useful to get an overview of large amounts of MS/MS data by tuning parameters
 and filters.
 
-![MS/MS plot](img/msms_plot.png)
+![MS/MS scatter plot of precursor m/z against retention time, colored by precursor intensity](img/msms_plot.png)
 
 ## **Parameters**
 
@@ -42,9 +42,10 @@ MS level of the scans to be plotted.
 
 Retention time range.
 
-#### **m/z range**
+#### **Product m/z**
 
-Range of m/z values for precursor ions in MSn scans.
+In mzmine 4.11.15, the control labeled **Product m/z** filters scans by precursor m/z.
+To select scans containing a particular fragment, use **Diagnostic product ions (m/z)**.
 
 #### **m/z tolerance**
 
@@ -57,8 +58,7 @@ Optional parameter to filter ions by intensity. There are 3 different ways of fi
 <ul>
     <li>Number of best fragments - Number of ions with highest intensities from each scan to be visualized.
         <br>For example 5(for each scan 5 ions with highest intensities will be plotted).</li>
-    <li>Base peak percent, % - Ions with intensity values lower than the given percent of base peak intensity will be plotted.
-        <br>For example 95(ions with intensity values lower than 0.95 multiplied by base peak intensity will not be plotted).</li>
+    <li>Base peak percent, % - Sets the minimum fragment intensity relative to the base peak of each scan. At 95%, the plot shows fragments at or above 95% of the base peak intensity.</li>
     <li>Intensity threshold - Ions having intensities lower than the given value will not be plotted.
         <br>For example 6.0E6(ions with intensity values lower than 6.0E6 will not be plotted).</li>
 </ul>
@@ -90,21 +90,19 @@ fragmentation filtering: <!-- markdown-link-check-disable-next-line -->
 
 ## **Functionality**
 
-This plot is using the third part library JfreeChart for its basic functionality.
-<ul>
-<li>Drag the mouse from left to right - selecting the area to zoom</li>
-<li>Drag the mouse from right to left - zoom out</li>
-<li>Select combo boxes below - change axes types</li>
-<li>Hold the mouse on data point - show detailed information in a tooltip</li>
-<li>Double click on data point - show spectrum plot</li>
-<li><img src="img/highlight_points_btn.png"> - highlight points representing ions with specific
-values given by input ranges (Note: colors of range input boxes determine the highlighting color,
-green color denotes ions satisfying both ranges)</li>
-<img src = "img/msms_plot_highlight.png" style="width:60%;">
-<li><img src="img/sort_z_asc_btn.png"> - show intense points in front</li>
-<img src = "img/msms_plot_sortz_asc.png" style="width:60%;">
-<li><img src="img/sort_z_desc_btn.png"> - show pale points in front</li>
-<img src = "img/msms_plot_sortz_desc.png" style="width:60%;">
-</ul>
+- Drag from left to right over the plot to zoom in and from right to left to reset the zoom.
+- Use the menus beneath the plot to change the axes.
+- Hover over a point for details and double-click to open its spectrum.
+- Select ![Highlight points](img/highlight_points_btn.png) to highlight values in up to two ranges. Green marks points that satisfy both ranges.
+
+    ![MS/MS scatter plot with retention time and precursor m/z ranges highlighted and their overlap in green](img/msms_plot_highlight.png)
+
+- Select ![Sort with intense points in front](img/sort_z_asc_btn.png) to bring intense points to the front.
+
+    ![MS/MS scatter plot with intense points drawn in front of pale points](img/msms_plot_sortz_asc.png)
+
+- Select ![Sort with pale points in front](img/sort_z_desc_btn.png) to bring pale points to the front.
+
+    ![MS/MS scatter plot with pale points drawn in front of intense points](img/msms_plot_sortz_desc.png)
 
 {{ git_page_authors }}
