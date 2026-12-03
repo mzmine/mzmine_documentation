@@ -9,6 +9,7 @@ Batch files (XML format) are essentially lists of tasks run by mzmine one after 
 methods available in mzmine can be included in the batch file.
 
 ---
+
 ## **How to run batch processing**
 
 **Project :material-arrow-right-thin: Batch mode**
@@ -72,6 +73,11 @@ _Those created by previous batch step_, so the batch can be applied to new data 
     Steps that cannot run in batch mode are skipped and reported in a warning dialog before the
     queue is created. This also applies to modules that no longer exist in the current mzmine
     version, for example because they were replaced.
+
+## Run a saved batch on a Linux cluster
+
+If your cluster uses Slurm, follow the [Slurm walkthrough](linux-cluster-batch.md) to submit
+the saved method with a new input and verify the feature table produced by each job.
 
 # mzwizard
 The [**mzwizard**](../../wizard.md) facilitates quick set up of general workflows for various sample introduction systems, (ion mobility) mass spectrometers, and workflows.
