@@ -79,7 +79,7 @@ area across aligned samples.
 
 ## **Parameters**
 
-![library_search](spectral_library_search.png)
+![Spectral library search settings showing fragment scan selection, mass tolerances, and weighted cosine similarity](spectral_library_search.png)
 
 #### **Spectral libraries**
 
