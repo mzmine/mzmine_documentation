@@ -65,35 +65,37 @@ and [sign-in instructions](../../getting_started.md#sign-in-sign-up) if you are 
    and its adduct in **Lipid annotation quality**, then check the highlighted peaks in
    **Matched lipid signals**.
 3. Right-click the row and choose **Show → Matched lipid signals** to open the spectrum
-   separately. Under **Raw data information → Matched Scan number**, check for scan **5285**.
-   The scan number identifies the spectrum in the RAW file. The plot marks calculated masses,
-   which can differ slightly from the measured values in the tables below.
+   in a separate window. In the panel to the right of the spectrum, below **Lipid information**,
+   **Raw data information → Matched Scan number** should show **5285**. The scan number identifies
+   the spectrum in the RAW file. The plot labels show calculated *m/z* values, which can differ
+   slightly from the measured values in the tables below.
 
 [![Lipid dashboard with 4102 in the ID filter at the bottom, the TG quality card in the upper center and the three annotated fragment peaks at upper right.](nist-plasma-lipid-dashboard.png)](nist-plasma-lipid-dashboard.png)
 
 With row 4102 selected, **Lipid annotation summary** still counts all 270 annotated rows.
-The **68% Overall quality** and **60% explained intensity** in the quality card refer to the
-selected TG match.
+In the quality card for the selected TG match, **Overall quality** is **68%** and the
+**MS2 diagnostics** row shows **60% explained intensity**.
 
 #### TG chain losses support a molecular-species annotation {#row-4102-identifies-three-fatty-acyl-chains}
 
-Keep row **4102** selected (*m/z* **878.81614**, **28.820 min**). In HCD scan **5285**
-at **28.864 min**, look for three products of the ammonium adduct `[M+NH4]+`. Each product
-forms when the precursor loses ammonia and one fatty acid. The mass lost identifies the
-carbon count and number of double bonds in that chain.
+Keep row **4102** selected (*m/z* **878.81614**, **28.820 min**) and return to the
+**Matched lipid signals** window opened in step 3. In HCD scan **5285** at **28.864 min**, look
+for three fragment ions from the ammonium adduct `[M+NH4]+`. Each fragment ion forms when the
+precursor loses ammonia and one fatty acid. The mass lost identifies the carbon count and
+number of double bonds in that chain.
 
-| Measured product *m/z* | Fatty acid lost with ammonia |
+| Measured fragment ion *m/z* | Fatty acid lost with ammonia |
 | ---: | --- |
 | 605.5516 | 16:0 |
 | 577.5195 | 18:0 |
 | 579.5343 | 18:1 |
 
-![HCD scan 5285, enlarged around the three chain-loss peaks at m/z 577.5195, 579.5343 and 605.5516.](tg-chain-losses.png)
+[![Matched lipid signals for HCD scan 5285, zoomed in on the three peaks labeled with acyl chains 18:0, 18:1 and 16:0.](tg-chain-losses.png)](tg-chain-losses.png)
 
-*Redrawn from mzmine's matched-signal data for scan 5285, not a screenshot. The
-**Matched lipid signals** view in mzmine looks different.*
+**Matched lipid signals** for scan **5285**, zoomed in on the chain-loss fragment ions. Click the
+image to read the peak labels and scan number at full size.
 
-For example, the product at *m/z* 579.5343 supports an 18-carbon fatty acid with one
+For example, the fragment ion at *m/z* 579.5343 supports an 18-carbon fatty acid with one
 double bond (18:1). Together, these losses support the triacylglycerol **TG 16:0_18:0_18:1** at
 *molecular-species level*. The underscores leave the positions on glycerol unspecified.
 The 18:1 loss also leaves the position of its double bond open. To compare with the authors’ result, open
@@ -105,18 +107,19 @@ the `lipid_mz_rt_ions` sheet reports the same TG and three losses at 28.81 min.
 Return to the dashboard and replace **4102** with **1992** in the **ID** filter. Select
 the feature at *m/z* **832.58110** and **20.693 min**. Open **Show → Matched lipid signals**
 from the row and inspect HCD scan **3413** at **20.630 min**. The precursor is the sodium
-adduct `[M+Na]+`. All three matched products reflect the phosphocholine headgroup.
+adduct `[M+Na]+`. All three matched fragment ions reflect the phosphocholine headgroup.
 
-| Measured product *m/z* | Assignment |
+| Measured fragment ion *m/z* | Assignment |
 | ---: | --- |
 | 146.9818 | Sodium-containing headgroup ion, C₂H₅O₄PNa⁺ |
 | 649.5171 | Loss of phosphocholine (C₅H₁₄NO₄P) from the precursor |
 | 773.5097 | Loss of trimethylamine (C₃H₉N) from the precursor |
 
-![HCD scan 3413 showing the three matched phosphocholine headgroup signals.](pc-headgroup-signals.png)
+[![Matched lipid signals for HCD scan 3413, showing the three labeled phosphocholine headgroup signals.](pc-headgroup-signals.png)](pc-headgroup-signals.png)
 
-*Redrawn from mzmine's matched-signal data for scan 3413, not a screenshot. The
-**Matched lipid signals** view in mzmine looks different.*
+**Matched lipid signals** for scan **3413**. Click the image to read the peak labels and scan
+number at full size. The header shows **78.3% explained intensity**. The dashboard reports
+**Overall quality** separately.
 
 The precursor mass alone does not settle the ion. The protonated `[M+H]+` ion of PC 40:7
 (theoretical *m/z* 832.5851) is about 5 ppm from this feature, inside the batch's 0.005 Da MS1
@@ -129,13 +132,14 @@ consistent with loss of sodium cholinephosphate (205 Da, theoretical *m/z* 627.5
 Together, these support **PC 38:4** at *species level*. Its two chains contain 38 carbons and
 four double bonds in total. Several chain pairs fit that sum, for example 18:0 + 20:4,
 18:1 + 20:3 or 16:0 + 22:4. A weak peak at *m/z* 526.3277 is compatible with loss of a 20:3
-fatty acid, but the complementary 18:1 products are absent.
+fatty acid, but the complementary 18:1 fragment ions are absent.
 Keep the summed label. This PC scores **74% overall quality**, higher than the TG at
 **68%**. The matched ions determine which chain details you can report.
 
-To extend the review to other rows, clear the table’s **ID** filter. Click a lipid class in
-**Lipid annotation summary**, then click a point in the **Kendrick mass plot** to select its
-row and inspect its spectrum. Follow the [dashboard review workflow](../../visualization_modules/lipid_annotation_qc_dashboard/lipid_annotation_qc_dashboard.md#typical-review-workflow)
+To extend the review to other rows, return to the lipid dashboard and clear the table’s
+**ID** filter. Click a lipid class in **Lipid annotation summary**, then click a point in the
+**Kendrick mass plot** to select its row and inspect its spectrum. Follow the
+[dashboard review workflow](../../visualization_modules/lipid_annotation_qc_dashboard/lipid_annotation_qc_dashboard.md#typical-review-workflow)
 to assess outliers, compare candidates and decide whether to edit an annotation.
 
 ## Start from a processed feature list {#start-from-a-feature-list}
@@ -439,6 +443,11 @@ the scan definitions and analyzers in your own file before applying any scan fil
 | **Lipid Annotation → Search for lipid class specific fragments in MS/MS spectra** | Enable the search. Select **Input scans → All scans** and leave **Keep unconfirmed annotations** off. Use 0.005 Da or 5 ppm for MS1, 0.005 Da or 10 ppm for MS/MS, and a minimum overall quality score of 60%. |
 
 [![Lipid Annotation setup showing TG and PC subclasses, the precursor tolerance and the enabled MS/MS search.](nist-plasma-lipid-settings.png)](nist-plasma-lipid-settings.png)
+
+In **Project → Batch mode**, select **Lipid Annotation** and choose **Setup** to open this dialog.
+Check that **TG Triacylglycerols** and **PC Diacylglycerophosphocholines** are selected, the MS1
+tolerance is **0.005 Da or 5 ppm**, and the MS/MS fragment search is enabled. Expand the list below
+to see all ten selected classes.
 
 ??? note "Which ten lipid classes are selected?"
     The batch includes DG, TG, diacyl PC, alkylacyl PC, LPC, PE, LPE, ceramides
