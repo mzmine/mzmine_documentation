@@ -1,7 +1,7 @@
 # Analyze mass spectrometry imaging data in mzmine { #imaging-workflow }
 
 <span id="procedure-overview"></span>mzmine builds ion images from mass spectrometry imaging data,
-including MALDI. An ion image shows the signal in one m/z window across the sample. The mass
+including MALDI. An ion image shows the signal in one *m/z* window across the sample. The mass
 spectrum at a pixel shows which signals were measured at that position. Use this guide to open a
 raw acquisition with spatial coordinates, map a signal and find its image in a processed feature
 list. To try it with public data, [reproduce the imzML feature](#reproduce-the-imzml-feature).
@@ -27,13 +27,13 @@ data from your imaging experiment. For import options, see [Raw data import](../
 1. When the dataset appears in **MS data files**, double-click its name to open the **2D visualizer**.
    The two axes show positions on the sample.
 2. Click a measured pixel. The panel below the image shows the mass spectrum recorded there.
-3. Click a peak in that spectrum. The map now shows the intensity in that peak’s m/z window across
-   the sample. Note the m/z so you can compare the raw image with your processed result.
+3. Click a peak in that spectrum. The map now shows the intensity in that peak’s *m/z* window across
+   the sample. Note the *m/z* so you can compare the raw image with your processed result.
 
 To practice with a public electrospray imaging acquisition, follow the
 [imzML pixel-spectrum exercise](../../visualization_modules/intensity_map/intensity_map_visualizer.md#try-the-imzml-example).
 
-You now have an ion image for one m/z window. To find ion images systematically across the same
+You now have an ion image for one *m/z* window. To find ion images systematically across the same
 acquisition, build a feature list.
 
 ## Build an imaging feature list { #feature-detection }
@@ -44,7 +44,7 @@ acquisition, build a feature list.
 2. Use the raw spectra to choose an MS1 noise threshold. Imaging spectra are dense and every pixel
    adds a spectrum, so this [mass detection](../../module_docs/featdet_mass_detection/mass-detection.md)
    threshold largely determines processing time and memory use. If mzmine runs out of memory,
-   raise the noise level. The scan-to-scan m/z tolerance controls
+   raise the noise level. The scan-to-scan *m/z* tolerance controls
    which peaks mzmine groups across pixels. The minimum pixel count controls how small a spatial
    feature it can retain. If the structure you care about spans only a few pixels, a larger minimum
    can discard it. Leave **Enable deisotoping** off unless you need it. Without chromatographic
@@ -67,12 +67,12 @@ acquisition, build a feature list.
 
 ## Check a detected feature against the raw image
 
-In **Feature lists**, open the resulting list and find a row near the m/z you noted. Its **Images**
+In **Feature lists**, open the resulting list and find a row near the *m/z* you noted. Its **Images**
 cell shows the pixels where mzmine detected the feature. If the column is hidden, use the **+**
 button at the top right of the table to show it. To compare the detected feature with the raw
-signal, right-click its cell, choose **Show → Image** and select **OK**. This opens a raw ion map
-using the feature’s m/z bounds and, for mobility-resolved data, its mobility range. Look for the
-same spatial pattern in the thumbnail and the raw map.
+signal, right-click its cell and choose **Show → Image**. The dialog prefills the feature’s *m/z*
+bounds and, for mobility-resolved data, its mobility range. Set **Data source** to **Raw data**
+and select **OK**. Look for the same spatial pattern in the thumbnail and the raw ion map.
 
 <span id="feature-filtering"></span>If the signal has no corresponding row, check whether it meets
 your noise, intensity and minimum pixel thresholds. To refine the resulting list, use the
@@ -82,14 +82,14 @@ feature table, use **Feature list methods → Export feature list → CSV** and 
 [CSV export settings](../../module_docs/io/feat-list-export.md#csv).
 
 To view intensity as height across the sample, right-click the row, choose **Show → Feature in 3D**
-and select **OK**. For scale bars, comparing several m/z windows and other display options, see the
+and select **OK**. For scale bars, comparing several *m/z* windows and other display options, see the
 [2D and 3D imaging controls](../../visualization_modules/intensity_map/intensity_map_visualizer.md#imaging-data).
 
 ### Reproduce the imzML feature
 
 This example uses one imaging acquisition from an Orbitrap without ion mobility, recorded in
 negative ion mode. Its imzML header lists a nanospray inlet as the ion source. In mzmine 4.11.0,
-you can reproduce the feature at **m/z 281.2487** and see where its signal appears across the
+you can reproduce the feature at **_m/z_ 281.2487** and see where its signal appears across the
 sample.
 
 1. Save [image-centroid.imzML](https://raw.githubusercontent.com/mzmine/mzmine/0b8392161d8aca1fb6cb836d26830aa73ed7b280/mzmine-community/src/test/resources/rawdatafiles/additional/image-centroid.imzML)
@@ -105,22 +105,29 @@ sample.
    The last step, **Save current batch**, has no **Save batch to** path set. It therefore writes
    a copy of the queue as `autosave_batch.mzbatch` into the folder of the imported data.
 4. Open **Aligned feature list peak** under **Feature lists**. The example produced 16 rows.
-   Enter `281.2437 - 281.2537` in the **m/z** filter. Only **row 3** matches, at **m/z 281.2487**
+   Enter `281.2437 - 281.2537` in the **_m/z_** filter. Only **row 3** matches, at **_m/z_ 281.2487**
    with a height of about **5,500**. Its **Images** cell shows a band of detected signal along the
    upper and left edges, where the raw ion image also shows stronger signal. The feature image can
-   be sparser because it includes only detected signal. In negative mode, this m/z is within
-   1 ppm of a deprotonated C18H34O2 ion (`[M-H]-`, calculated m/z 281.2486). Several isomers,
+   be sparser because it includes only detected signal. In negative mode, this *m/z* is within
+   1 ppm of a deprotonated C18H34O2 ion (`[M-H]-`, calculated *m/z* 281.2486). Several isomers,
    such as octadecenoic acids, share this formula, so a compound assignment requires additional evidence.
+
+5. To reproduce the raw ion image below, select `image-centroid.imzML` in **MS data files** and
+   choose **Visualization → Raw data → 2D visualizer**. Set **Data source** to **Raw data** and select
+   **OK**. This reads the original scan data even after mass detection has created mass lists.
+6. In the **Overlays** panel on the right, enter `281.2437-281.2537` in the **_m/z_ or range** field
+   and press **Enter**. Look for stronger signal along the upper and left edges, then compare the
+   pattern with the **Images** cell in row **3**.
 
 [![Raw 2D ion image at m/z 281.2437–281.2537 with stronger signal along the upper and left edges](imzml-example-ion-map-2d.png)](imzml-example-ion-map-2d.png)
 
-Raw ion image from mzmine 4.11.0 for comparison with the image in row 3. To inspect the raw signal
-yourself, [open the acquisition in the 2D visualizer and inspect pixel (43, 8)](../../visualization_modules/intensity_map/intensity_map_visualizer.md#try-the-imzml-example).
+Raw ion image from mzmine 4.11.0 for comparison with the image in row 3. To see the spectrum
+at a single pixel, follow the [pixel-spectrum exercise at (43, 8)](../../visualization_modules/intensity_map/intensity_map_visualizer.md#try-the-imzml-example).
 
 To build the same method in mzwizard, select **DESI** under **Sample introduction**, **Orbitrap**
 under **Mass spectrometer** and **Imaging** under **Workflow**, and leave **Ion mobility** blank. Set **Absolute intensity** to 500
-for **MS1** and 100 for **MS2..MSn**, **Minimum feature height** to 1,000, **m/z tolerance
-(scan-to-scan)** to 0.005 m/z or 10 ppm, and **Minimum number of pixels** to 25. Turn off
+for **MS1** and 100 for **MS2..MSn**, **Minimum feature height** to 1,000, **_m/z_ tolerance
+(scan-to-scan)** to 0.005 *m/z* or 10 ppm, and **Minimum number of pixels** to 25. Turn off
 **Enable deisotoping**, **Co-localize images** and **Annotate lipids**. The saved batch also
 records the Image builder's consecutive-scan setting of 5.
 
@@ -150,7 +157,7 @@ and shows what you can conclude when two LC peaks fit the same image.
 
     ![Integration of LC and MALDI imaging feature lists](mzmine_workflows_4_integrative_MALDI.png)
 
-    The LC-Image Aligner brings LC and imaging features into one list using m/z and, when available,
+    The LC-Image Aligner brings LC and imaging features into one list using *m/z* and, when available,
     ion mobility.
 
 ## MALDI protocol and webinar { #published-maldi-example }

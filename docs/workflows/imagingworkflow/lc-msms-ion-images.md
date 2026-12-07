@@ -55,7 +55,8 @@ from the paired specimen in the same mzmine project.
 1. In the aligned row, find the image in the paired imaging file’s column. If the **Images**
    column is hidden, use the **+** button at the top right of the table to show it.
    The thumbnail shows where mzmine detected the feature in that section. To inspect the raw
-   signal in the same bounds, right-click the imaging feature’s cell and choose **Show → Image**.
+   signal in the same bounds, find the feature in the source imaging list. Right-click its
+   **Images** cell, choose **Show → Image**, set **Data source** to **Raw data** and select **OK**.
 2. Return to the feature in the source LC list and open **Show → Most intense MS/MS**.
    Check the source filename, precursor ion and the fragments that support the proposed
    annotation. For a lipid annotated in mzmine, open **Show → Matched lipid signals** to
