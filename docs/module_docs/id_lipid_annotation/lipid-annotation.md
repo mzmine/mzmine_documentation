@@ -12,11 +12,12 @@ This rule-based workflow follows Lipidomics Standards Initiative guidelines and 
 
 !!! tip
 
-    Lipid annotations are added directly to the feature list and sorted by their overall quality score. Matched fragments can be inspected quickly. To validate the annotation quality, right click on the annotated feature list row and select Matched lipid signals.
+    Lipid annotations are added directly to the feature list and sorted by their overall quality score. To inspect the matched fragments for one feature, right-click its row and choose **Show → Matched lipid signals**.
 
-:material-menu-open: Show → Matched lipid signals
-![contextmenu](contextmenu-matched-signals.png)
-![matched-signals](matched-lipid-signals.png)
+The [Lipid annotation QC dashboard](../../visualization_modules/lipid_annotation_qc_dashboard/lipid_annotation_qc_dashboard.md#matched-lipid-signals)
+also shows the matched fragments alongside the evidence used to score the selected annotation.
+
+![Lipid annotation QC dashboard with the selected lipid and its matched fragment spectrum](../../visualization_modules/lipid_annotation_qc_dashboard/lipid_qc_dashboard.png)
 
 ## Recommended citations
 
@@ -29,7 +30,7 @@ This rule-based workflow follows Lipidomics Standards Initiative guidelines and 
     3. Schmid, R., Heuckeroth, S., Korf, A., et al. Integrative analysis of multimodal mass spectrometry data in MZmine 3, Nature Biotechnology (2023), doi:10.1038/s41587-023-01690-2.
 
 ## Parameters
-![matched-signals](lipid-annotation-parameters.png)
+![Lipid Annotation settings with reversed-phase LC–MS, lipid classes, and MS/MS fragment matching](lipid-annotation-parameters.png)
 
 #### Lipid analysis type
 

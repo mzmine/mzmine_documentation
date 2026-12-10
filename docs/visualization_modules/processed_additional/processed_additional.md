@@ -1,98 +1,67 @@
-## **Scatter plot**
+# Feature list plots
 
-[//]: # (TODO Rename )
-### **Description**
+## Scatter plot
 
-:material-menu-open: **Visualization  → Scatter plot**
+:material-menu-open: **Visualization → Feature list → Scatter plot**
 
-This tool shows a scatter plot with data from identified peaks in aligned feature list.
+Select an aligned feature list to compare feature areas between two raw data files. Select one
+sample in **Axis X** and a second sample in **Axis Y**. Each point compares the area of one feature
+row across the two files. Change **Fold (x)** to set the fold-change guides around the equality
+line. Use **Search** to find features by name, m/z, or retention time.
 
-A search for a peak can be done using three options (name, retention time and m/z value).
+The historical example below shows feature areas on logarithmic axes, with guides for equal,
+two-fold higher, and two-fold lower areas.
 
-![Scatter plot example](scatter_plot.png)
+![Historical scatter plot comparing feature areas in two samples against fold-change guides](historical-feature-area-scatter.png)
 
-[//]: # (TODO Add parameters and screenshot)
+## Correlated features $\Delta$m/z histogram
 
-## **Correlated features $\Delta$m/z histogram**
+:material-menu-open: **Visualization → Feature list → Correlated features Δ m/z histogram**
 
-### **Description**
+Use this histogram to find recurring m/z differences between grouped features with similar
+chromatographic shapes. Start with a feature list from
+[metaCorrelate feature grouping](../../module_docs/id_ion_networking/metacorr/metacorr.md)
+with **Keep extended stats** enabled.
 
-:material-menu-open: **Visualization  → Correlated features $\Delta$m/z histogram**
+![Correlated features delta m/z histogram setup with m/z and retention time limits, correlation threshold, and bin width](correlated-features-mz-setup.png)
 
-This module plots all m/z deltas between correlated features in a histogram and offers a Gaussian fit.
+- **m/z** and optional **Retention time** restrict the features used in the comparison.
+- **Minimum Pearson correlation** sets the minimum shape correlation for inclusion.
+- **Limit delta to m/z** keeps differences below the m/z of the smaller feature in each pair.
+- **m/z bin width** sets the width of the intervals used to count differences.
+- **Append to file** writes the measured differences to a CSV file.
 
-### **Parameters**
+Open **Gaussian fit** below the histogram to fit a distribution over a selected m/z difference
+range.
 
-#### **Minimum Pearson correlation**
+## Correlation coefficient histogram
 
-Minimum Pearson correlation of feature shapes.
+:material-menu-open: **Visualization → Feature list → Correlation coefficient histogram (grouped feature shapes)**
 
-#### **Limit delta to m/z**
+Use the grouped feature list with **Keep extended stats** enabled to view the Pearson correlation
+values. mzmine shows separate histograms for pairs in the same ion identity network and other
+correlated pairs. The **m/z bin width** field in the setup controls the starting bin width for the
+Pearson correlation values.
 
-Maximum m/z delta is the m/z of the smaller ion (feature list row).
+![Historical example of a Pearson correlation histogram for pairs without a shared ion identity network](cor-coef-hist.png)
 
-#### **m/z bin width**
+## Feature intensity plot
 
-Binning of m/z values for feature picking
+:material-menu-open: **Visualization → Feature list → Feature intensity plot**
 
-#### **Append to file**
+Compare selected features across individual raw data files.
 
-Append the correlated features delta m/z to a csv file.
+1. Under **Feature lists**, select the feature list containing the rows you want to compare.
+2. Under **Raw data files**, select the files to display along the x-axis.
+3. Set **Y axis value** to **Peak height**, **Peak area**, or **Peak retention time**.
+4. Use **Add** in the **Peaks** section to select the feature rows to plot.
 
-[//]: # (TODO Add screenshot)
+![Feature intensity plot setup with feature list, raw data files, axis settings, and peak selection](feature-intensity-setup.png)
 
-## **Correlation coefficient histogram**
+The historical example below compares the peak areas of three features across three raw data
+files. For comparisons by sample metadata group, see the box plots in the
+[feature table](../../module_docs/lc-ms_featdet/featdet_results/featdet_results.md).
 
-### **Description**
-
-:construction: This module is being updated. Some newer functionality might not be documented.
-
-This module allows to plot all correlations between feature shapes.
-
-![Hist](cor-coef-hist.png)
-
-### **Parameters**
-
-#### **m/z bin width**
-
-Binning of m/z values for feature picking
-
-## **Feature intensity plot**
-
-### **Description**
-
-:construction: This module has a known bug and is being updated, which might affect its functionality.
-
-:material-menu-open: **Visualization → Feature intensity plot**
-
-This plot allows to explore specific features against the raw data.
-
-![Intensity plot w/error bars](intensity_error.png)
-
-![Intensity plot w/lines](intensity_lines.png)
-
-[//]: # (TODO)
-
-### **Parameters**
-
-#### **Data files**
-
-Selects the raw data files from where the peaks were detected
-
-#### **X axis value**
-
-X axis display the raw data file name or the parameter defined in the "set sample parameters" window
-
-#### **X axis value**
-
-The user can choose from peak's height, area or retention time value to display in this axis.
-
-#### **Peaks**
-
-The user can select the peaks to use in this plot.
-
-
+![Historical peak area comparison of three feature rows across three raw data files](historical-feature-areas-by-file.png)
 
 {{ git_page_authors }}
-
-

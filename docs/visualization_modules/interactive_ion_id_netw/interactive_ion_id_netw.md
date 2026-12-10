@@ -2,7 +2,7 @@
 
 ## **Description**
 
-:material-menu-open: **Visualization  → Interactive ion identity molecular networks**
+:material-menu-open: **Visualization → Feature list → Feature overview / Interactive Ion Identity Molecular Networks**
 
 ![Interactive network visualizer dashboard](network_dashboard.png)
 
@@ -18,28 +18,11 @@ More detailed description of theory behind IIMN can be found in the following vi
 
 <iframe width="560" height="315" src="https://www.youtube.com/embed/UnqVtZngzl0?si=qpwvpW-0HT2H2ZAF&amp;start=2517" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
 
-## **Parameters**
+## Explore a network
 
-![Parameters](parameters.png)
-
-#### **Only best networks**
-
-Only the networks that only contain first ranked ion identities for all rows.
-
-#### **Collapse nodes**
-
-Collapse all nodes into neutral molecule nodes. 
-
-#### **Connect by relations**
-
-Connect neutral molecule nodes by network relations. 
-
-#### **MS1 feature edges**
-
-Include feature correlation edges.
-
-#### **MS2 similarity edges**
-
-Show MS2 similarity edges.
+Select a feature list containing relationships from molecular networking or ion identity networking
+before opening the dashboard. Select a feature in the table to inspect its node and connected
+features. The dashboard links the graph with the feature table and updates the annotation view when
+you select a feature.
 
 {{ git_page_authors }}

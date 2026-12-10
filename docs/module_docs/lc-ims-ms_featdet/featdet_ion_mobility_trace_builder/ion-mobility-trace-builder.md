@@ -6,7 +6,7 @@
 
 The **Ion mobility trace builder** will build [ion mobility traces](../../../terminology/ion-mobility-terminology.md#ion-mobility-trace) from the raw data. Alternatively, the **Recursive IMS builder** can be used, which requires less RAM but takes longer.
 
-![imstracebuilder-dialog](imstracebuilderdialog.png)
+![Ion mobility trace builder settings for scan filters, mass tolerance, and minimum consecutive scans](imstracebuilderdialog.png)
 
 ## **Parameters**
 

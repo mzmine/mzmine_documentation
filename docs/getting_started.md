@@ -57,10 +57,10 @@ to navigate raw data files, processed feature lists, and visualization panels.
 
 ## Sign In / Sign Up
 
-On first launch, open **Users → User Management** to sign in to an existing account or register a
+On first launch, open **Users → Sign in / Sign up** to sign in to an existing account or register a
 free user account. [See support options](https://mzio.io/mzmine-news/#enterprise-packages).
 
-![Sign-in](getting_started_sign-in.png)
+![Sign in / Sign up in the Users menu](getting_started_sign-in.png){ width="260" }
 
 When you sign in, mzmine claims a license from your license pool and keeps it while you work. The
 license is returned automatically when you close mzmine, so you can use the same license on another
@@ -73,12 +73,12 @@ computer afterward. If you need to work without an internet connection, claim an
 
 Before starting your first project, configure a few key settings:
 
-1. Set a **temporary file directory**: go to _Project_ → _Set preferences_ → _Temporary file
+1. Set a **temporary file directory**: go to _Project_ → _Set preferences_ → _General_ → _Temporary file
    directory_ and restart mzmine to apply the change.
     - Use a fast SSD (not your system drive) with sufficient free space for best processing
       performance and visualizations.
 
-   ![Settings](getting_started_set_parameters.png)
+    ![General preferences filtered by “temp”, showing the Temporary file directory field](getting_started_set_parameters.png)
 
 See [mzmine preferences](preferences.md) for the full list of global settings.
 

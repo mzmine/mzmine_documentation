@@ -5,11 +5,18 @@
 :material-menu-open: Feature list methods → Feature grouping → Image co-localization.
 
 This module systematically identifies and groups images sharing similar spatial ion distributions. The user can choose between various similarity measure (e.g. pearson correlation) and can apply different filtering options before image comparison.
-![image_colocalization](colocated_images.png)
+After running the module, right-click a feature row and choose **Show → Co-located images**.
+The [2D visualizer](../../visualization_modules/intensity_map/intensity_map_visualizer.md#opening-the-visualizers)
+opens the selected ion image and its co-located images from the same raw data file, ordered by
+similarity to the selected feature.
+
+![Four ion images illustrating the 2D visualizer's side-by-side layout](../../visualization_modules/intensity_map/img/images_side_by_side.png)
+
+*Example of the side-by-side layout in the 2D visualizer.*
 
 ## Parameters
 
-![dialog_colocalization](dialog.png)
+![Image co-localization settings with percentile filters and Pearson similarity](dialog.png)
 
 #### Feature Lists
 Select feature list
@@ -20,27 +27,19 @@ This intensity threshold is used to filter data points (pixel) before image co-l
 #### Minimum number of co-located pixels
 Minimum number of locations (pixels) that must be co-located.
 
-#### Median filter window
-Optional: Smooth over pixels to reduce noise and remove outliers, 3 ist recommended.
-
 #### Ignore intensities below percentile
-Optional: Only consider intensities above the selected percentile, 0.5 is recommended.
+Optional. Keep intensities above the selected percentile after excluding zero-intensity pixels.
+For example, 0.5 keeps intensities above the median.
 
-#### Ignore very high intensity outliers
-Optional: Only consider values below the selected percentile, 0.99 is recommended.
-
-!!! tip
-
-    Using the optional parameters Median filter window, Ignore intesities below percentile, and Ignore very high intensity outliers may result in better co-localization results.
+#### Ignore high intensity outliers
+Optional. Keep intensities below the selected percentile after excluding zero-intensity pixels.
+For example, 0.99 excludes intensities above the 99th percentile.
 
 #### Similarity measure
 Select similarity measure.
 
 #### Minimum similarity
 "Minimum percentage for image similarity to be considered co-located."
-
-#### Suffix (or auto)
-Suffix to be added to the feature list name.
 
 
 {{ git_page_authors }}

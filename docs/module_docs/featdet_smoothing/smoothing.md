@@ -8,10 +8,7 @@
 
 Smoothing is an optional feature that is used depending on the noisiness of the data. Smoothing allows to approximate a peak shape to the "ideal" shape defined by the target function of the used algorithm.
 
-In MZmine 3, two algorithms can be used for smoothing:
-
-- Savitzky-Golay,
-- and Loess smoothing.
+The **Smoothing algorithm** menu offers **Savitzky Golay** and **Loess smoothing**.
 
 ### **Savitzky-Golay smoothing**
 
@@ -36,6 +33,8 @@ More details on LOESS smoothing can be found in [[2](#references)].
     2.  William S. Cleveland & Susan J. Devlin (1988) Locally Weighted Regression: An Approach to Regression Analysis by Local Fitting, Journal of the American Statistical Association, 83:403, 596-610, DOI: 10.1080/01621459.1988.10478639
 ## **Parameters**
 
+![Smoothing settings with a five-scan retention time width and Original feature list set to KEEP](smoothing-parameters.png)
+
 #### **Feature lists**
 
 Feature lists that the module will take as an input.
@@ -46,13 +45,14 @@ Choose if Savitzky-Golay or LOESS smoothing will be used.
 
 ##### **Savitzky-Golay additional parameters**
 
-**Retention time smoothing**
+**Retention time width (scans)**
 
-Number of data point to smooth in retention time dimension. Defines window size and coefficients used in smoothing.
+Number of data points in the retention time smoothing window. The width determines the filter
+coefficients.
 
-**Mobility smoothing**
+**Mobility width (scans)**
 
-Number of data point to smooth in mobility dimension.
+Number of data points in the mobility smoothing window.
 
 ##### **LOESS additional parameters**
 
@@ -74,19 +74,27 @@ Number of data point to smooth in mobility dimension. The points about previous 
 Smoothing chromatograms is optional.
 The necessity of smoothing in RT dimension is determined by the noisiness of chromatographic peaks. These can be influenced by the overall spray stability, instrument accumulation times, transfer efficiency and many more.
 
-The number of data points to be smoothed in rt dimension can be set at [1] (see image below). Note that the correct
-preview dimension is selected at [2] (see image below).
+Enable **Retention time width (scans)** and enter the window width. Enable **Show preview**,
+choose a **Feature list** and **Feature**, and set **Preview dimension** to **Retention time**.
+Set **Original feature list** to **KEEP** during optimization. **REMOVE** saves memory in large
+batches by discarding the input list after smoothing.
 
-For large batch modes, the **Remove original feature list** parameter should be selected. While parameters are being optimised, this is not recommended, because removing a feature list cannot be undone.
+![An original chromatographic trace overlaid on its smoothed retention time profile](smoothingdialog.png)
 
-![Smoothing dialog](smoothingdialog.png)
+*Earlier retention time example at m/z 722.6771 using a five-point window. The black line shows
+the original trace and the blue fill shows the smoothed profile.*
 
 ### Mobility dimension
 
 After resolving a feature in RT dimension, the mobilograms will be recalculated from the raw data (the resolved ion mobility trace). Therefore, a smoothing step is necessary if the data requires it. The smoothing dialog is opened via **Feature detection → Smoothing**
 
-Select to smooth the mobility dimension [1] and select it as preview dimension [2]. The filter with depends on the number of spectra acquired in the observed mobility range. Usually, a value between 5 and 15 should be appropriate.
+Enable **Mobility width (scans)** and set **Preview dimension** to **Mobility**. The width
+depends on the number of spectra acquired in the observed mobility range. A width between 5 and
+15 scans can be a starting point.
 
-![](mobilitysmoothing.png)
+![An original mobilogram overlaid on its smoothed mobility profile](mobilitysmoothing.png)
+
+*Earlier mobility example at m/z 272.1276 using an 11-point window. The black line shows the
+original trace and the blue fill shows the smoothed profile.*
 
 {{ git_page_authors }}

@@ -1,18 +1,29 @@
 # Ion mobility raw data overview (LC-IMS-MS)
 
-The "Ion mobility raw data visualization" module allow a comprehensive navigation of the complex
-LC-IM-MS raw data. The screenshot belows shows an example of LC-IM-MS data acquired with a Bruker
-timsTOF instrument:
+Select an ion mobility file under **MS data files**, then choose **Visualization → Raw data →
+Ion mobility raw data overview**. You can also right-click the file and choose
+**Show ion mobility raw data overview**.
 
-![im-data-overview](im-data-overview.png)
+The numbered example uses LC-IMS-MS data acquired on a Bruker timsTOF instrument.
+The six linked plots share the selected frame, mobility scan, and m/z value.
+The cursor lines mark the current selection. The display controls are at the bottom right.
 
-!!! warning
+[![Numbered ion mobility plots and display controls for a Bruker timsTOF run](im-data-overview.png)](im-data-overview.png)
 
-    If you don't see any data in the Summed frame [1] or BPC panel [2], the IMS raw data was probably imported from an mzml file. IMS-mzmls do not contain accumulated spectra. Therefore, two processing steps are required, before the data can be displayed: [Mass detection for all mobility scans](../../module_docs/featdet_mass_detection/mass-detection.md) and [Mobility scan merging](../../module_docs/featdet_mobility_scan_merging/mobility-scan-merging.md). Both steps are done automatically, if the file is imported through the mzwizard. 
+## Missing summed frame spectra after mzML import
 
-The main window consists of 5 panels and a set of displaying parameters. All the panels are
-interconnected, which means that moving the cursor in one panel, automatically updates the others.
-Cursors are displayed as light-blue solid lines in the panels.
+An IMS mzML file can contain individual mobility scans without summed frame spectra.
+The mzmine 4.11 example below shows a populated **Mobility scan** after mass detection while
+the **Summed frame spectrum** and **BPC** panels still lack signal. The status check for the
+selected frame is orange. [Test dataset used in the example](https://raw.githubusercontent.com/mzmine/mzmine/852a7a570d5d39d30102322185b6fda1480d7f75/mzmine-community/src/test/resources/rawdatafiles/additional/lc-tims-ms-pasef-a_2frames.mzML)
+
+[![Masses detected in mobility scans with blank summed-frame and base peak plots before mobility scan merging](im-data-before-scan-merging.png)](im-data-before-scan-merging.png)
+
+Run [mass detection](../../module_docs/featdet_mass_detection/mass-detection.md) for all mobility
+scans first, then run
+[Mobility scan merging](../../module_docs/featdet_mobility_scan_merging/mobility-scan-merging.md)
+to create the summed frame spectra. The mzwizard includes these steps when you build an IMS
+workflow for input that requires frame merging.
 
 ## Summed frame spectrum panel [1]
 
@@ -30,17 +41,8 @@ the [base peak chromatogram](../../terminology/general-terminology.md#base-peak-
 displayed.
 Each data point corresponds to an
 individual [frame](../../terminology/ion-mobility-terminology.md#accumulations-mobility-scans-and-frames).
-Moving the cursor frame-by-frame automatically updates the 'frame heatmap' and 'summed frame
-spectrum' panels.
-Moving the cursor frame-by-frame automatically updates the 'summed frame spectrum' panels as
-changing data point in regular LC-MS data would display a different MS scan.
-Since each frame is made of
-several [mobily scans](../../terminology/ion-mobility-terminology.md#accumulations-mobility-scans-and-frames),
-the 'mobilogram chart' and 'frame heatmap' panels automatically updates too.
-_Note_. It is currently not possible to display
-the [TIC chromatogram](../../terminology/general-terminology.md#total-ion-current-chromatogram))
-
-Clicking in the chromatogram updates the selected frame.
+Click a point in the chromatogram to select another frame and update the summed frame spectrum,
+frame heatmap, and mobilogram. The chart displays base peak intensity.
 
 ## Mobility scan [3]
 

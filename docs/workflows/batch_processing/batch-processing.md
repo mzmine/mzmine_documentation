@@ -12,11 +12,12 @@ methods available in mzmine can be included in the batch file.
 ## **How to run batch processing**
 
 **Project :material-arrow-right-thin: Batch mode**
-![batch-mode](batch_mode.png)
 
-When a new step is added to the queue its parameter setup dialog is shown. The "Set parameters" 
-button allows the user to modify a step's parameter settings. The "Clear" button removes all steps. 
-The "Load" and "Save" buttons make it possible to read and write batch steps to XML files.
+[![Batch mode dialog with available modules on the left and a numbered batch queue on the right](batch_mode.png)](batch_mode.png)
+
+Adding a step opens its parameter dialog. To edit a step already in the queue, select it and click
+**Setup**. Use **Load** to open a saved batch, **Save** to write the queue to a batch file, and
+**Clear** to remove all steps.
 
 !!! tip
 

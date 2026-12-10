@@ -24,13 +24,13 @@ by Mass detection step as a filtered centroid version of spectra).
 This option is great for large datasets and for profile mode data. 
 
 1. Open the Import MS data parameters
-2. Activate Advanced import and press Setup
-3. Define the MS1 and MS2 detectors as described in the Mass detection step
+2. Enable **Advanced import** and select **Show**.
+3. Enable **MS1 detector (Advanced)** and **MS2 detector (Advanced)** as needed, then set the detector and noise level for each.
 4. Remove all other Mass detection steps from the batch configuration, usually applied after data import
 
 See also: [Advanced import](module_docs/io/data-import.md#advanced-mass-detection)
 
-![Advanced import](img/advanced_import.png)
+![Advanced import with separate MS1 and MS2 detectors and noise levels enabled](img/advanced_import.png)
 
 ### Handling original feature lists
 Most processing steps in mzmine create new feature lists and have options to handle the original lists. 
@@ -38,7 +38,7 @@ Most processing steps in mzmine create new feature lists and have options to han
 - REMOVE: Remove the original feature lists. Better for performance and memory constraints on large datasets.
 - PROCESS IN PLACE: Only available for some modules like the duplicate filter or the rows filter. Even better performance then REMOVE. 
 
-![Handle original](img/handle_original.png){: style="width:400px"}
+![Original feature list options in the Duplicate peak filter](img/handle_original.png){ width="600" }
 
 
 ## Preferences
@@ -47,7 +47,7 @@ The preferences can be changed in mzmine's graphical user interface by accessing
 preferences_ from the menu. The choices are stored in the user's mzmine configuration file
 (`.mzmine/.mzconfig`) once mzmine is closed. See [mzmine preferences](preferences.md) for the full list.
 
-![Preferences](img/menu_pref.png){: style="width:200px"}
+![Set preferences in the Project menu](img/menu_pref.png){ width="230" }
 
 ### Temporary files
 
@@ -59,11 +59,11 @@ We recommend putting this folder on an SSD drive, ideally an M.2 for the best pe
 temporary files were deleted when mzmine was closed (Mac & Linux) or when a new session is
 started (Windows). With mzmine version 4.3 > temporary files are deleted as soon as possible.
 
-![tempdir](img/performance_param.png){: style="width:500px"}
+![Temporary file directory and fast temp files cleanup under General preferences](img/performance_param.png){ width="600" }
 
 ### Memory options
 
-![Memory](img/performance_memory.png){: style="width:500px"}
+![Keep in memory options in General preferences](img/performance_memory.png){ width="600" }
 
 The parameter **Keep in Memory** defines what data is kept in memory (RAM) or otherwise memory
 mapped to the temp directory.
@@ -71,7 +71,7 @@ mapped to the temp directory.
 - Generally this setting should be _none_ (**default**).
 - If memory is no issue this option might be set to _all_
   process all spectral and feature data in memory.
-- The option _masses_features_ keeps centroid mass lists and features in memory while memory mapping
+- The option _MASSES_AND_FEATURES_ keeps centroid mass lists and features in memory while memory mapping
   raw spectral data.
 - The option _mass_lists_ will keep only mass lists in RAM, while memory mapping the raw spectral
   data and features.
