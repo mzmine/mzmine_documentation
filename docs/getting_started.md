@@ -5,15 +5,17 @@ visualization. It supports LC-MS, LC-IMS-MS, GC-MS, MS imaging, MRM, and many mo
 import through feature detection, alignment, annotation, statistics, and export. This page walks you through
 installation, initial setup, and your first steps toward data analysis.
 
-If you prefer watching a quick mzmine introduction video, check out the [Learners corner](learners_corner.md) or one of the following videos: 
+Prefer to watch? Visit the [Learners corner](learners_corner.md) for video walkthroughs.
 
-- [General introduction to mzmine with LC-MS Data & mzwizard: From Basics to Advanced Features](https://www.youtube.com/watch?v=tHC0brzQtG0&list=PL7kvpfzg8JkVGjhiGty5p-IDXgP9APx3b&index=1)
-- [GC-EI-MS, Multimodal-MS Data Processing, MALDI-MS imaging, Lipidomics](https://www.youtube.com/watch?v=cGA5WIKcMpM&list=PL7kvpfzg8JkVGjhiGty5p-IDXgP9APx3b&index=2)
-- [Ion Mobility-MS Data Processing, PFAS, Contaminants](https://www.youtube.com/watch?v=Xp-G1HSozgM&list=PL7kvpfzg8JkVGjhiGty5p-IDXgP9APx3b&index=3)
-- [Streamlining MS Library Generation in mzmine](https://www.youtube.com/watch?v=SmEpFYV4_bY&list=PL7kvpfzg8JkVGjhiGty5p-IDXgP9APx3b&index=4) matching the [library building workflow](workflows/librarygeneration/library_generation.md)
+## Get started with an AI assistant using mzassist {#work-with-an-ai-assistant}
 
-<iframe width="560" height="315" src="https://www.youtube.com/embed/tHC0brzQtG0?si=kbtfh1IbumKeaDCu&amp;controls=0" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+With [mzassist](pro/agent-assisted-mzmine.md), you can describe what you want to do in chat.
+For example, ask “Help me turn my LC-MS files into a feature table.” Your assistant helps you
+choose settings, and you can review the method before mzmine runs it on your computer.
 
+[Install mzmine](#install-update), then [set up mzassist](pro/mzassist-setup.md) to connect
+your desktop assistant. To try it with example data, follow
+[Process your first dataset](pro/mzassist-first-analysis.md).
 
 ## Download & Installation / Updates {#install-update}
 
@@ -95,16 +97,9 @@ from vendor formats or to convert in the background.
 
 ## Quick Start with the Processing Wizard (mzwizard)
 
-The fastest way to get started is the **[processing wizard (mzwizard)](wizard.md)**, accessible
-from the main menu or the mzmine landing page. The wizard guides you through instrument-type
+Open the **[processing wizard (mzwizard)](wizard.md)** from the main menu or the mzmine landing page. The wizard guides you through instrument-type
 selection, parameter configuration, and full workflow execution with minimal effort — ideal for
 standard LC-MS, LC-IMS-MS, GC-MS, and MS imaging datasets.
-
-## Work with an AI assistant
-
-Use [mzassist](pro/agent-assisted-mzmine.md) to connect your assistant to mzmine for help with
-processing methods and result review. Start with [Set up mzassist](pro/mzassist-setup.md), then
-follow the [public workshop example](pro/mzassist-first-analysis.md).
 
 ## Workflows
 
@@ -129,5 +124,14 @@ New to mzmine or mass spectrometry data processing? These resources will help yo
 - [Learners corner](learners_corner.md) — curated video tutorials, webinars, and metabolomics courses
 - [mzio YouTube channel](https://www.youtube.com/@mzioGmbH/playlists)
 - [Workshops](workshops.md) — recorded and upcoming training events
+
+For a walkthrough of a specific workflow, choose a video below.
+
+- [General introduction to mzmine with LC-MS Data & mzwizard: From Basics to Advanced Features](https://www.youtube.com/watch?v=tHC0brzQtG0&list=PL7kvpfzg8JkVGjhiGty5p-IDXgP9APx3b&index=1)
+- [GC-EI-MS, Multimodal-MS Data Processing, MALDI-MS imaging, Lipidomics](https://www.youtube.com/watch?v=cGA5WIKcMpM&list=PL7kvpfzg8JkVGjhiGty5p-IDXgP9APx3b&index=2)
+- [Ion Mobility-MS Data Processing, PFAS, Contaminants](https://www.youtube.com/watch?v=Xp-G1HSozgM&list=PL7kvpfzg8JkVGjhiGty5p-IDXgP9APx3b&index=3)
+- [Streamlining MS Library Generation in mzmine](https://www.youtube.com/watch?v=SmEpFYV4_bY&list=PL7kvpfzg8JkVGjhiGty5p-IDXgP9APx3b&index=4) matching the [library building workflow](workflows/librarygeneration/library_generation.md)
+
+<iframe width="560" height="315" src="https://www.youtube.com/embed/tHC0brzQtG0?si=kbtfh1IbumKeaDCu&amp;controls=0" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
 
 {{ git_page_authors }}
