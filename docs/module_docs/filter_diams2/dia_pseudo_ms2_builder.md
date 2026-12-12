@@ -144,7 +144,7 @@ any feature row and use the **Show** submenu.
 
 ### Pseudo spectrum
 
-:material-menu-open: **Feature table → right-click → Show → Pseudo spectrum**
+:material-menu-open: **Feature table → right-click → Show → Show Pseudo Spectrum**
 
 ![Pseudo spectrum view](pseudo_spectrum_view.png)
 

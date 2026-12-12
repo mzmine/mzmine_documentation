@@ -1,0 +1,290 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<batch mzmine_version="4.11.0">
+    <batchstep method="io.github.mzmine.modules.io.import_rawdata_all.AllSpectralDataImportModule" module_name="Import MS data" parameter_version="1">
+        <parameter name="File names" />
+        <parameter name="Vendor data options">
+            <parameter name="Try vendor centroiding">true</parameter>
+            <parameter name="Remove calibrant signals (Thermo)">true</parameter>
+            <parameter name="Apply lockmass on import (Waters)" selected="true">
+                <parameter name="Positive lockmass">556.276575</parameter>
+                <parameter name="Negative lockmass">554.262022</parameter>
+            </parameter>
+            <parameter name="Waters MassLynx data import">native</parameter>
+            <parameter name="Pressure compensation (Bruker IMS)">No compensation</parameter>
+        </parameter>
+        <parameter name="Advanced import" selected="true">
+            <parameter name="Scan filters" selected="true">
+                <parameter name="Scan number" />
+                <parameter name="Base Filtering Integer" />
+                <parameter name="Retention time" />
+                <parameter name="Mobility" />
+                <parameter name="MS level filter" selected="All MS levels">1</parameter>
+                <parameter name="Scan definition">FTMS*</parameter>
+                <parameter name="Polarity">Any</parameter>
+                <parameter name="Spectrum type">ANY</parameter>
+            </parameter>
+            <parameter name="Crop MS1 m/z" selected="false" />
+            <parameter name="MS1 detector (Advanced)" selected="true" selected_item="Auto">
+                <module name="Factor of lowest signal">
+                    <parameter name="Noise factor">5.0</parameter>
+                </module>
+                <module name="Auto">
+                    <parameter name="Noise level">2000.0</parameter>
+                </module>
+                <module name="Centroid">
+                    <parameter name="Noise level" />
+                </module>
+                <module name="Exact mass">
+                    <parameter name="Noise level" />
+                </module>
+                <module name="Local maxima">
+                    <parameter name="Noise level" />
+                    <parameter name="Minimum non-zero points">3</parameter>
+                    <parameter name="Intensity calculation">Height</parameter>
+                    <parameter name="Smoothing" selected_item="none">
+                        <module name="none" />
+                        <module name="gaussian">
+                            <parameter name="Width (points)">5</parameter>
+                        </module>
+                        <module name="savitzky_golay">
+                            <parameter name="Width (points)">5</parameter>
+                        </module>
+                    </parameter>
+                </module>
+                <module name="Recursive threshold">
+                    <parameter name="Noise level" />
+                    <parameter name="Min m/z peak width" />
+                    <parameter name="Max m/z peak width" />
+                </module>
+                <module name="Wavelet transform">
+                    <parameter name="Noise level" />
+                    <parameter name="Scale level" />
+                    <parameter name="Wavelet window size (%)" />
+                </module>
+            </parameter>
+            <parameter name="MS2 detector (Advanced)" selected="true" selected_item="Auto">
+                <module name="Factor of lowest signal">
+                    <parameter name="Noise factor">2.0</parameter>
+                </module>
+                <module name="Auto">
+                    <parameter name="Noise level">100.0</parameter>
+                </module>
+                <module name="Centroid">
+                    <parameter name="Noise level" />
+                </module>
+                <module name="Exact mass">
+                    <parameter name="Noise level" />
+                </module>
+                <module name="Local maxima">
+                    <parameter name="Noise level" />
+                    <parameter name="Minimum non-zero points">3</parameter>
+                    <parameter name="Intensity calculation">Height</parameter>
+                    <parameter name="Smoothing" selected_item="none">
+                        <module name="none" />
+                        <module name="gaussian">
+                            <parameter name="Width (points)">5</parameter>
+                        </module>
+                        <module name="savitzky_golay">
+                            <parameter name="Width (points)">5</parameter>
+                        </module>
+                    </parameter>
+                </module>
+                <module name="Recursive threshold">
+                    <parameter name="Noise level" />
+                    <parameter name="Min m/z peak width" />
+                    <parameter name="Max m/z peak width" />
+                </module>
+                <module name="Wavelet transform">
+                    <parameter name="Noise level" />
+                    <parameter name="Scale level" />
+                    <parameter name="Wavelet window size (%)" />
+                </module>
+            </parameter>
+            <parameter name="Denormalize fragment scans (traps)">false</parameter>
+        </parameter>
+        <parameter name="Metadata file" selected="false" />
+        <parameter name="Extract sample metadata" selected="false">
+            <parameter name="Overwrite existing values">true</parameter>
+            <parameter name="Regex column mappings" />
+        </parameter>
+        <parameter name="Sort and color">true</parameter>
+        <parameter name="Spectral library files" />
+    </batchstep>
+    <batchstep method="io.github.mzmine.modules.dataprocessing.featdet_adapchromatogrambuilder.ModularADAPChromatogramBuilderModule" module_name="Chromatogram builder" parameter_version="1">
+        <parameter name="Raw data files" type="BATCH_LAST_FILES">
+            <by_metadata column="" includeExcludeType="include" />
+            <by_metadata column="" includeExcludeType="exclude" />
+        </parameter>
+        <parameter name="Scan filters" selected="true">
+            <parameter name="Scan number" />
+            <parameter name="Base Filtering Integer" />
+            <parameter name="Retention time" />
+            <parameter name="Mobility" />
+            <parameter name="MS level filter" selected="MS1, level = 1">1</parameter>
+            <parameter name="Scan definition" />
+            <parameter name="Polarity">+</parameter>
+            <parameter name="Spectrum type">ANY</parameter>
+        </parameter>
+        <parameter name="Minimum consecutive scans">3</parameter>
+        <parameter name="Minimum intensity for consecutive scans">5000.0</parameter>
+        <parameter name="Minimum absolute height">30000.0</parameter>
+        <parameter name="m/z tolerance (scan-to-scan)">
+            <absolutetolerance>0.003</absolutetolerance>
+            <ppmtolerance>7.0</ppmtolerance>
+        </parameter>
+        <parameter name="Suffix">eics</parameter>
+        <parameter name="Clear previous RT corrections">true</parameter>
+        <parameter name="Allow single scan chromatograms" />
+    </batchstep>
+    <batchstep method="io.github.mzmine.modules.dataprocessing.featdet_smoothing.SmoothingModule" module_name="Smoothing" parameter_version="1">
+        <parameter name="Feature lists" type="BATCH_LAST_FEATURELISTS" />
+        <parameter name="Smoothing algorithm" selected_item="Savitzky Golay">
+            <module name="Loess smoothing">
+                <parameter name="Retention time width (scans)" selected="false">5</parameter>
+                <parameter name="Mobility width (scans)" selected="false">5</parameter>
+            </module>
+            <module name="Savitzky Golay">
+                <parameter name="Retention time width (scans)" selected="true">5</parameter>
+                <parameter name="Mobility width (scans)" selected="false">5</parameter>
+            </module>
+        </parameter>
+        <parameter name="Original feature list">REMOVE</parameter>
+        <parameter name="Suffix">sm</parameter>
+    </batchstep>
+    <batchstep method="io.github.mzmine.modules.dataprocessing.featdet_chromatogramdeconvolution.minimumsearch.MinimumSearchFeatureResolverModule" module_name="Local minimum feature resolver" parameter_version="2">
+        <parameter name="Feature lists" type="BATCH_LAST_FEATURELISTS" />
+        <parameter name="Suffix">r</parameter>
+        <parameter name="Original feature list">REMOVE</parameter>
+        <parameter name="MS/MS scan pairing" selected="true">
+            <parameter name="MS1 to MS2 precursor tolerance (m/z)">
+                <absolutetolerance>0.01</absolutetolerance>
+                <ppmtolerance>10.0</ppmtolerance>
+            </parameter>
+            <parameter name="Retention time filter" selected="Use feature edges" unit="MINUTES">0.03</parameter>
+            <parameter name="Minimum relative feature height" selected="true">0.25</parameter>
+            <parameter name="Minimum required signals" selected="true">1</parameter>
+            <parameter name="Limit by ion mobility edges">true</parameter>
+            <parameter name="Merge MS/MS spectra (TIMS)">false</parameter>
+            <parameter name="Minimum detections in IMS dimension">2</parameter>
+            <parameter name="Advanced" selected="false">
+                <parameter name="Minimum signal intensity (absolute, TIMS)" selected="false">250.0</parameter>
+                <parameter name="Minimum signal intensity (relative, TIMS)" selected="false">0.01</parameter>
+                <parameter name="Group iterative MS2s" selected="false">mainQuantFile</parameter>
+            </parameter>
+        </parameter>
+        <parameter name="Dimension">Retention time</parameter>
+        <parameter name="Chromatographic threshold">0.85</parameter>
+        <parameter name="Minimum search range RT/Mobility (absolute)">0.05</parameter>
+        <parameter name="Minimum relative height">0.0</parameter>
+        <parameter name="Minimum absolute height">30000.0</parameter>
+        <parameter name="Min ratio of peak top/edge">1.7</parameter>
+        <parameter name="Peak duration range (min/mobility)">
+            <min>0.0</min>
+            <max>1.2</max>
+        </parameter>
+        <parameter name="Minimum scans (data points)">3</parameter>
+    </batchstep>
+    <batchstep method="io.github.mzmine.modules.dataprocessing.filter_isotopegrouper.IsotopeGrouperModule" module_name="13C isotope filter (formerly: isotope grouper)" parameter_version="1">
+        <parameter name="Feature lists" type="BATCH_LAST_FEATURELISTS" />
+        <parameter name="Name suffix">deiso</parameter>
+        <parameter name="m/z tolerance (intra-sample)">
+            <absolutetolerance>0.0015</absolutetolerance>
+            <ppmtolerance>3.0</ppmtolerance>
+        </parameter>
+        <parameter name="Retention time tolerance" unit="MINUTES">0.04</parameter>
+        <parameter name="Mobility tolerance" selected="false">1.0</parameter>
+        <parameter name="Monotonic shape">true</parameter>
+        <parameter name="Maximum charge">2</parameter>
+        <parameter name="Representative isotope">Most intense</parameter>
+        <parameter name="Never remove feature with MS2">true</parameter>
+        <parameter name="Original feature list">REMOVE</parameter>
+    </batchstep>
+    <batchstep method="io.github.mzmine.modules.dataprocessing.filter_isotopefinder.IsotopeFinderModule" module_name="Isotopic peaks finder" parameter_version="2">
+        <parameter name="Feature lists" type="BATCH_LAST_FEATURELISTS" />
+        <parameter name="Algorithm" selected_item="automatic">
+            <module name="automatic">
+                <parameter name="m/z tolerance (feature-to-scan)">
+                    <absolutetolerance>0.003</absolutetolerance>
+                    <ppmtolerance>7.0</ppmtolerance>
+                </parameter>
+                <parameter name="Require 13C isotope peak">true</parameter>
+                <parameter name="Maximum charge of isotope m/z">3</parameter>
+            </module>
+        </parameter>
+    </batchstep>
+    <batchstep method="io.github.mzmine.modules.dataprocessing.id_lipidid.annotation_modules.LipidAnnotationModule" module_name="Lipid Annotation" parameter_version="3">
+        <parameter name="Feature lists" type="BATCH_LAST_FEATURELISTS" />
+        <parameter name="Lipid analysis type">lc_reversed_phase</parameter>
+        <parameter name="Lipid classes">
+            <item>DG Diacylglycerols</item>
+            <item>TG Triacylglycerols</item>
+            <item>PC Diacylglycerophosphocholines</item>
+            <item>PC Alkylacylglycerophosphocholines</item>
+            <item>LPC Monoacylglycerophosphocholines</item>
+            <item>PE Diacylglycerophosphoethanolamines</item>
+            <item>LPE Monoacylglycerophosphoethanolamines</item>
+            <item>Cer N-acylsphingosines (ceramides) and N-acylsphinganines (dihydroceramides)</item>
+            <item>SM Ceramide Phosphocholines (Sphingomyelins)</item>
+            <item>CE Cholesterol esters</item>
+        </parameter>
+        <parameter name="Side chain parameters">
+            <parameter name="Minimum chain length">12</parameter>
+            <parameter name="Maximum chain length">26</parameter>
+            <parameter name="Minimum number of DBEs">0</parameter>
+            <parameter name="Maximum number of DBEs">6</parameter>
+            <parameter name="Only search for even chain length">false</parameter>
+        </parameter>
+        <parameter name="m/z tolerance MS1 level:">
+            <absolutetolerance>0.005</absolutetolerance>
+            <ppmtolerance>5.0</ppmtolerance>
+        </parameter>
+        <parameter name="Minimum overall quality score [%]">0.6</parameter>
+        <parameter name="Override quality score weights" selected="false">
+            <parameter name="MS1 accuracy weight">40</parameter>
+            <parameter name="MS2 evidence weight">100</parameter>
+            <parameter name="Adduct weight (match)">10</parameter>
+            <parameter name="Adduct weight (missing ion identity)">10</parameter>
+            <parameter name="Adduct weight (mismatch)">50</parameter>
+            <parameter name="Isotope similarity weight">20</parameter>
+            <parameter name="Interference weight">5</parameter>
+            <parameter name="Elution-order weight (no trend support)">30</parameter>
+            <parameter name="Elution-order weight (trend support)">10</parameter>
+        </parameter>
+        <parameter name="Search for lipid class specific fragments in MS/MS spectra" selected="true">
+            <parameter name="Merge &amp; select fragment scans" selected_item="input_scans">
+                <module name="simple_merged">
+                    <parameter name="Presets">representative_scans</parameter>
+                    <parameter name="Merging m/z tolerance">
+                        <absolutetolerance>0.008</absolutetolerance>
+                        <ppmtolerance>25.0</ppmtolerance>
+                    </parameter>
+                </module>
+                <module name="preset_merged">
+                    <parameter name="Presets">representative_scans</parameter>
+                    <parameter name="Merging m/z tolerance">
+                        <absolutetolerance>0.008</absolutetolerance>
+                        <ppmtolerance>25.0</ppmtolerance>
+                    </parameter>
+                    <parameter name="Merge">
+                        <selected>across_samples</selected>
+                    </parameter>
+                    <parameter name="Intensity merge mode">MAXIMUM</parameter>
+                </module>
+                <module name="input_scans">
+                    <parameter name="Select input scans">all_scans</parameter>
+                </module>
+            </parameter>
+            <parameter name="m/z tolerance MS2 level:">
+                <absolutetolerance>0.005</absolutetolerance>
+                <ppmtolerance>10.0</ppmtolerance>
+            </parameter>
+            <parameter name="Keep unconfirmed annotations">false</parameter>
+        </parameter>
+        <parameter name="Search for custom lipid class" selected="false">
+            <parameter name="Custom lipid classes" />
+        </parameter>
+        <parameter name="Advanced" selected="false">
+            <parameter name="Ions to ignore" />
+        </parameter>
+    </batchstep>
+</batch>
