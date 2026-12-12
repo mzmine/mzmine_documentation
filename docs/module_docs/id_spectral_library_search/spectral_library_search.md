@@ -39,9 +39,47 @@ Depending on the **MS level** (MS1 or MS2), all corresponding query scans (e.g.,
 - *.msp: MoNA, MassBankEU (NIST compatible), National Institute of Standards and Technology (NIST)
 - *.jdx: JCAMP-DX
 
+## My MS/MS spectrum has no library match. What does that mean? {#no-library-match}
+
+A blank library match leaves the feature’s identity open. If mzmine searched its MS/MS
+spectrum, none of the references in the selected libraries passed the search criteria.
+A row can also be blank when the search had no eligible spectrum for it. You can still
+track the LC-MS feature by its measured *m/z* and retention time and compare its peak
+area across aligned samples.
+
+1. **Was this spectrum searched?** In the feature table, check **Fragment scans** for the row.
+   A blank or zero means the row has no assigned fragment spectrum. If you acquired MS/MS,
+   check [scan pairing for DDA](../featdet_ms2_scan_pairing/ms2_scan_pairing.md) or
+   [pseudo-spectrum construction for DIA](../filter_diams2/dia_pseudo_ms2_builder.md).
+
+    If the row has scans, right-click it and choose **Show → Most intense MS/MS** to inspect
+    an assigned spectrum. The scan count tells you what is attached to the row. The search
+    settings determine which spectra mzmine uses. For a whole-list search, right-click the
+    list in **Feature lists**, choose **Show feature list summary**, and select the spectral
+    library search in the applied methods. Check **Spectral libraries**,
+    **MS level filter** and **Merge & select fragment scans**. If the original settings are
+    unavailable, right-click the row and choose **Search → Spectral library search** to test
+    that row with MS2 and the libraries you intend to use.
+
+2. **If I expected a particular match, does the library contain a suitable reference for that
+   ion?** Look up the expected compound in the [selected library’s entries](../tools_spectral_library_to_feature_list/spectral_library_to_feature_list.md#use-case-inspecting-a-spectral-library).
+   Check its polarity and adduct. An entry measured as `[M+H]+` has a different precursor
+   *m/z* from the same compound measured as `[M+Na]+`. If the library has no comparable
+   reference, leave the feature unnamed or search a library that contains that ion. If you
+   find a reference for the same ion, compare the precursor masses against **Precursor m/z tolerance** and the fragment
+   peaks against **Spectral m/z tolerance**. Even within those tolerances, too few paired
+   peaks for **Minimum matched signals** or a score below the **Similarity** cutoff can exclude
+   a reference. Check the collision energy if the reference lists it. Differences in
+   fragmentation can change which peaks the spectra share.
+
+    If **Advanced** is enabled, also check the optional filters there. A reference outside an
+    enabled **Retention time tolerance** or **Retention index tolerance** is excluded. With
+    **CCS tolerance** enabled, a reference is excluded whenever the row or the library entry
+    has no CCS value, so libraries without ion mobility data return no matches.
+
 ## **Parameters**
 
-![library_search](spectral_library_search.png)
+![Spectral library search settings showing fragment scan selection, mass tolerances, and weighted cosine similarity](spectral_library_search.png)
 
 #### **Spectral libraries**
 
@@ -91,7 +129,7 @@ Depending on the fragmentation method, e.g., collision induced dissociation (CID
 
 Therefore, this option enables the removal of the precursor signal (± 4 Da) prior to the matching. 
 
-#### **Min matched signals**
+#### **Minimum matched signals**
 
 The query mass list and spectral library entry must contain at least this number of matched (paired) m/z values (+- m/z tolerance). 
 
