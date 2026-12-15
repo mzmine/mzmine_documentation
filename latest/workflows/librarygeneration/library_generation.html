@@ -5499,7 +5499,7 @@
   <span class="md-ellipsis">
     
   
-    Image viewer
+    Imaging data viewer
   
 
     
@@ -7756,27 +7756,23 @@ the import at any time, since the vendor formats can change. For more informatio
 settings to your instrument set up, e.g., Flow inject, and Orbitrap, and to <strong>Library generation</strong>.
 For more information, go to the <a href="../../wizard.html">Processing wizard</a> page. The default settings are
 only suggestions and need to be updated and optimized for each dataset.</p>
-<p>Under the <strong>Annotation</strong> tab you need to upload your metadata sheet (Local CSV database):
-- Tick the checkbox and Show
-- Set the path to your metadata file
-- Set if the precursor should be calculated by neutral mass (or structure)+adduct or the precursor
-m/z is stored in the table for each compound individually (important, if the adduct formation is very
-different in one dataset
-  - If you want to use the adduct calculation, the adducts can be selected after batch creation
-- Tick the filename column and type in the column name header
-  - You need a unique sample id in the metadata table that is included in the filename. It can be
-    the whole filename or just a part of it, so you can use the same table if only the date in your 
-    filename changes. If you use the metadata cleanup (creates the unique sample id) and the sequence
-creation, the filename is created by the date, unique sample id, method suffix and polarity.
-  - The unique sample id should not end on a number, as this will enable false matches, e.g., A2 is
-  also in A20, A200,... 
-- Select all column you want to import
-  - Enable the Neutral mass type in mzmine, if you want to calculate the precursors, otherwise use the 
-  Precursor m/z type
-  - you can change the name by double click, changing the name,
-  and pressing enter
-    - To press enter is important as the name will not be saved otherwise</p>
-<p><img alt="processing_wizard_library_annotation.png" src="processing_wizard_library_annotation.png" /></p>
+<p>On the <strong>Annotation</strong> tab, enable <strong>Local compound database search</strong> and click <strong>Show</strong> to
+configure your metadata sheet.</p>
+<ul>
+<li>Under <strong>Database file</strong>, select the CSV or TSV file that contains the compound metadata.</li>
+<li>Under <strong>Use precursor m/z</strong>, choose whether to read precursor m/z values from the file or
+  calculate them from the neutral mass, formula, or SMILES and adducts. When calculating precursor
+  m/z values, enable <strong>Specific adducts</strong> to customize the adduct list.</li>
+<li>Enable <strong>Filename column (for library generation)</strong> and enter the header of the column with
+  the unique sample ID, for example <code>unique_sample_id</code>. The ID can match the entire raw data
+  filename or a stable part of it. Use delimiters such as <code>_A2_</code> to avoid matching similar IDs
+  such as <code>_A20_</code>.</li>
+<li>Under <strong>Columns</strong>, enable the columns you want to import. Select <strong>Neutral mass</strong> if the file
+  provides the mass for calculating precursors, or <strong>Precursor m/z</strong> to import the measured values.
+  To map a header from your file, double-click the name, edit it, and press <strong>Enter</strong>. In the example
+  below, <code>monoisotopic_mass</code> maps to <strong>Neutral mass</strong> and <code>compound_name</code> maps to <strong>Compound</strong>.</li>
+</ul>
+<p><a href="processing_wizard_library_annotation.png"><img alt="Library generation workflow with Local compound database search expanded, showing precursor settings, the unique_sample_id filename column, and the selected mass, structure, and compound name mappings." src="processing_wizard_library_annotation.png" /></a></p>
 <p>Go to <strong>Library generation</strong> tab:
 - You can add specific information to your library, e.g., what was the library, which instrument, who
 acquired the data, or who is the PI,...)
@@ -7816,7 +7812,7 @@ as chimeric.</p>
     <span class="md-icon" title="Last update">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1zM12.5 7v5.2l4 2.4-1 1L11 13V7zM11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2z"/></svg>
     </span>
-    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-datetime" title="June 12, 2024 08:49:50 UTC">June 12, 2024 08:49:50</span>
+    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-datetime" title="December 15, 2026 09:47:19 UTC">December 15, 2026 09:47:19</span>
   </span>
 
     
@@ -7827,11 +7823,12 @@ as chimeric.</p>
   <span class="md-source-file__fact">
     <span class="md-icon" title="Contributors">
       
-        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 4a4 4 0 0 1 4 4 4 4 0 0 1-4 4 4 4 0 0 1-4-4 4 4 0 0 1 4-4m0 10c4.42 0 8 1.79 8 4v2H4v-2c0-2.21 3.58-4 8-4"/></svg>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 5.5A3.5 3.5 0 0 1 15.5 9a3.5 3.5 0 0 1-3.5 3.5A3.5 3.5 0 0 1 8.5 9 3.5 3.5 0 0 1 12 5.5M5 8c.56 0 1.08.15 1.53.42-.15 1.43.27 2.85 1.13 3.96C7.16 13.34 6.16 14 5 14a3 3 0 0 1-3-3 3 3 0 0 1 3-3m14 0a3 3 0 0 1 3 3 3 3 0 0 1-3 3c-1.16 0-2.16-.66-2.66-1.62a5.54 5.54 0 0 0 1.13-3.96c.45-.27.97-.42 1.53-.42M5.5 18.25c0-2.07 2.91-3.75 6.5-3.75s6.5 1.68 6.5 3.75V20h-13zM0 20v-1.5c0-1.39 1.89-2.56 4.45-2.9-.59.68-.95 1.62-.95 2.65V20zm24 0h-3.5v-1.75c0-1.03-.36-1.97-.95-2.65 2.56.34 4.45 1.51 4.45 2.9z"/></svg>
       
     </span>
     <nav>
       
+        <a href="mailto:jonas.luebke@mzio.io">Jonas Lübke</a>, 
         <a href="mailto:corinna.brungs@wwu.de">corinnabrungs</a>
     </nav>
   </span>

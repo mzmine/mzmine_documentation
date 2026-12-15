@@ -5698,7 +5698,7 @@
   <span class="md-ellipsis">
     
   
-    Image viewer
+    Imaging data viewer
   
 
     
@@ -7829,23 +7829,25 @@ by Mass detection step as a filtered centroid version of spectra).
 This option is great for large datasets and for profile mode data. </p>
 <ol>
 <li>Open the Import MS data parameters</li>
-<li>Activate Advanced import and press Setup</li>
-<li>Define the MS1 and MS2 detectors as described in the Mass detection step</li>
+<li>Enable <strong>Advanced import</strong> and select <strong>Show</strong>.</li>
+<li>Enable <strong>MS1 detector (Advanced)</strong> and <strong>MS2 detector (Advanced)</strong> as needed, then set the detector and noise level for each.</li>
 <li>Remove all other Mass detection steps from the batch configuration, usually applied after data import</li>
 </ol>
 <p>See also: <a href="module_docs/io/data-import.html#advanced-mass-detection">Advanced import</a></p>
-<p><img alt="Advanced import" src="img/advanced_import.png" /></p>
+<p><a href="img/advanced_import.png"><img alt="Import MS data window with Advanced import expanded, showing MS1 and MS2 detectors and noise levels" src="img/advanced_import.png" /></a></p>
+<p><em>Example of the import window with separate detector settings for MS1 and MS2. <strong>Show</strong> expands
+the settings in place and changes to <strong>Hide</strong> while they are visible.</em></p>
 <h3 id="handling-original-feature-lists">Handling original feature lists<a class="headerlink" href="#handling-original-feature-lists" title="Permanent link">&para;</a></h3>
 <p>Most processing steps in mzmine create new feature lists and have options to handle the original lists. 
 - KEEP: Use during optimization of the workflow. All feature lists are kept for comparison purposes and to backtrack issues.
 - REMOVE: Remove the original feature lists. Better for performance and memory constraints on large datasets.
 - PROCESS IN PLACE: Only available for some modules like the duplicate filter or the rows filter. Even better performance then REMOVE. </p>
-<p><img alt="Handle original" src="img/handle_original.png" style="width:400px" /></p>
+<p><img alt="Original feature list options in the Duplicate peak filter" src="img/handle_original.png" width="600" /></p>
 <h2 id="preferences">Preferences<a class="headerlink" href="#preferences" title="Permanent link">&para;</a></h2>
 <p>The preferences can be changed in mzmine's graphical user interface by accessing <em>Project/Set
 preferences</em> from the menu. The choices are stored in the user's mzmine configuration file
 (<code>.mzmine/.mzconfig</code>) once mzmine is closed. See <a href="preferences.html">mzmine preferences</a> for the full list.</p>
-<p><img alt="Preferences" src="img/menu_pref.png" style="width:200px" /></p>
+<p><img alt="Set preferences in the Project menu" src="img/menu_pref.png" width="230" /></p>
 <h3 id="temporary-files">Temporary files<a class="headerlink" href="#temporary-files" title="Permanent link">&para;</a></h3>
 <p>mzmine will create multiple temporary files at various times of the processing stage, e.g., when
 importing spectral data, running mass detection, or creating feature lists. These files will be
@@ -7853,16 +7855,16 @@ stored in a folder that can be specified in the preferences.</p>
 <p>We recommend putting this folder on an SSD drive, ideally an M.2 for the best performance. Until version &lt; 4.3 the
 temporary files were deleted when mzmine was closed (Mac &amp; Linux) or when a new session is
 started (Windows). With mzmine version 4.3 &gt; temporary files are deleted as soon as possible.</p>
-<p><img alt="tempdir" src="img/performance_param.png" style="width:500px" /></p>
+<p><img alt="Temporary file directory and fast temp files cleanup under General preferences" src="img/performance_param.png" width="600" /></p>
 <h3 id="memory-options">Memory options<a class="headerlink" href="#memory-options" title="Permanent link">&para;</a></h3>
-<p><img alt="Memory" src="img/performance_memory.png" style="width:500px" /></p>
+<p><img alt="Keep in memory options in General preferences" src="img/performance_memory.png" width="600" /></p>
 <p>The parameter <strong>Keep in Memory</strong> defines what data is kept in memory (RAM) or otherwise memory
 mapped to the temp directory.</p>
 <ul>
 <li>Generally this setting should be <em>none</em> (<strong>default</strong>).</li>
 <li>If memory is no issue this option might be set to <em>all</em>
   process all spectral and feature data in memory.</li>
-<li>The option <em>masses_features</em> keeps centroid mass lists and features in memory while memory mapping
+<li>The option <em>MASSES_AND_FEATURES</em> keeps centroid mass lists and features in memory while memory mapping
   raw spectral data.</li>
 <li>The option <em>mass_lists</em> will keep only mass lists in RAM, while memory mapping the raw spectral
   data and features.</li>
@@ -7907,7 +7909,7 @@ allocated resources, preventing memory overflow issues on shared systems.</p>
 <div class="highlight"><pre><span></span><code>java-options=-XX:ActiveProcessorCount=10
 </code></pre></div>
 in the <strong>mzmine/app/MZmine.cfg</strong> in the mzmine install directory or portable version. (see <a href="#maximum-memory">Maximum memory</a>)</p>
-<p><span class='git-page-authors git-authors'><a href="mailto:ansgar.korf@mzio.io">Ansgar Korf</a>, <a href="mailto:rschmid1789@gmail.com">Robin Schmid</a>, <a href="mailto:steffen.heuckeroth@mzio.io">Steffen Heuckeroth</a>, <a href="mailto:steffen.heuckeroth@gmx.de">Steffen Heuckeroth</a>, <a href="mailto:mokshinaelena@ukr.net">omokshyna</a></span></p>
+<p><span class='git-page-authors git-authors'><a href="mailto:ansgar.korf@mzio.io">Ansgar Korf</a>, <a href="mailto:jonas.luebke@mzio.io">Jonas Lübke</a>, <a href="mailto:rschmid1789@gmail.com">Robin Schmid</a>, <a href="mailto:steffen.heuckeroth@mzio.io">Steffen Heuckeroth</a>, <a href="mailto:steffen.heuckeroth@gmx.de">Steffen Heuckeroth</a>, <a href="mailto:mokshinaelena@ukr.net">omokshyna</a></span></p>
 
 
 
@@ -7928,7 +7930,7 @@ in the <strong>mzmine/app/MZmine.cfg</strong> in the mzmine install directory or
     <span class="md-icon" title="Last update">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1zM12.5 7v5.2l4 2.4-1 1L11 13V7zM11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2z"/></svg>
     </span>
-    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-datetime" title="August 24, 2026 08:43:15 UTC">August 24, 2026 08:43:15</span>
+    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-datetime" title="December 15, 2026 09:47:19 UTC">December 15, 2026 09:47:19</span>
   </span>
 
     
@@ -7945,6 +7947,7 @@ in the <strong>mzmine/app/MZmine.cfg</strong> in the mzmine install directory or
     <nav>
       
         <a href="mailto:ansgar.korf@mzio.io">Ansgar Korf</a>, 
+        <a href="mailto:jonas.luebke@mzio.io">Jonas Lübke</a>, 
         <a href="mailto:rschmid1789@gmail.com">Robin Schmid</a>, 
         <a href="mailto:steffen.heuckeroth@mzio.io">Steffen Heuckeroth</a>, 
         <a href="mailto:steffen.heuckeroth@gmx.de">Steffen Heuckeroth</a>, 

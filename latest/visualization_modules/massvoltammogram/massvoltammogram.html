@@ -5501,7 +5501,7 @@
   <span class="md-ellipsis">
     
   
-    Image viewer
+    Imaging data viewer
   
 
     
@@ -7681,12 +7681,11 @@ These mass voltammograms are three-dimensional plots in which mass spectra are s
 Using a mass voltammogram it is very easy to observe the different transformation products generated at different applied potentials.
 <sup>[3,4]</sup></p>
 <h2 id="description">Description<a class="headerlink" href="#description" title="Permanent link">&para;</a></h2>
-<p><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 15.61 19.59 17l-5.01-5 5.01-5L21 8.39 17.44 12zM3 6h13v2H3zm0 7v-2h10v2zm0 5v-2h13v2z"/></svg></span> <strong>Visualization → Massvoltammogram</strong></p>
 <p>The "massvoltammogram" module allows the visualisation of EC/MS-data in the form of mass voltammograms. 
-The screenshot below shows a mass voltammogram generated with MZmine3. 
 Mass voltammograms can be generated directly from the raw data files without the need for any other processing steps. 
 Otherwise ist is also possible to create mass voltammograms from processed feature lists.</p>
-<p><img alt="massvoltammogram" src="massvoltammogram.png" /></p>
+<p>The example below shows how the spectrum changes across the potential ramp. It was generated with mzmine 3.</p>
+<p><img alt="Mass spectra plotted against the applied potential in an earlier EC/MS example" src="massvoltammogram.png" /></p>
 <p>The mass voltammogram can be moved and rotated via the first two buttons in the toolbar and scaled by using the mouse wheel.
 The third button in the toolbar can be used to reset the view.
 By right-clicking on any given point in the mass voltammogram the points exact coordinates are shown.
@@ -7696,9 +7695,9 @@ There are two file formats available.
 The mass voltammogram can be exported as an image to a png-file or all mass spectra in the mass voltammogram can be exported to single csv-files.</p>
 <h2 id="parameter">Parameter<a class="headerlink" href="#parameter" title="Permanent link">&para;</a></h2>
 <h3 id="from-raw-data-file">From raw data file<a class="headerlink" href="#from-raw-data-file" title="Permanent link">&para;</a></h3>
-<p><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 15.61 19.59 17l-5.01-5 5.01-5L21 8.39 17.44 12zM3 6h13v2H3zm0 7v-2h10v2zm0 5v-2h13v2z"/></svg></span> <strong>Visualization → Massvoltammogram → From Raw Data File</strong></p>
+<p><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 15.61 19.59 17l-5.01-5 5.01-5L21 8.39 17.44 12zM3 6h13v2H3zm0 7v-2h10v2zm0 5v-2h13v2z"/></svg></span> <strong>Visualization → Raw data → Massvoltammogram (raw data)</strong></p>
 <p>This module generates the mass voltammogram from a raw data file.</p>
-<p><img alt="parametersFromFile" src="parametersFromFile.png" /></p>
+<p><img alt="Massvoltammogram setup for raw data, including scan selection and potential ramp settings" src="parametersFromFile.png" /></p>
 <p><strong>Raw data files</strong></p>
 <p>The raw data file of the EC/MS-experiment the mass voltammogram will be generated from.</p>
 <p><strong>Scan Selection</strong></p>
@@ -7707,9 +7706,9 @@ For example is it possible to select the MS level or the ion polarity.</p>
 <p>See <a href="../../module_docs/scan_selection/scan_selection.html">Scan selection filters</a> for all available
 criteria and combination rules.</p>
 <h3 id="from-feature-list">From feature list<a class="headerlink" href="#from-feature-list" title="Permanent link">&para;</a></h3>
-<p><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 15.61 19.59 17l-5.01-5 5.01-5L21 8.39 17.44 12zM3 6h13v2H3zm0 7v-2h10v2zm0 5v-2h13v2z"/></svg></span> <strong>Visualization → Massvoltammogram → From Feature List</strong></p>
+<p><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 15.61 19.59 17l-5.01-5 5.01-5L21 8.39 17.44 12zM3 6h13v2H3zm0 7v-2h10v2zm0 5v-2h13v2z"/></svg></span> <strong>Visualization → Feature list → Massvoltammogram (feature list)</strong></p>
 <p>This module generates the mass voltammogram from a feature list.</p>
-<p><img alt="parametersFromList" src="parametersFromList.png" /></p>
+<p><img alt="Massvoltammogram setup for a feature list, including potential ramp and m/z range settings" src="parametersFromList.png" /></p>
 <p><strong>Feature lists</strong></p>
 <p>The feature list the mass voltammogram will be generated from.</p>
 <h3 id="general-parameter">General Parameter<a class="headerlink" href="#general-parameter" title="Permanent link">&para;</a></h3>
@@ -7755,7 +7754,7 @@ criteria and combination rules.</p>
     <span class="md-icon" title="Last update">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1zM12.5 7v5.2l4 2.4-1 1L11 13V7zM11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2z"/></svg>
     </span>
-    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-datetime" title="August 21, 2026 10:39:45 UTC">August 21, 2026 10:39:45</span>
+    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-datetime" title="December 3, 2026 12:10:29 UTC">December 3, 2026 12:10:29</span>
   </span>
 
     
@@ -7771,6 +7770,7 @@ criteria and combination rules.</p>
     </span>
     <nav>
       
+        <a href="mailto:jonas.luebke@mzio.io">Jonas Lübke</a>, 
         <a href="mailto:steffen.heuckeroth@mzio.io">Steffen Heuckeroth</a>, 
         <a href="mailto:wesner.mark@web.de">m_wesn01</a>
     </nav>

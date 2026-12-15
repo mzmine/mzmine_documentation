@@ -3181,10 +3181,10 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#remove-original-feature-list" class="md-nav__link">
+  <a href="#original-feature-list" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Remove original feature list
+        Original feature list
       
     </span>
   </a>
@@ -5672,7 +5672,7 @@
   <span class="md-ellipsis">
     
   
-    Image viewer
+    Imaging data viewer
   
 
     
@@ -7692,10 +7692,10 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#remove-original-feature-list" class="md-nav__link">
+  <a href="#original-feature-list" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Remove original feature list
+        Original feature list
       
     </span>
   </a>
@@ -7757,7 +7757,7 @@
 <p>This module requires resolved features. Run feature resolving (e.g., Local Minimum Resolver) before applying spectral deconvolution.</p>
 </div>
 <h2 id="parameters">Parameters<a class="headerlink" href="#parameters" title="Permanent link">&para;</a></h2>
-<p><img alt="GC-EI spectral deconvolution dialog" src="spectral_decon_gc_parameters.png" /></p>
+<p><a href="spectral_decon_gc_parameters.png"><img alt="GC-EI spectral deconvolution settings with retention time and shape correlation parameters" src="spectral_decon_gc_parameters.png" /></a></p>
 <h3 id="deconvolution-algorithm">Deconvolution algorithm<a class="headerlink" href="#deconvolution-algorithm" title="Permanent link">&para;</a></h3>
 <p>The <strong>RT grouping and shape correlation</strong> algorithm clusters features by retention time. Within each RT window, shape correlation (Pearson) against the most abundant representative feature filters out co-eluting interferences. Steps:</p>
 <ol>
@@ -7779,8 +7779,9 @@
 <p>A list of m/z values or ranges (e.g., <code>1-50, 73, 100</code>) to exclude from being selected as the representative (model) feature for a pseudo spectrum. Excluded m/z values are still added to the pseudo spectrum but are not used as the cluster anchor unless all features are excluded.</p>
 <h3 id="name-suffix">Name suffix<a class="headerlink" href="#name-suffix" title="Permanent link">&para;</a></h3>
 <p>String appended to the output feature list name. Default: <strong>decon</strong>.</p>
-<h3 id="remove-original-feature-list">Remove original feature list<a class="headerlink" href="#remove-original-feature-list" title="Permanent link">&para;</a></h3>
-<p>If enabled, the input feature list is removed after processing.</p>
+<h3 id="original-feature-list">Original feature list<a class="headerlink" href="#original-feature-list" title="Permanent link">&para;</a></h3>
+<p><strong>KEEP</strong> retains the input feature list alongside the output. <strong>REMOVE</strong> discards the input list
+after processing.</p>
 <hr />
 <h2 id="algorithm">Algorithm<a class="headerlink" href="#algorithm" title="Permanent link">&para;</a></h2>
 <p>Features are sorted by descending intensity before clustering, so the most abundant ion always 
@@ -7790,14 +7791,17 @@ shape-matched profiles are grouped into the same pseudo spectrum, reducing false
 compounds with similar but shifted elution profiles.</p>
 <hr />
 <h2 id="preview">Preview<a class="headerlink" href="#preview" title="Permanent link">&para;</a></h2>
-<p>The parameter dialog includes a live preview. Click <strong>Update preview</strong> to visualise the current results:</p>
-<ul>
-<li><strong>Upper plot</strong> — features colored by assigned compound group. The grey band marks the RT range of the most abundant feature in the selected group; the orange band shows the RT tolerance.</li>
-<li><strong>Lower plots</strong> — the deconvoluted pseudo spectrum and an overlay of grouped feature profiles for quality control.</li>
-<li><strong>Compound selector</strong> — a combo box to navigate between groups, showing a summary of the selected representative feature and the total number of groups.</li>
-</ul>
+<p>Enable <strong>Show preview</strong>, select a feature list and click <strong>Update preview</strong> to inspect the results.
+The upper plot colors features by compound group. Enable <strong>Show RT widths</strong> to show the retention
+time span of each feature. <strong>Compound RT range</strong> marks the RT range of the representative feature,
+and <strong>RT tolerance range</strong> marks the tolerance used to form the group. Use the group selector to
+inspect the group's pseudo spectrum and overlaid chromatographic profiles in the lower plots.</p>
+<p><a href="spectral-deconvolution-preview.png"><img alt="GC-EI spectral deconvolution settings, with the compound overview, pseudo spectrum, and chromatographic profiles visible for the selected group at 22.31 min." src="spectral-deconvolution-preview.png" /></a></p>
+<p><em>With the settings shown, mzmine found eight compound groups. The group selected at 22.31 min
+has a base peak at m/z 129.0728 in its pseudo spectrum. The bottom plot overlays the chromatographic
+profiles of the group's signals.</em></p>
 <hr />
-<p><span class='git-page-authors git-authors'><a href="mailto:ansgar.korf@mzio.io">Ansgar Korf</a>, <a href="mailto:rschmid1789@gmail.com">Robin Schmid</a></span></p>
+<p><span class='git-page-authors git-authors'><a href="mailto:ansgar.korf@mzio.io">Ansgar Korf</a>, <a href="mailto:jonas.luebke@mzio.io">Jonas Lübke</a>, <a href="mailto:rschmid1789@gmail.com">Robin Schmid</a></span></p>
 
 
 
@@ -7818,7 +7822,7 @@ compounds with similar but shifted elution profiles.</p>
     <span class="md-icon" title="Last update">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1zM12.5 7v5.2l4 2.4-1 1L11 13V7zM11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2z"/></svg>
     </span>
-    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-datetime" title="June 25, 2026 13:55:31 UTC">June 25, 2026 13:55:31</span>
+    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-datetime" title="December 15, 2026 11:10:04 UTC">December 15, 2026 11:10:04</span>
   </span>
 
     
@@ -7835,6 +7839,7 @@ compounds with similar but shifted elution profiles.</p>
     <nav>
       
         <a href="mailto:ansgar.korf@mzio.io">Ansgar Korf</a>, 
+        <a href="mailto:jonas.luebke@mzio.io">Jonas Lübke</a>, 
         <a href="mailto:rschmid1789@gmail.com">Robin Schmid</a>
     </nav>
   </span>

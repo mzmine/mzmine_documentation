@@ -2202,10 +2202,10 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#mass-resolution-of-the-data" class="md-nav__link">
+  <a href="#mass-resolution" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Mass resolution of the data
+        Mass resolution
       
     </span>
   </a>
@@ -5650,7 +5650,7 @@
   <span class="md-ellipsis">
     
   
-    Image viewer
+    Imaging data viewer
   
 
     
@@ -7609,10 +7609,10 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#mass-resolution-of-the-data" class="md-nav__link">
+  <a href="#mass-resolution" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Mass resolution of the data
+        Mass resolution
       
     </span>
   </a>
@@ -7708,14 +7708,17 @@
 <h1 id="ftms-shoulder-peak-filter"><strong>FTMS shoulder peak filter</strong><a class="headerlink" href="#ftms-shoulder-peak-filter" title="Permanent link">&para;</a></h1>
 <h2 id="description"><strong>Description</strong><a class="headerlink" href="#description" title="Permanent link">&para;</a></h2>
 <p><img alt="⚠" class="twemoji" src="https://cdn.jsdelivr.net/gh/jdecked/twemoji@16.0.1/assets/svg/26a0.svg" title=":warning:" /> This module should be used after mass detection step is performed.</p>
-<p><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 15.61 19.59 17l-5.01-5 5.01-5L21 8.39 17.44 12zM3 6h13v2H3zm0 7v-2h10v2zm0 5v-2h13v2z"/></svg></span> <strong>Raw data methods → Mass detection → FTMS shoulder peak filter</strong></p>
+<p><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 15.61 19.59 17l-5.01-5 5.01-5L21 8.39 17.44 12zM3 6h13v2H3zm0 7v-2h10v2zm0 5v-2h13v2z"/></svg></span> <strong>Raw data methods → Spectra processing → FTMS shoulder peaks filter</strong></p>
 <p>Raw data obtained from FTMS (Fourier Transform Mass Spectrometer) instruments often contains false signals around high-intensity m/z peaks, called <strong>"shoulder peaks"</strong>. These signals are residues of the Fourier Transform function and their intensity is usually below 5% of the main (true) m/z peak. </p>
 <p>The FTMS shoulder peaks filter attempts to remove these false signals. Ions in the mass lists (generated previously by the Mass detector module) are processed in the order of decreasing intensity. A peak model (shape) is built around each ion peak using given function and resolution, and those m/z peaks which fall below the model are considered to be shoulder peaks and therefore are removed. </p>
 <p>The method offers three theoretical peak models.</p>
-<p>Example of running the shoulder peaks filter on LTQ Orbitrap data:
-<img alt="Example FTMS" src="example-ftms.png" /></p>
+<p>Enable <strong>Show preview</strong> to inspect a scan. Select the <strong>Data file</strong> and <strong>Scan number</strong> below the plot.</p>
+<p><a href="example-ftms.png"><img alt="FTMS settings beside the preview with two remaining peaks and one removed peak" src="example-ftms.png" /></a></p>
+<p>In the preview, <strong>Mass resolution</strong> is set to 10,000 and <strong>Lorentzian extended</strong> is selected.
+The filter removes the orange peak at m/z 427.2557 and retains the two blue peaks at
+m/z 427.2034 and 427.2297.</p>
 <h2 id="parameters"><strong>Parameters</strong><a class="headerlink" href="#parameters" title="Permanent link">&para;</a></h2>
-<h4 id="mass-resolution-of-the-data"><strong>Mass resolution of the data</strong><a class="headerlink" href="#mass-resolution-of-the-data" title="Permanent link">&para;</a></h4>
+<h4 id="mass-resolution"><strong>Mass resolution</strong><a class="headerlink" href="#mass-resolution" title="Permanent link">&para;</a></h4>
 <p>Defines the width of the model, which should be equal to the estimated resolution of the peaks in the raw data. Mass resolution is the dimensionless ratio of the mass of the peak divided by its width. Peak width is taken as the full width at half maximum intensity (FWHM).</p>
 <p align="center">
   <img src="resolving-power.png"/>
@@ -7766,7 +7769,7 @@
     <span class="md-icon" title="Last update">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1zM12.5 7v5.2l4 2.4-1 1L11 13V7zM11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2z"/></svg>
     </span>
-    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-datetime" title="September 23, 2022 17:08:14 UTC">September 23, 2022 17:08:14</span>
+    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-datetime" title="December 15, 2026 10:35:38 UTC">December 15, 2026 10:35:38</span>
   </span>
 
     
@@ -7777,11 +7780,12 @@
   <span class="md-source-file__fact">
     <span class="md-icon" title="Contributors">
       
-        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 4a4 4 0 0 1 4 4 4 4 0 0 1-4 4 4 4 0 0 1-4-4 4 4 0 0 1 4-4m0 10c4.42 0 8 1.79 8 4v2H4v-2c0-2.21 3.58-4 8-4"/></svg>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 5.5A3.5 3.5 0 0 1 15.5 9a3.5 3.5 0 0 1-3.5 3.5A3.5 3.5 0 0 1 8.5 9 3.5 3.5 0 0 1 12 5.5M5 8c.56 0 1.08.15 1.53.42-.15 1.43.27 2.85 1.13 3.96C7.16 13.34 6.16 14 5 14a3 3 0 0 1-3-3 3 3 0 0 1 3-3m14 0a3 3 0 0 1 3 3 3 3 0 0 1-3 3c-1.16 0-2.16-.66-2.66-1.62a5.54 5.54 0 0 0 1.13-3.96c.45-.27.97-.42 1.53-.42M5.5 18.25c0-2.07 2.91-3.75 6.5-3.75s6.5 1.68 6.5 3.75V20h-13zM0 20v-1.5c0-1.39 1.89-2.56 4.45-2.9-.59.68-.95 1.62-.95 2.65V20zm24 0h-3.5v-1.75c0-1.03-.36-1.97-.95-2.65 2.56.34 4.45 1.51 4.45 2.9z"/></svg>
       
     </span>
     <nav>
       
+        <a href="mailto:jonas.luebke@mzio.io">Jonas Lübke</a>, 
         <a href="mailto:mokshinaelena@ukr.net">omokshyna</a>
     </nav>
   </span>

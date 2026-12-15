@@ -5501,7 +5501,7 @@
   <span class="md-ellipsis">
     
   
-    Image viewer
+    Imaging data viewer
   
 
     
@@ -7983,7 +7983,7 @@
 
 <h1 id="4d-feature-plot-kendrick-mass-plot"><strong>4D feature plot (Kendrick mass plot)</strong><a class="headerlink" href="#4d-feature-plot-kendrick-mass-plot" title="Permanent link">&para;</a></h1>
 <h2 id="description"><strong>Description</strong><a class="headerlink" href="#description" title="Permanent link">&para;</a></h2>
-<p><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 15.61 19.59 17l-5.01-5 5.01-5L21 8.39 17.44 12zM3 6h13v2H3zm0 7v-2h10v2zm0 5v-2h13v2z"/></svg></span> <strong>Visualization → 4D feature plot (Kendrick)</strong></p>
+<p><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 15.61 19.59 17l-5.01-5 5.01-5L21 8.39 17.44 12zM3 6h13v2H3zm0 7v-2h10v2zm0 5v-2h13v2z"/></svg></span> <strong>Visualization → Feature list → 4D feature plot (Kendrick)</strong></p>
 <p>In 1963 Kendrick published his idea of a mass scale, the so-called Kendrick mass scale, which is
 based on defining the mass of CH2 as 14.0000 u.</p>
 <p>The Kendrick mass scale is calculated by multiplying the IUPAC mass scale with the factor 14.0000
@@ -7995,7 +7995,11 @@ reduction.</p>
 <div class="arithmatex">\[KMD(R)=round(KM(R))-KM(R)\]</div>
 <p>where <span class="arithmatex">\(KM\)</span> is Kendrick mass, <span class="arithmatex">\(KMD\)</span> - Kendrick mass defect, <span class="arithmatex">\(R\)</span> - exact mass of selected base
 unit.</p>
-<p><img alt="Kendrick example" src="Kendrick_Polymer_Plot.png" /></p>
+<p>This plot of NIST plasma reference material shows the Kendrick mass defect for CH₂ on the
+vertical axis and m/z on the horizontal axis. Color shows retention time and bubble size
+shows intensity. Use <strong>Highlight
+annotated</strong> to mark the features that have annotations.</p>
+<p><a href="kendrick-current.png"><img alt="Kendrick mass defect plot of the NIST plasma reference material, with axis controls and color and size legends" src="kendrick-current.png" /></a></p>
 <p>If you use this module for your analysis or visualization, please cite:</p>
 <div class="admonition quote">
 <p class="admonition-title"> </p>
@@ -8015,6 +8019,9 @@ features.</p>
 <p class="admonition-title"> </p>
 <p>Fouquet, Thierry NJ, et al. "On the Kendrick Mass Defect Plots of Multiply Charged Polymer Ions: Splits, Misalignments, and How to Correct Them." Journal of The American Society for Mass Spectrometry 29.8 (2018): 1611-1626.</p>
 </div>
+<p>In this earlier polymer example, the <strong>Charge</strong> and <strong>Divisor</strong> controls on the right
+set the values used to calculate the Kendrick mass defect.</p>
+<p><a href="Kendrick_Polymer_Plot.png"><img alt="Kendrick plot of polymer series with color and intensity legends and charge and divisor controls" src="Kendrick_Polymer_Plot.png" /></a></p>
 <h3 id="resolution-enhanced-kendrick-mass-defect-plots"><strong>Resolution enhanced Kendrick mass defect plots</strong><a class="headerlink" href="#resolution-enhanced-kendrick-mass-defect-plots" title="Permanent link">&para;</a></h3>
 <p>Fouquet and Sato have shown that a fractional base unit (ivisor) can enhance the resolution of
 Kendrick mass plots.</p>
@@ -8038,7 +8045,11 @@ concept of RKM (remainders of Kendrick masses).
 [RKM(R)=\Bigg{\frac{KM(R)}{round(R)}\Bigg}]</p>
 <p>with <span class="arithmatex">\(\{ \}\)</span> being the fractional part function defined as <span class="arithmatex">\(x=x-floor(x)\)</span></p>
 <h2 id="parameters"><strong>Parameters</strong><a class="headerlink" href="#parameters" title="Permanent link">&para;</a></h2>
-<p><img alt="Kendrick parameters" src="kendrick_mass_plot_parameters.png" /></p>
+<p>The <strong>Suggested repeating units</strong> panel lists candidates for the selected feature list.
+In this example, the suggestions are CH₂, H₂, and C₂H₄O. The repeating-unit fields are disabled
+for axes, colors, and sizes that use the measured values directly. Select a Kendrick data type
+to enable its repeating-unit field.</p>
+<p><a href="kendrick_mass_plot_parameters.png"><img alt="Kendrick setup with a selected feature list, disabled repeating-unit fields for measured values, and three suggested formulas" src="kendrick_mass_plot_parameters.png" /></a></p>
 <h4 id="feature-list"><strong>Feature List</strong><a class="headerlink" href="#feature-list" title="Permanent link">&para;</a></h4>
 <p>Select one feature or aligned feature list.</p>
 <h4 id="x-axis"><strong>X-axis</strong><a class="headerlink" href="#x-axis" title="Permanent link">&para;</a></h4>
@@ -8070,24 +8081,33 @@ Factor, and Asymetry Factor.</p>
 <p>Enter a molecular formula which will be used for Kendrick Mass calculation. The field is only acitve
 if Kendrick, Kendrick Mass Defect, or Remainder of Kendrick Mass is selected.</p>
 <h2 id="region-of-interest-roi-extraction">Region of interest ROI extraction<a class="headerlink" href="#region-of-interest-roi-extraction" title="Permanent link">&para;</a></h2>
-<p>The Kendrick/4D plot can be used to extract regions of interest from a plot. E.g., you can use this
-to extract polymers, PFAS, Lipids and more depending on their localization in a m/z vs. RT plot or
-in a Kendrick plot.</p>
+<p>Draw a region of interest (ROI) to extract a group of features from a Kendrick or m/z versus
+retention time plot. The example below uses the plasma sample shown above.</p>
 <ol>
-<li>Find the "Region" panel below the kendrick plot <img alt="region.png" src="region.png" /></li>
-<li>Start drawing by pressing the "Start" button.</li>
-<li>Draw your region of interest in the plot. Unfinished ROIs will be filled in
-   gray. <img alt="region_unfinished.png" src="region_unfinished.png" /></li>
-<li>Finish drawing the region by pressing the "Finish" button. The finished region will just be
-   outlined. <img alt="region_finished.png" src="region_finished.png" /></li>
-<li>Click the "Extract to feature list" button to create a new feature list of features in this
-   region.</li>
+<li>
+<p>Expand <strong>Regions of interest (ROI) selection</strong> below the plot.</p>
+<p><a href="region.png"><img alt="ROI toolbar with Start enabled and Finish and Extract disabled" src="region.png" /></a></p>
+</li>
+<li>
+<p>Select <strong>Start</strong> and click the vertices around the points of interest. mzmine fills the region in
+   gray while you draw.</p>
+<p><a href="region_unfinished.png"><img alt="Kendrick plot with a gray region in progress and the Finish button enabled" src="region_unfinished.png" /></a></p>
+</li>
+<li>
+<p>Select <strong>Finish</strong> to close the region. The outline remains visible and <strong>Extract to feature
+   list</strong> becomes available.</p>
+<p><a href="region_finished.png"><img alt="Kendrick plot with a completed outline and the Extract to feature list button enabled" src="region_finished.png" /></a></p>
+</li>
+<li>
+<p>Select <strong>Extract to feature list</strong> to create a list containing the features in the region.</p>
+</li>
 </ol>
-<p>!!! Note: The chart supports multiple regions. Region drawing can be canceled, regions can be
-removed or loaded and saved using the respective buttons.</p>
-<p>!!! Batch mode: To use the ROI extraction in the batch mode, set up the desired ROI using the 4D
-chart and save the region or extract it. You can either save the whole batch from the feature list
-summary or load the regions into the 'Region extraction' module.</p>
+<p>You can draw several regions, cancel a drawing, or remove a region.</p>
+<div class="admonition tip">
+<p class="admonition-title">Reuse regions in batch mode</p>
+<p>Save the regions and load them in the <strong>Region extraction</strong> module. If you have already
+extracted a feature list, you can also save the batch from its feature list summary.</p>
+</div>
 <h2 id="automatic-repeating-unit-suggestion"><strong>Automatic Repeating Unit Suggestion</strong><a class="headerlink" href="#automatic-repeating-unit-suggestion" title="Permanent link">&para;</a></h2>
 <h3 id="description_1"><strong>Description</strong><a class="headerlink" href="#description_1" title="Permanent link">&para;</a></h3>
 <p>The <code>Repeating Unit Suggester</code> in mzmine is designed to automatically predict repeating units based
@@ -8146,7 +8166,7 @@ are displayed on the right side of the <a href="#parameters">parameter setup dia
     <span class="md-icon" title="Last update">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1zM12.5 7v5.2l4 2.4-1 1L11 13V7zM11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2z"/></svg>
     </span>
-    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-datetime" title="October 15, 2024 19:11:13 UTC">October 15, 2024 19:11:13</span>
+    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-datetime" title="December 15, 2026 11:10:04 UTC">December 15, 2026 11:10:04</span>
   </span>
 
     
@@ -8163,6 +8183,7 @@ are displayed on the right side of the <a href="#parameters">parameter setup dia
     <nav>
       
         <a href="mailto:ansgar.korf@mzio.io">Ansgar Korf</a>, 
+        <a href="mailto:jonas.luebke@mzio.io">Jonas Lübke</a>, 
         <a href="mailto:steffen.heuckeroth@gmx.de">Steffen Heuckeroth</a>
     </nav>
   </span>

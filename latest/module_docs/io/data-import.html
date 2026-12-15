@@ -5739,7 +5739,7 @@
   <span class="md-ellipsis">
     
   
-    Image viewer
+    Imaging data viewer
   
 
     
@@ -7891,12 +7891,12 @@ you can use the <strong>Import MS data</strong> module.</p>
 <p class="admonition-title">Info</p>
 <p>mzmine can use MSConvert for raw data conversion automatically. Make sure to setup the MSConvert installation path in the mzmine preferences.</p>
 </div>
-<p><img alt="MSConvert_settings" src="../../MSConvert_settings.png" /></p>
+<p><img alt="MSConvert path highlighted in MS data import preferences" src="../../MSConvert_settings.png" /></p>
 <h2 id="ms-data"><strong>MS data</strong><a class="headerlink" href="#ms-data" title="Permanent link">&para;</a></h2>
 <h3 id="description"><strong>Description</strong><a class="headerlink" href="#description" title="Permanent link">&para;</a></h3>
 <p>Raw data can be imported via <span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 15.61 19.59 17l-5.01-5 5.01-5L21 8.39 17.44 12zM3 6h13v2H3zm0 7v-2h10v2zm0 5v-2h13v2z"/></svg></span> <strong>Raw data methods → Import MS data</strong>.
 The module combines the import of many MS data formats (see <a href="../../data_conversion.html">formats</a>) and adds advanced, format- and vendor-specific import options.</p>
-<p><img alt="ms_data_advanced" src="ms_data_advanced_import.png" /></p>
+<p><a href="ms_data_advanced_import.png"><img alt="Import MS data dialog with raw data, vendor options, advanced import, metadata, and spectral library inputs" src="ms_data_advanced_import.png" /></a></p>
 <h3 id="file-names"><strong>File names</strong><a class="headerlink" href="#file-names" title="Permanent link">&para;</a></h3>
 <p>Click <strong>Select files</strong> or choose the preferred data format (All*.) and browse the desired directory. All data files stored therein will be imported.
 The enabled option <strong>in sub folders</strong> searches all files in the whole subdirectory tree.</p>
@@ -7939,6 +7939,9 @@ is already set in an open import dialog or in a saved batch step. A saved/loaded
 always carries its own explicit vendor options rather than re-reading the preferences.</p>
 </div>
 <h3 id="advanced-import"><strong>Advanced import</strong><a class="headerlink" href="#advanced-import" title="Permanent link">&para;</a></h3>
+<p>In <strong>Import MS data</strong>, enable <strong>Advanced import</strong> and click <strong>Show</strong> to expand its settings.
+In this example, both detector options are enabled to show their noise settings.</p>
+<p><a href="advanced-import-settings.png"><img alt="Expanded Advanced import settings showing scan filters, MS1 m/z cropping, both detector settings, and fragment scan denormalization" src="advanced-import-settings.png" /></a></p>
 <h4 id="scan-filter"><strong>Scan filter</strong><a class="headerlink" href="#scan-filter" title="Permanent link">&para;</a></h4>
 <p>You can set up the scan filter to reduce the overall data. Options include e.g. polarity, or retention time range.</p>
 <p>See <a href="../scan_selection/scan_selection.html">Scan selection filters</a> for all available criteria and
@@ -7995,7 +7998,7 @@ using regular expressions. This step runs after the metadata file import.</p>
 <p>If selected, the raw data will be colored based on <em>sample_type</em>, which covers <strong>blank</strong>, <strong>QC</strong>, and <strong>sample</strong>.</p>
 <h3 id="spectral-library-files"><strong>Spectral library files</strong><a class="headerlink" href="#spectral-library-files" title="Permanent link">&para;</a></h3>
 <p>Select all spectral library files you want to import.</p>
-<p><span class='git-page-authors git-authors'><a href="mailto:ansgar.korf@mzio.io">Ansgar Korf</a>, <a href="mailto:steffen.heuckeroth@gmx.de">Steffen Heuckeroth</a>, <a href="mailto:steffen.heuckeroth@mzio.io">Steffen Heuckeroth</a>, <a href="mailto:corinna.brungs@wwu.de">corinnabrungs</a>, <a href="mailto:mokshinaelena@ukr.net">omokshyna</a></span></p>
+<p><span class='git-page-authors git-authors'><a href="mailto:ansgar.korf@mzio.io">Ansgar Korf</a>, <a href="mailto:jonas.luebke@mzio.io">Jonas Lübke</a>, <a href="mailto:steffen.heuckeroth@gmx.de">Steffen Heuckeroth</a>, <a href="mailto:steffen.heuckeroth@mzio.io">Steffen Heuckeroth</a>, <a href="mailto:corinna.brungs@wwu.de">corinnabrungs</a>, <a href="mailto:mokshinaelena@ukr.net">omokshyna</a></span></p>
 
 
 
@@ -8016,7 +8019,7 @@ using regular expressions. This step runs after the metadata file import.</p>
     <span class="md-icon" title="Last update">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1zM12.5 7v5.2l4 2.4-1 1L11 13V7zM11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2z"/></svg>
     </span>
-    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-datetime" title="August 24, 2026 08:52:30 UTC">August 24, 2026 08:52:30</span>
+    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-datetime" title="December 15, 2026 09:47:19 UTC">December 15, 2026 09:47:19</span>
   </span>
 
     
@@ -8033,6 +8036,7 @@ using regular expressions. This step runs after the metadata file import.</p>
     <nav>
       
         <a href="mailto:ansgar.korf@mzio.io">Ansgar Korf</a>, 
+        <a href="mailto:jonas.luebke@mzio.io">Jonas Lübke</a>, 
         <a href="mailto:steffen.heuckeroth@gmx.de">Steffen Heuckeroth</a>, 
         <a href="mailto:steffen.heuckeroth@mzio.io">Steffen Heuckeroth</a>, 
         <a href="mailto:corinna.brungs@wwu.de">corinnabrungs</a>, 

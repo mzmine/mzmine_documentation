@@ -5501,7 +5501,7 @@
   <span class="md-ellipsis">
     
   
-    Image viewer
+    Imaging data viewer
   
 
     
@@ -5698,74 +5698,13 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#parameters" class="md-nav__link">
+  <a href="#explore-a-network" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Parameters
+        Explore a network
       
     </span>
   </a>
-  
-    <nav class="md-nav" aria-label="Parameters">
-      <ul class="md-nav__list">
-        
-          <li class="md-nav__item">
-  <a href="#only-best-networks" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Only best networks
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#collapse-nodes" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Collapse nodes
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#connect-by-relations" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Connect by relations
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#ms1-feature-edges" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        MS1 feature edges
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#ms2-similarity-edges" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        MS2 similarity edges
-      
-    </span>
-  </a>
-  
-</li>
-        
-      </ul>
-    </nav>
   
 </li>
       
@@ -7580,74 +7519,13 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#parameters" class="md-nav__link">
+  <a href="#explore-a-network" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Parameters
+        Explore a network
       
     </span>
   </a>
-  
-    <nav class="md-nav" aria-label="Parameters">
-      <ul class="md-nav__list">
-        
-          <li class="md-nav__item">
-  <a href="#only-best-networks" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Only best networks
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#collapse-nodes" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Collapse nodes
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#connect-by-relations" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Connect by relations
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#ms1-feature-edges" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        MS1 feature edges
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#ms2-similarity-edges" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        MS2 similarity edges
-      
-    </span>
-  </a>
-  
-</li>
-        
-      </ul>
-    </nav>
   
 </li>
       
@@ -7673,8 +7551,8 @@
 
 <h1 id="interactive-feature-based-molecular-networks-fbmn-ion-identity-molecular-networks-iimn">Interactive Feature-Based Molecular Networks (FBMN) &amp; Ion Identity Molecular Networks (IIMN)<a class="headerlink" href="#interactive-feature-based-molecular-networks-fbmn-ion-identity-molecular-networks-iimn" title="Permanent link">&para;</a></h1>
 <h2 id="description"><strong>Description</strong><a class="headerlink" href="#description" title="Permanent link">&para;</a></h2>
-<p><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 15.61 19.59 17l-5.01-5 5.01-5L21 8.39 17.44 12zM3 6h13v2H3zm0 7v-2h10v2zm0 5v-2h13v2z"/></svg></span> <strong>Visualization  → Interactive ion identity molecular networks</strong></p>
-<p><img alt="Interactive network visualizer dashboard" src="network_dashboard.png" /></p>
+<p><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 15.61 19.59 17l-5.01-5 5.01-5L21 8.39 17.44 12zM3 6h13v2H3zm0 7v-2h10v2zm0 5v-2h13v2z"/></svg></span> <strong>Visualization → Feature list → Feature overview / Interactive Ion Identity Molecular Networks</strong></p>
+<p><a href="network_dashboard.png"><img alt="Interactive network dashboard with the graph, selected node annotation, and feature table with chromatograms and sample abundances" src="network_dashboard.png" /></a></p>
 <p><a href="../../module_docs/group_spectral_net/molecular_networking.html">Molecular Networking</a> is available in mzmine or through other tools (GNPS, matchms) and connects mass spectra of molecules based on the similarity of their fragmentation patterns. However, during ionization, molecules commonly form multiple ion species with different fragmentation behavior. As a result, the fragmentation spectra of these ion species often remain unconnected in tandem mass spectrometry-based molecular networks, leading to redundant and disconnected sub-networks of the same compound classes. </p>
 <p>To overcome this bottleneck, mzmine employes <strong>Ion Identity Molecular Networking (IIMN)</strong> module. This module unites chromatographic peak shape correlation analysis with molecular networks, which is able to connect and collapse different ion species of the same molecule. This feature relationships improve network connectivity for structurally related molecules.</p>
 <p>This module can be used to reveal unknown ion-ligand complexes, enhance annotation within molecular networks, and facilitate the expansion of spectral reference libraries. </p>
@@ -7682,18 +7560,14 @@
 <p>More detailed description of theory behind IIMN can be found in the following video:</p>
 <iframe width="560" height="315" src="https://www.youtube.com/embed/UnqVtZngzl0?si=qpwvpW-0HT2H2ZAF&amp;start=2517" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
 
-<h2 id="parameters"><strong>Parameters</strong><a class="headerlink" href="#parameters" title="Permanent link">&para;</a></h2>
-<p><img alt="Parameters" src="parameters.png" /></p>
-<h4 id="only-best-networks"><strong>Only best networks</strong><a class="headerlink" href="#only-best-networks" title="Permanent link">&para;</a></h4>
-<p>Only the networks that only contain first ranked ion identities for all rows.</p>
-<h4 id="collapse-nodes"><strong>Collapse nodes</strong><a class="headerlink" href="#collapse-nodes" title="Permanent link">&para;</a></h4>
-<p>Collapse all nodes into neutral molecule nodes. </p>
-<h4 id="connect-by-relations"><strong>Connect by relations</strong><a class="headerlink" href="#connect-by-relations" title="Permanent link">&para;</a></h4>
-<p>Connect neutral molecule nodes by network relations. </p>
-<h4 id="ms1-feature-edges"><strong>MS1 feature edges</strong><a class="headerlink" href="#ms1-feature-edges" title="Permanent link">&para;</a></h4>
-<p>Include feature correlation edges.</p>
-<h4 id="ms2-similarity-edges"><strong>MS2 similarity edges</strong><a class="headerlink" href="#ms2-similarity-edges" title="Permanent link">&para;</a></h4>
-<p>Show MS2 similarity edges.</p>
+<h2 id="explore-a-network">Explore a network<a class="headerlink" href="#explore-a-network" title="Permanent link">&para;</a></h2>
+<p>Select a feature list containing relationships from molecular networking or ion identity networking
+before opening the dashboard. Select a feature in the table to inspect its node and connected
+features. The dashboard links the graph with the feature table and updates the annotation view when
+you select a feature. Open <strong>Filters</strong> above the graph to choose the visible relationship types,
+such as MS1 feature correlations or MS2 similarity edges. The choices depend on the relationships
+in the selected list. Use <strong>Collapse ions</strong> to group related ion forms into a neutral molecule node.
+Use the <strong>Edges</strong> table to inspect an individual connection.</p>
 <p><span class='git-page-authors git-authors'><a href="mailto:jonas.luebke@mzio.io">Jonas Lübke</a>, <a href="mailto:rschmid1789@gmail.com">Robin Schmid</a>, <a href="mailto:mokshinaelena@ukr.net">omokshyna</a></span></p>
 
 
@@ -7715,7 +7589,7 @@
     <span class="md-icon" title="Last update">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1zM12.5 7v5.2l4 2.4-1 1L11 13V7zM11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2z"/></svg>
     </span>
-    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-datetime" title="November 25, 2026 06:46:40 UTC">November 25, 2026 06:46:40</span>
+    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-datetime" title="December 15, 2026 09:47:19 UTC">December 15, 2026 09:47:19</span>
   </span>
 
     

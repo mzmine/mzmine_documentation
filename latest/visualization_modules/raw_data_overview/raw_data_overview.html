@@ -5594,7 +5594,7 @@
   <span class="md-ellipsis">
     
   
-    Image viewer
+    Imaging data viewer
   
 
     
@@ -7593,25 +7593,31 @@
   
 
 
-<h1 id="raw-data-overview-lc-ms"><strong>Raw data overview (LC-MS)</strong><a class="headerlink" href="#raw-data-overview-lc-ms" title="Permanent link">&para;</a></h1>
-<h2 id="description"><strong>Description</strong><a class="headerlink" href="#description" title="Permanent link">&para;</a></h2>
-<p><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 15.61 19.59 17l-5.01-5 5.01-5L21 8.39 17.44 12zM3 6h13v2H3zm0 7v-2h10v2zm0 5v-2h13v2z"/></svg></span> <strong>Visualization → Raw data overview</strong>, or it can be accesed by <strong>double-click of left mouse button</strong>, or by clicking the right mouse button on <strong>MS data files</strong> table and choosing <span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 15.61 19.59 17l-5.01-5 5.01-5L21 8.39 17.44 12zM3 6h13v2H3zm0 7v-2h10v2zm0 5v-2h13v2z"/></svg></span> <strong>Show raw data overview</strong></p>
-<p>Raw data overview allows user to explore both chromatogram and MS views across all the selected files. By double-clicking on the raw file of interest in the "MS data files" tab, <strong>Raw data overview</strong> tab will open in the main content pane. Raw data overview can either display single or multiple overlaid chromatograms, depending on how many raw files are selected.</p>
-<p><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 2a7 7 0 0 0-7 7c0 2.38 1.19 4.47 3 5.74V17a1 1 0 0 0 1 1h6a1 1 0 0 0 1-1v-2.26c1.81-1.27 3-3.36 3-5.74a7 7 0 0 0-7-7M9 21a1 1 0 0 0 1 1h4a1 1 0 0 0 1-1v-1H9z"/></svg></span> To allow selection of multiple raw files, click the checkbox near the tab name "Raw data overview".</p>
-<p>The view consists of three panes - chromatogram representation (on the left), mass spectrum (on the right), and table with tabs containing additional information about raw data files.</p>
-<p><img alt="Raw data visualizer" src="raw-data-visualizer.PNG" /></p>
-<h2 id="chromatogram-parameters"><strong>Chromatogram parameters</strong><a class="headerlink" href="#chromatogram-parameters" title="Permanent link">&para;</a></h2>
-<p><strong>Show XIC</strong></p>
-<p>To display an extracted ion chromatogram (XIC), the user can tick the "Show XIC" box. There are several options for defining the m/z range - from mass, from formula and auto range. </p>
-<p><img alt="Raw data chromatogram" src="raw-data-chromatogram.PNG" /></p>
-<p>"Setup" button allows to choose the appropriate plot type. <strong>Base peak intensity</strong> plot only shows the signal of the most intense mass peak in each MS spectrum, while the <strong>Total ion current</strong> plot shows the summed signal intensity of all masses at any one retention time point.</p>
-<p>The chromatogram setup also uses the shared
-<a href="../../module_docs/scan_selection/scan_selection.html">Scan selection filters</a>.</p>
-<p><img alt="Raw data chromatogram setup" src="raw-data-chromatogram-setup.PNG" /></p>
-<h2 id="spectrum-parameters"><strong>Spectrum parameters</strong><a class="headerlink" href="#spectrum-parameters" title="Permanent link">&para;</a></h2>
-<p>When masses are detected, it is possible to display them on the spectrum by ticking an option "Show mass list".</p>
+<h1 id="raw-data-overview-lc-ms">Raw data overview (LC-MS)<a class="headerlink" href="#raw-data-overview-lc-ms" title="Permanent link">&para;</a></h1>
+<h2 id="description">Description<a class="headerlink" href="#description" title="Permanent link">&para;</a></h2>
+<p>Double-click an LC-MS file in <strong>MS data files</strong> to open its raw data overview. To overlay several
+files, select them and choose <strong>Visualization → Raw data → Raw data overview</strong>. Enable the
+checkbox on the overview tab if you want it to follow changes to the file selection.</p>
+<p>Select a row in the scan table to compare spectra at that retention time. The example shows
+two runs from the <a href="../../pro/mzassist-first-analysis.html">public workshop dataset</a>. The blue and
+orange traces on the left show the base peak chromatograms. The plot on the right compares
+the spectra at the selected retention time of 4.07 min.</p>
+<p><a href="raw-data-visualizer.PNG"><img alt="Two selected LC-MS files, overlaid base peak chromatograms and spectra, and the selected scan in the table" src="raw-data-visualizer.PNG" /></a></p>
+<h2 id="chromatogram-parameters">Chromatogram parameters<a class="headerlink" href="#chromatogram-parameters" title="Permanent link">&para;</a></h2>
+<p>Expand <strong>Chromatogram parameters</strong> and select <strong>Show XIC</strong> to extract a chromatogram for a
+specific m/z range. Enter the lower and upper bounds, then click <strong>Update chromatogram(s)</strong>.
+Zoom in on a peak to compare the two traces. The example shows the region around 4 min
+for m/z 288.1929–288.1987.</p>
+<p><a href="raw-data-chromatogram.PNG"><img alt="Two overlaid extracted ion chromatograms above the enabled Show XIC option, m/z bounds, and Update chromatogram(s) button" src="raw-data-chromatogram.PNG" /></a></p>
+<p>Click <strong>Setup</strong> to choose a plot type. <strong>Base peak intensity</strong> shows the strongest signal in
+each scan. <strong>Total ion current</strong> sums the signals. Use <strong>Chromatogram scan selection</strong> to
+<a href="../../module_docs/scan_selection/scan_selection.html">filter the scans</a>.</p>
+<p><img alt="Chromatogram setup with the Plot type menu open, showing Base peak intensity and Total ion current (TIC/XIC)" src="raw-data-chromatogram-setup.PNG" /></p>
+<h2 id="spectrum-parameters">Spectrum parameters<a class="headerlink" href="#spectrum-parameters" title="Permanent link">&para;</a></h2>
+<p>Expand <strong>Spectrum parameters</strong> and select <strong>Show mass list</strong> to overlay detected masses when
+a mass list is available for the selected scan.</p>
 <h2 id="page-contributors">Page Contributors<a class="headerlink" href="#page-contributors" title="Permanent link">&para;</a></h2>
-<p><span class='git-page-authors git-authors'><a href="mailto:steffen.heuckeroth@mzio.io">Steffen Heuckeroth</a>, <a href="mailto:98109751+lalalana5@users.noreply.github.com">lalalana5</a>, <a href="mailto:mokshinaelena@ukr.net">omokshyna</a></span></p>
+<p><span class='git-page-authors git-authors'><a href="mailto:jonas.luebke@mzio.io">Jonas Lübke</a>, <a href="mailto:98109751+lalalana5@users.noreply.github.com">lalalana5</a>, <a href="mailto:mokshinaelena@ukr.net">omokshyna</a></span></p>
 
 
 
@@ -7632,7 +7638,7 @@
     <span class="md-icon" title="Last update">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1zM12.5 7v5.2l4 2.4-1 1L11 13V7zM11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2z"/></svg>
     </span>
-    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-datetime" title="August 21, 2026 10:39:45 UTC">August 21, 2026 10:39:45</span>
+    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-datetime" title="December 15, 2026 10:35:38 UTC">December 15, 2026 10:35:38</span>
   </span>
 
     
@@ -7648,7 +7654,7 @@
     </span>
     <nav>
       
-        <a href="mailto:steffen.heuckeroth@mzio.io">Steffen Heuckeroth</a>, 
+        <a href="mailto:jonas.luebke@mzio.io">Jonas Lübke</a>, 
         <a href="mailto:98109751+lalalana5@users.noreply.github.com">lalalana5</a>, 
         <a href="mailto:mokshinaelena@ukr.net">omokshyna</a>
     </nav>

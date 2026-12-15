@@ -5673,10 +5673,21 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#scans" class="md-nav__link">
+  <a href="#scan-filters" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Scans
+        Scan filters
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ms-data-selection" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        MS data selection
       
     </span>
   </a>
@@ -5868,7 +5879,7 @@
   <span class="md-ellipsis">
     
   
-    Image viewer
+    Imaging data viewer
   
 
     
@@ -8015,10 +8026,21 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#scans" class="md-nav__link">
+  <a href="#scan-filters" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Scans
+        Scan filters
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ms-data-selection" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        MS data selection
       
     </span>
   </a>
@@ -8147,10 +8169,12 @@
 
 <h2 id="chromatogram-plot"><strong>Chromatogram plot</strong><a class="headerlink" href="#chromatogram-plot" title="Permanent link">&para;</a></h2>
 <h3 id="description"><strong>Description</strong><a class="headerlink" href="#description" title="Permanent link">&para;</a></h3>
-<p><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 15.61 19.59 17l-5.01-5 5.01-5L21 8.39 17.44 12zM3 6h13v2H3zm0 7v-2h10v2zm0 5v-2h13v2z"/></svg></span> <strong>Visualization → Chromatogram plot</strong></p>
-<p>There is a possibility to display chromatographic peaks outside of raw data overview. This standalone two-dimensional plot visualizes TIC/XIC data. All the chromatograms are displayed in the same plot.</p>
-<p>The x-axis corresponds to retention time and the y-axis is the intensity level of the signal.</p>
-<p><img alt="Chromatogram example" src="TIC_double_plot.png" /></p>
+<p><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 15.61 19.59 17l-5.01-5 5.01-5L21 8.39 17.44 12zM3 6h13v2H3zm0 7v-2h10v2zm0 5v-2h13v2z"/></svg></span> <strong>Visualization → Raw data → TIC/XIC visualizer</strong></p>
+<p>Select several files in <strong>MS data files</strong> to compare their chromatograms in one plot. The
+x-axis shows retention time and the y-axis shows signal intensity. To keep the plot visible
+while you work in the main window, right-click the <strong>TIC Visualizer</strong> tab and choose
+<strong>Open in new window</strong>.</p>
+<p><a href="TIC_double_plot.png"><img alt="Two selected files in the main window and their overlaid total ion chromatograms in a separate TIC Visualizer window" src="TIC_double_plot.png" /></a></p>
 <h3 id="parameters"><strong>Parameters</strong><a class="headerlink" href="#parameters" title="Permanent link">&para;</a></h3>
 <h4 id="raw-data-files"><strong>Raw data files</strong><a class="headerlink" href="#raw-data-files" title="Permanent link">&para;</a></h4>
 <p>List of raw data files to display in the TIC visualizer.</p>
@@ -8182,13 +8206,24 @@
 <a href="../intensity_map/intensity_map_visualizer.html">2D and 3D visualizer</a>.</p>
 <h2 id="scan-histogram"><strong>Scan histogram</strong><a class="headerlink" href="#scan-histogram" title="Permanent link">&para;</a></h2>
 <h3 id="description_1"><strong>Description</strong><a class="headerlink" href="#description_1" title="Permanent link">&para;</a></h3>
-<p><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 15.61 19.59 17l-5.01-5 5.01-5L21 8.39 17.44 12zM3 6h13v2H3zm0 7v-2h10v2zm0 5v-2h13v2z"/></svg></span> <strong>Visualization → Scan histogram</strong></p>
-<p>This module creates m/z distribution histograms of all m/z values in mass lists across specified scans. The binning width, in which the m/z values are counted, can be changed dynamically. The number of scans that contain a specific m/z value (bin) are plotted.</p>
-<p><img alt="Scan histogram dialog" src="scan-histogram-dialog.PNG" /></p>
+<p><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 15.61 19.59 17l-5.01-5 5.01-5L21 8.39 17.44 12zM3 6h13v2H3zm0 7v-2h10v2zm0 5v-2h13v2z"/></svg></span> <strong>Visualization → Raw data → Scan histograms</strong></p>
+<p>This module creates histograms from signals across the selected scans. For an m/z histogram, each
+bar shows how many signals fall in that m/z bin. Adjust the bin width to change the resolution.</p>
+<p>To compare raw MS1 signals, set <strong>Scan filters</strong> to MS1 and <strong>MS data selection</strong> to <strong>RAW</strong>.
+Choose an <strong>m/z</strong> range around a signal in your data. The example uses m/z 371.1004–371.1021
+and a <strong>Bin width</strong> of 0.0001.</p>
+<p><a href="scan-histogram-setup.png"><img alt="Scan histogram setup for four files, showing the MS1 filter, RAW data, m/z range, and bin width" src="scan-histogram-setup.png" /></a></p>
+<p>To fit a peak in the distribution, expand <strong>Gaussian fit</strong>, enter the same m/z limits, select
+<strong>Gaussian fit</strong>, and click <strong>Update</strong>. Use <strong>Toggle legend</strong> to show the fit summary.
+The curve follows the signal distribution near m/z 371.101.</p>
+<p><a href="scan-histogram-plot.png"><img alt="Scan histogram with a fitted Gaussian curve, dashed fit markers, legend, and the fit controls open" src="scan-histogram-plot.png" /></a></p>
 <p><a href="https://youtu.be/31hwc74vUjA">https://youtu.be/31hwc74vUjA</a></p>
 <h3 id="parameters_2"><strong>Parameters</strong><a class="headerlink" href="#parameters_2" title="Permanent link">&para;</a></h3>
-<h4 id="scans"><strong>Scans</strong><a class="headerlink" href="#scans" title="Permanent link">&para;</a></h4>
-<p>Here user can set up the level (MS1,MS2,... ,MSn), polarity, retention time, and the other parameters of the scans to be used.</p>
+<h4 id="scan-filters"><strong>Scan filters</strong><a class="headerlink" href="#scan-filters" title="Permanent link">&para;</a></h4>
+<p>Select scans by MS level, polarity, retention time, and other
+<a href="../../module_docs/scan_selection/scan_selection.html">scan selection filters</a>.</p>
+<h4 id="ms-data-selection"><strong>MS data selection</strong><a class="headerlink" href="#ms-data-selection" title="Permanent link">&para;</a></h4>
+<p>Use mass lists from mass detection or select raw data for centroided scans.</p>
 <h4 id="mz"><strong>m/z</strong><a class="headerlink" href="#mz" title="Permanent link">&para;</a></h4>
 <p>Limit the range of the histogram (can improve performance).</p>
 <h4 id="signal-intensity-range"><strong>Signal intensity range</strong><a class="headerlink" href="#signal-intensity-range" title="Permanent link">&para;</a></h4>
@@ -8211,7 +8246,7 @@
 <p>If the input data has ion mobility dimension, this data can be used instead of the data from the summed frames.</p>
 <h2 id="scan-inject-time-analysis"><strong>Scan inject time analysis</strong><a class="headerlink" href="#scan-inject-time-analysis" title="Permanent link">&para;</a></h2>
 <h2 id="msn-spectra-tree"><strong>MS(n) spectra tree</strong><a class="headerlink" href="#msn-spectra-tree" title="Permanent link">&para;</a></h2>
-<p><span class='git-page-authors git-authors'><a href="mailto:ansgar.korf@mzio.io">Ansgar Korf</a>, <a href="mailto:mokshinaelena@ukr.net">omokshyna</a></span></p>
+<p><span class='git-page-authors git-authors'><a href="mailto:ansgar.korf@mzio.io">Ansgar Korf</a>, <a href="mailto:jonas.luebke@mzio.io">Jonas Lübke</a>, <a href="mailto:mokshinaelena@ukr.net">omokshyna</a></span></p>
 
 
 
@@ -8232,7 +8267,7 @@
     <span class="md-icon" title="Last update">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1zM12.5 7v5.2l4 2.4-1 1L11 13V7zM11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2z"/></svg>
     </span>
-    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-datetime" title="October 16, 2026 11:36:38 UTC">October 16, 2026 11:36:38</span>
+    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-datetime" title="December 15, 2026 10:35:38 UTC">December 15, 2026 10:35:38</span>
   </span>
 
     
@@ -8249,6 +8284,7 @@
     <nav>
       
         <a href="mailto:ansgar.korf@mzio.io">Ansgar Korf</a>, 
+        <a href="mailto:jonas.luebke@mzio.io">Jonas Lübke</a>, 
         <a href="mailto:mokshinaelena@ukr.net">omokshyna</a>
     </nav>
   </span>

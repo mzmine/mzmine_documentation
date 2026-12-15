@@ -4908,6 +4908,18 @@
 </li>
         
           <li class="md-nav__item">
+  <a href="#advanced-settings" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Advanced settings
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Advanced settings">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
   <a href="#retention-time-tolerance" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -4981,6 +4993,11 @@
       
     </span>
   </a>
+  
+</li>
+        
+      </ul>
+    </nav>
   
 </li>
         
@@ -5771,7 +5788,7 @@
   <span class="md-ellipsis">
     
   
-    Image viewer
+    Imaging data viewer
   
 
     
@@ -7846,6 +7863,18 @@
 </li>
         
           <li class="md-nav__item">
+  <a href="#advanced-settings" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Advanced settings
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Advanced settings">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
   <a href="#retention-time-tolerance" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -7926,6 +7955,11 @@
     </nav>
   
 </li>
+        
+      </ul>
+    </nav>
+  
+</li>
       
     </ul>
   
@@ -7986,7 +8020,7 @@ or
 <li>*.jdx: JCAMP-DX</li>
 </ul>
 <h2 id="parameters"><strong>Parameters</strong><a class="headerlink" href="#parameters" title="Permanent link">&para;</a></h2>
-<p><img alt="library_search" src="spectral_library_search.png" /></p>
+<p><a href="spectral_library_search.png"><img alt="Spectral library search with the weighted cosine similarity controls and Advanced settings expanded in the same window" src="spectral_library_search.png" /></a></p>
 <h4 id="spectral-libraries"><strong>Spectral libraries</strong><a class="headerlink" href="#spectral-libraries" title="Permanent link">&para;</a></h4>
 <p>The spectral libraries of interest need to be imported before applying spectral library search. 
 Either uses all imported spectral libraries or only the selected libraries.</p>
@@ -8026,10 +8060,16 @@ signals can result in spurious library hits.</p>
 <li>Weighted cosine similarity,</li>
 <li>Composite cosine identity (e.g., GC-EI-MS; similar to NIST search).</li>
 </ul>
-<p>More details are available <a href="spectral-similarity-measures.html">here</a>.</p>
+<p>The <strong>Weights</strong>, <strong>Minimum cos similarity</strong>, and <strong>Handle unmatched signals</strong> controls
+appear directly below <strong>Similarity</strong> when you select <strong>Weighted cosine similarity</strong>,
+as shown in the setup screenshot above. See <a href="spectral-similarity-measures.html">spectral similarity measures</a>
+for how these options affect the comparison.</p>
 <p><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 2a7 7 0 0 0-7 7c0 2.38 1.19 4.47 3 5.74V17a1 1 0 0 0 1 1h6a1 1 0 0 0 1-1v-2.26c1.81-1.27 3-3.36 3-5.74a7 7 0 0 0-7-7M9 21a1 1 0 0 0 1 1h4a1 1 0 0 0 1-1v-1H9z"/></svg></span> The <strong>weighted cosine similarity</strong> is used for comparing MS<sup>2</sup> data, whereas the
 <strong>composite cosine identity (e.g., GC-EI-MS; similar to NIST search)</strong> considers the relative intensity of
 neighboring signals and is, therefore, applied to MS<sup>1</sup> spectra from GC-EI-MS.</p>
+<h3 id="advanced-settings"><strong>Advanced settings</strong><a class="headerlink" href="#advanced-settings" title="Permanent link">&para;</a></h3>
+<p>Expand and enable <strong>Advanced</strong> below the <a href="#parameters">similarity controls</a> to configure
+retention time, retention index, CCS, isotope matching, and spectrum overlap.</p>
 <h4 id="retention-time-tolerance"><strong>Retention time tolerance</strong><a class="headerlink" href="#retention-time-tolerance" title="Permanent link">&para;</a></h4>
 <p>These option can be used to include these values as further spectral matching identifiers. The maximum allowed retention time difference when comparing the query and library scan. It can be set in absolute (min or sec) or relative (%) values.</p>
 <p><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 2a7 7 0 0 0-7 7c0 2.38 1.19 4.47 3 5.74V17a1 1 0 0 0 1 1h6a1 1 0 0 0 1-1v-2.26c1.81-1.27 3-3.36 3-5.74a7 7 0 0 0-7-7M9 21a1 1 0 0 0 1 1h4a1 1 0 0 0 1-1v-1H9z"/></svg></span> This option is intended for in-house libraries or standardized libraries that follow the same acquisition protocol with the same set-up, e.g., column, instrument, and method).</p>
@@ -8070,7 +8110,7 @@ signals. All other signals are ignored during the matching. For example, if quer
 methods, e.g., mass range, fragmentation energy or mode, it can be helpful to crop the spectra to their overlapping m/z range (+ m/z tolerance). 
 This is done by using the maximum m/z range where both spectra contain signals. However, this tends to return more false
 positive matches. Therefore, we recommend extra curation of the matching results when this option is enabled.</p>
-<p><span class='git-page-authors git-authors'><a href="mailto:ansgar.korf@mzio.io">Ansgar Korf</a>, <a href="mailto:rschmid1789@gmail.com">Robin Schmid</a>, <a href="mailto:steffen.heuckeroth@gmx.de">Steffen Heuckeroth</a>, <a href="mailto:wchu@bccrc.ca">William Chu</a>, <a href="mailto:corinna.brungs@wwu.de">corinnabrungs</a>, <a href="mailto:53823597+corinnabrungs@users.noreply.github.com">corinnabrungs</a>, <a href="mailto:mokshinaelena@ukr.net">omokshyna</a></span></p>
+<p><span class='git-page-authors git-authors'><a href="mailto:ansgar.korf@mzio.io">Ansgar Korf</a>, <a href="mailto:jonas.luebke@mzio.io">Jonas Lübke</a>, <a href="mailto:rschmid1789@gmail.com">Robin Schmid</a>, <a href="mailto:steffen.heuckeroth@gmx.de">Steffen Heuckeroth</a>, <a href="mailto:wchu@bccrc.ca">William Chu</a>, <a href="mailto:corinna.brungs@wwu.de">corinnabrungs</a>, <a href="mailto:53823597+corinnabrungs@users.noreply.github.com">corinnabrungs</a>, <a href="mailto:mokshinaelena@ukr.net">omokshyna</a></span></p>
 
 
 
@@ -8091,7 +8131,7 @@ positive matches. Therefore, we recommend extra curation of the matching results
     <span class="md-icon" title="Last update">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1zM12.5 7v5.2l4 2.4-1 1L11 13V7zM11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2z"/></svg>
     </span>
-    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-datetime" title="June 3, 2025 11:54:41 UTC">June 3, 2025 11:54:41</span>
+    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-datetime" title="December 15, 2026 09:47:19 UTC">December 15, 2026 09:47:19</span>
   </span>
 
     
@@ -8108,6 +8148,7 @@ positive matches. Therefore, we recommend extra curation of the matching results
     <nav>
       
         <a href="mailto:ansgar.korf@mzio.io">Ansgar Korf</a>, 
+        <a href="mailto:jonas.luebke@mzio.io">Jonas Lübke</a>, 
         <a href="mailto:rschmid1789@gmail.com">Robin Schmid</a>, 
         <a href="mailto:steffen.heuckeroth@gmx.de">Steffen Heuckeroth</a>, 
         <a href="mailto:wchu@bccrc.ca">William Chu</a>, 

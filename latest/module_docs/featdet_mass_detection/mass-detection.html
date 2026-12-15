@@ -5655,7 +5655,7 @@
   <span class="md-ellipsis">
     
   
-    Image viewer
+    Imaging data viewer
   
 
     
@@ -7717,7 +7717,7 @@
 
 <h1 id="mass-detection"><strong>Mass detection</strong><a class="headerlink" href="#mass-detection" title="Permanent link">&para;</a></h1>
 <h2 id="description"><strong>Description</strong><a class="headerlink" href="#description" title="Permanent link">&para;</a></h2>
-<p><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 15.61 19.59 17l-5.01-5 5.01-5L21 8.39 17.44 12zM3 6h13v2H3zm0 7v-2h10v2zm0 5v-2h13v2z"/></svg></span> <strong>Raw data methods → Mass detection → Mass detection</strong></p>
+<p><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 15.61 19.59 17l-5.01-5 5.01-5L21 8.39 17.44 12zM3 6h13v2H3zm0 7v-2h10v2zm0 5v-2h13v2z"/></svg></span> <strong>Raw data methods → Spectra processing → Mass detection</strong></p>
 <p>The mass detection module generates a <a href="../../terminology/general-terminology.html#mass-list">mass list</a> (<em>i.e.</em> list of m/z values and corresponding signal intensities) for each scan, in each raw data file. During the mass detection, noise filtering is performed based on a user-defined threshold (see <a href="#setting-the-noise-level">Setting the noise level</a>). Additionally, profile raw data are centroided.</p>
 <p>The available algorithms are described <a href="mass-detection-algorithms.html">here</a>.</p>
 <h2 id="parameters"><strong>Parameters</strong><a class="headerlink" href="#parameters" title="Permanent link">&para;</a></h2>
@@ -7734,9 +7734,16 @@ combination rules.</p>
 <h4 id="mass-detector"><strong>Mass detector</strong><a class="headerlink" href="#mass-detector" title="Permanent link">&para;</a></h4>
 <p>Select the algorithm to be used for the mass detection. Several mass detection algorithms are available and can be selected in the drop-down menu. The choice depends on the raw data characteristics (profile/centroided, mass resolution, etc.). The <em>Centroid</em> algorithm must be used for already-centroided data. A step-by-step guide to convert profile into centroided data is provided in the <a href="https://ccms-ucsd.github.io/GNPSDocumentation/fileconversion/">GNPS documentation</a> Other algorithms are available for profile raw data and are described in more details <a href="mass-detection-algorithms.html">here</a>. The <em>Exact mass</em> algorithm is highly recommended for profile HRMS data. When <em>Auto</em> is selected, the <em>Centroid</em> and <em>Exact mass</em> algorithms are used by default for centroided and profile data, respectively.</p>
 <h4 id="setting-the-noise-level"><strong>Setting the noise level</strong><a class="headerlink" href="#setting-the-noise-level" title="Permanent link">&para;</a></h4>
-<p>All the mass detection algorithms allow to set a threshold for the noise filtering (<em>i.e.</em> <em>Noise level</em>) by hitting the <em>Setup</em> button next to the <em>Mass detector</em> field. A dialog box like the following will open up:
-<img alt="Noise level" src="noise_level.png" />
-The noise threshold can be entered either in standard or scientific notation. By checking the <em>Show preview</em> box, an interactive visualization panel will open to help the user to adjust the noise level (see also <a href="#how-do-i-determine-the-noise-level-in-my-data">How do I determine the noise level in my data?</a>). The red dots denotes the mass signals retained in the mass list according to the set threshold. Different data files and scan numbers can be visualized using the corresponding drop-down menus.</p>
+<p>Choose a <strong>Mass detector</strong> and set its noise filter in the fields below it. For <strong>Auto</strong>, enter a
+<strong>Noise level</strong> in standard or scientific notation. Enable <strong>Show preview</strong> to inspect the effect on
+a selected scan. Choose the <strong>Data file</strong> and <strong>Scan number</strong> below the plot. The red dots mark the
+signals retained in the mass list at the current threshold. See also
+<a href="#how-do-i-determine-the-noise-level-in-my-data">How do I determine the noise level in my data?</a>.</p>
+<p><a href="noise_level.png"><img alt="Mass detection preview showing the Auto detector and retained mass signals in an MS1 scan" src="noise_level.png" /></a></p>
+<p>To check the threshold for fragment scans, set <strong>Scan filters</strong> to MS2 and select an MS2 scan.
+In this preview, red dots mark the seven signals above the noise level of 50,000. The smaller
+peaks below the threshold have no marker.</p>
+<p><a href="noise-level-ms2-example.png"><img alt="MS2 preview with seven red markers above the noise level of 5.0E4" src="noise-level-ms2-example.png" /></a></p>
 <h4 id="denormalize-fragment-scans-traps"><strong>Denormalize fragment scans (traps)</strong><a class="headerlink" href="#denormalize-fragment-scans-traps" title="Permanent link">&para;</a></h4>
 <p>This option denormalizes scans with MS level &gt; 1, acquired with trap instruments, including Orbitrap or trapped ion mobility
 spectrometry (TIMS). When enabled, each scan is multiplied with the injection time resulting in "raw" intensities. If the injection time is missing in the data file, 
@@ -7771,7 +7778,7 @@ scans acquired with different injection times. </p>
     <span class="md-icon" title="Last update">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1zM12.5 7v5.2l4 2.4-1 1L11 13V7zM11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2z"/></svg>
     </span>
-    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-datetime" title="November 25, 2026 06:46:40 UTC">November 25, 2026 06:46:40</span>
+    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-datetime" title="December 15, 2026 10:35:38 UTC">December 15, 2026 10:35:38</span>
   </span>
 
     

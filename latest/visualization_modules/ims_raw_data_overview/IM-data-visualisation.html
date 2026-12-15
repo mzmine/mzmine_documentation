@@ -5526,6 +5526,17 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
+  <a href="#missing-summed-frame-spectra-after-mzml-import" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Missing summed frame spectra after mzML import
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#summed-frame-spectrum-panel-1" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -5625,7 +5636,7 @@
   <span class="md-ellipsis">
     
   
-    Image viewer
+    Imaging data viewer
   
 
     
@@ -7561,6 +7572,17 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
+  <a href="#missing-summed-frame-spectra-after-mzml-import" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Missing summed frame spectra after mzML import
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#summed-frame-spectrum-panel-1" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -7658,17 +7680,32 @@
 
 
 <h1 id="ion-mobility-raw-data-overview-lc-ims-ms">Ion mobility raw data overview (LC-IMS-MS)<a class="headerlink" href="#ion-mobility-raw-data-overview-lc-ims-ms" title="Permanent link">&para;</a></h1>
-<p>The "Ion mobility raw data visualization" module allow a comprehensive navigation of the complex
-LC-IM-MS raw data. The screenshot belows shows an example of LC-IM-MS data acquired with a Bruker
-timsTOF instrument:</p>
-<p><img alt="im-data-overview" src="im-data-overview.png" /></p>
-<div class="admonition warning">
-<p class="admonition-title">Warning</p>
-<p>If you don't see any data in the Summed frame [1] or BPC panel [2], the IMS raw data was probably imported from an mzml file. IMS-mzmls do not contain accumulated spectra. Therefore, two processing steps are required, before the data can be displayed: <a href="../../module_docs/featdet_mass_detection/mass-detection.html">Mass detection for all mobility scans</a> and <a href="../../module_docs/featdet_mobility_scan_merging/mobility-scan-merging.html">Mobility scan merging</a>. Both steps are done automatically, if the file is imported through the mzwizard. </p>
-</div>
-<p>The main window consists of 5 panels and a set of displaying parameters. All the panels are
-interconnected, which means that moving the cursor in one panel, automatically updates the others.
-Cursors are displayed as light-blue solid lines in the panels.</p>
+<p>Select an ion mobility file under <strong>MS data files</strong>, then choose <strong>Visualization → Raw data →
+Ion mobility raw data overview</strong>. You can also right-click the file and choose
+<strong>Show ion mobility raw data overview</strong>.</p>
+<p>The six plots share the selected frame, mobility scan, and m/z value. Click a signal in the
+<strong>Frame heatmap</strong> [5] to see its mobility spectrum [3] and follow it over time in the
+<strong>Ion trace chart</strong> [6]. The dashed lines mark the selection.</p>
+<p><a href="im-data-overview.png"><img alt="Six linked ion mobility plots with m/z 614.3509 selected, overlaid EICs and mobilograms, and numbered panels and display controls" src="im-data-overview.png" /></a></p>
+<p>The two m/z ranges in <strong>EIC/Mobilogram ranges</strong> [7] have similar retention times in the
+chromatogram [2]. The mobilogram [4] separates them. The orange trace peaks near 1.18
+and the blue trace near 1.27 V·s/cm².</p>
+<p><em>Data from <a href="https://doi.org/10.5281/zenodo.22671213">Pauline Hans’s mzML conversion</a> of the
+<a href="https://doi.org/10.1016/j.mcpro.2021.100149">AlphaTims example</a> by Willems and colleagues.
+For this view, we selected 13 MS1 frames and split the combined spectra into scans by their
+recorded mobility values.</em></p>
+<h2 id="missing-summed-frame-spectra-after-mzml-import">Missing summed frame spectra after mzML import<a class="headerlink" href="#missing-summed-frame-spectra-after-mzml-import" title="Permanent link">&para;</a></h2>
+<p>An IMS mzML file can contain individual mobility scans without summed frame spectra.
+The mzmine 4.11 example below shows a populated <strong>Mobility scan</strong> after mass detection while
+the <strong>Summed frame spectrum</strong> and <strong>BPC</strong> panels still lack signal. The status indicators above
+the mobilogram show detected masses in the mobility scans and missing masses in the selected
+frame. <a href="https://raw.githubusercontent.com/mzmine/mzmine/852a7a570d5d39d30102322185b6fda1480d7f75/mzmine-community/src/test/resources/rawdatafiles/additional/lc-tims-ms-pasef-a_2frames.mzML">Test dataset used in the example</a></p>
+<p><a href="im-data-before-scan-merging.png"><img alt="Full IMS overview before scan merging, with status checks, a populated mobility spectrum and mobilogram, blank summed-frame plots, and display controls" src="im-data-before-scan-merging.png" /></a></p>
+<p>Run <a href="../../module_docs/featdet_mass_detection/mass-detection.html">mass detection</a> for all mobility
+scans first, then run
+<a href="../../module_docs/featdet_mobility_scan_merging/mobility-scan-merging.html">Mobility scan merging</a>
+to create the summed frame spectra. The mzwizard includes these steps when you build an IMS
+workflow for input that requires frame merging.</p>
 <h2 id="summed-frame-spectrum-panel-1">Summed frame spectrum panel [1]<a class="headerlink" href="#summed-frame-spectrum-panel-1" title="Permanent link">&para;</a></h2>
 <p>The MS spectrum corresponding to
 each <a href="../../terminology/ion-mobility-terminology.html#accumulations-mobility-scans-and-frames">frame</a>
@@ -7682,16 +7719,8 @@ the <a href="../../terminology/general-terminology.html#base-peak-chromatogram">
 displayed.
 Each data point corresponds to an
 individual <a href="../../terminology/ion-mobility-terminology.html#accumulations-mobility-scans-and-frames">frame</a>.
-Moving the cursor frame-by-frame automatically updates the 'frame heatmap' and 'summed frame
-spectrum' panels.
-Moving the cursor frame-by-frame automatically updates the 'summed frame spectrum' panels as
-changing data point in regular LC-MS data would display a different MS scan.
-Since each frame is made of
-several <a href="../../terminology/ion-mobility-terminology.html#accumulations-mobility-scans-and-frames">mobily scans</a>,
-the 'mobilogram chart' and 'frame heatmap' panels automatically updates too.
-<em>Note</em>. It is currently not possible to display
-the <a href="../../terminology/general-terminology.html#total-ion-current-chromatogram">TIC chromatogram</a>)</p>
-<p>Clicking in the chromatogram updates the selected frame.</p>
+Click a point in the chromatogram to select another frame and update the summed frame spectrum,
+frame heatmap, and mobilogram. The chart displays base peak intensity.</p>
 <h2 id="mobility-scan-3">Mobility scan [3]<a class="headerlink" href="#mobility-scan-3" title="Permanent link">&para;</a></h2>
 <p>Displays the scan at the current selected mobility value. A scan can be selected by clicking in the
 mobilogram plot, the frame heatmap or the ion trace chart.</p>
@@ -7754,7 +7783,7 @@ m/z.</p>
     <span class="md-icon" title="Last update">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1zM12.5 7v5.2l4 2.4-1 1L11 13V7zM11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2z"/></svg>
     </span>
-    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-datetime" title="August 21, 2026 10:39:45 UTC">August 21, 2026 10:39:45</span>
+    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-datetime" title="December 15, 2026 11:10:04 UTC">December 15, 2026 11:10:04</span>
   </span>
 
     
@@ -7770,6 +7799,7 @@ m/z.</p>
     </span>
     <nav>
       
+        <a href="mailto:jonas.luebke@mzio.io">Jonas Lübke</a>, 
         <a href="mailto:steffen.heuckeroth@gmx.de">Steffen Heuckeroth</a>, 
         <a href="mailto:steffen.heuckeroth@mzio.io">Steffen Heuckeroth</a>, 
         <a href="mailto:mokshinaelena@ukr.net">omokshyna</a>, 

@@ -4892,6 +4892,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#inspect-matched-fragments" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Inspect matched fragments
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#recommended-citations" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -5999,7 +6010,7 @@
   <span class="md-ellipsis">
     
   
-    Image viewer
+    Imaging data viewer
   
 
     
@@ -7946,6 +7957,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#inspect-matched-fragments" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Inspect matched fragments
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#recommended-citations" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -8406,16 +8428,27 @@
 <h1 id="lipid-annotation">Lipid Annotation<a class="headerlink" href="#lipid-annotation" title="Permanent link">&para;</a></h1>
 <h2 id="description">Description<a class="headerlink" href="#description" title="Permanent link">&para;</a></h2>
 <p><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 15.61 19.59 17l-5.01-5 5.01-5L21 8.39 17.44 12zM3 6h13v2H3zm0 7v-2h10v2zm0 5v-2h13v2z"/></svg></span> Feature list methods → Annotation → Search spectra → Lipid annotation</p>
-<p>This module uses lipid-class-specific and ion-specific fragmentation rules to annotate lipids in feature lists. Candidate lipids are rank lipid annotations by an overall quality score. This score combines MS1 mass accuracy, optional MS/MS explained intensity, adduct agreement, isotope pattern similarity, interference by competing annotations, and analysis-type-specific retention-time behavior.</p>
+<p>This module uses lipid-class-specific and ion-specific fragmentation rules to annotate lipids in feature lists. mzmine ranks candidate lipid annotations by an overall quality score. This score combines MS1 mass accuracy, optional MS/MS explained intensity, adduct agreement, isotope pattern similarity, interference by competing annotations, and analysis-type-specific retention-time behavior.</p>
 <p>This rule-based workflow follows Lipidomics Standards Initiative guidelines and uses current shorthand notation to avoid over-annotation. Species-level and molecular-species-level annotations are currently supported.</p>
-<p><img alt="featurelist" src="featurelist-example.png" /></p>
-<div class="admonition tip">
-<p class="admonition-title">Tip</p>
-<p>Lipid annotations are added directly to the feature list and sorted by their overall quality score. Matched fragments can be inspected quickly. To validate the annotation quality, right click on the annotated feature list row and select Matched lipid signals.</p>
-</div>
-<p><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 15.61 19.59 17l-5.01-5 5.01-5L21 8.39 17.44 12zM3 6h13v2H3zm0 7v-2h10v2zm0 5v-2h13v2z"/></svg></span> Show → Matched lipid signals
-<img alt="contextmenu" src="contextmenu-matched-signals.png" />
-<img alt="matched-signals" src="matched-lipid-signals.png" /></p>
+<h2 id="inspect-matched-fragments">Inspect matched fragments<a class="headerlink" href="#inspect-matched-fragments" title="Permanent link">&para;</a></h2>
+<p>The feature table shows the highest-ranked lipid annotation for each row. In this plasma
+example, the first row shows <strong>TG 16:0_18:0_18:1</strong> with an overall quality score of <strong>0.684</strong>.
+The small spectrum at the right shows which MS/MS signals support the annotation.</p>
+<p><a href="featurelist-example.png"><img alt="Lipid annotations, quality scores, and matched MS/MS signals for a triglyceride and a phosphatidylcholine" src="featurelist-example.png" /></a></p>
+<p>Right-click the row and choose <strong>Show → Matched lipid signals</strong> to inspect the assignments.</p>
+<p><a href="contextmenu-matched-signals.png"><img alt="Feature table with the triglyceride row selected and Matched lipid signals highlighted in the Show submenu" src="contextmenu-matched-signals.png" /></a></p>
+<p>In the <strong>Lipid matches</strong> tab, the three blue peaks mark the matched signals. Their labels
+show the assigned acyl chains, fragment formulas, m/z values, and mass errors. The <strong>60.0</strong>
+in the header means that these signals explain <strong>60.0% of the MS/MS intensity</strong> after
+excluding the precursor in this example. This percentage contributes to the overall quality
+score in the feature table.</p>
+<p><a href="matched-lipid-signals.png"><img alt="Matched spectrum for TG 16:0_18:0_18:1 with three labeled acyl chains and the lipid and scan details on the right" src="matched-lipid-signals.png" /></a></p>
+<p>To compare this spectrum with the other evidence, select the same row in the
+<a href="../../visualization_modules/lipid_annotation_qc_dashboard/lipid_annotation_qc_dashboard.html#matched-lipid-signals">Lipid annotation QC dashboard</a>.
+The <strong>Lipid annotation quality</strong> panel shows the rounded overall score of <strong>68%</strong> alongside
+<strong>60%</strong> for <strong>MS2 diagnostics</strong>. The bottom panels show where the feature falls in the
+Kendrick mass plot, its retention time relative to other triglycerides, and its isotope pattern.</p>
+<p><a href="lipid-qc-dashboard.png"><img alt="Lipid annotation QC dashboard with the same triglyceride selected in the feature table and all six linked panels" src="lipid-qc-dashboard.png" /></a></p>
 <h2 id="recommended-citations">Recommended citations<a class="headerlink" href="#recommended-citations" title="Permanent link">&para;</a></h2>
 <div class="admonition info">
 <p class="admonition-title">Info</p>
@@ -8427,7 +8460,7 @@
 </ol>
 </div>
 <h2 id="parameters">Parameters<a class="headerlink" href="#parameters" title="Permanent link">&para;</a></h2>
-<p><img alt="matched-signals" src="lipid-annotation-parameters.png" /></p>
+<p><img alt="Lipid Annotation settings with reversed-phase LC–MS, lipid classes, and MS/MS fragment matching" src="lipid-annotation-parameters.png" /></p>
 <h4 id="lipid-analysis-type">Lipid analysis type<a class="headerlink" href="#lipid-analysis-type" title="Permanent link">&para;</a></h4>
 <p>Select the acquisition or analysis type used for the experiment:</p>
 <ul>
@@ -8674,7 +8707,7 @@ level representation.</p>
 <p>The feature lists to process.</p>
 <h4 id="annotation-level">Annotation level<a class="headerlink" href="#annotation-level" title="Permanent link">&para;</a></h4>
 <p><code>Molecular species level</code> (default) or <code>Species level</code>.</p>
-<p><span class='git-page-authors git-authors'><a href="mailto:ansgar.korf@mzio.io">Ansgar Korf</a>, <a href="mailto:rschmid1789@gmail.com">Robin Schmid</a>, <a href="mailto:steffen.heuckeroth@mzio.io">Steffen Heuckeroth</a>, <a href="mailto:kyrasolaris01@gmail.com">kyrasolaris01</a>, <a href="mailto:mokshinaelena@ukr.net">omokshyna</a></span></p>
+<p><span class='git-page-authors git-authors'><a href="mailto:ansgar.korf@mzio.io">Ansgar Korf</a>, <a href="mailto:jonas.luebke@mzio.io">Jonas Lübke</a>, <a href="mailto:rschmid1789@gmail.com">Robin Schmid</a>, <a href="mailto:steffen.heuckeroth@mzio.io">Steffen Heuckeroth</a>, <a href="mailto:kyrasolaris01@gmail.com">kyrasolaris01</a>, <a href="mailto:mokshinaelena@ukr.net">omokshyna</a></span></p>
 
 
 
@@ -8695,7 +8728,7 @@ level representation.</p>
     <span class="md-icon" title="Last update">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1zM12.5 7v5.2l4 2.4-1 1L11 13V7zM11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2z"/></svg>
     </span>
-    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-datetime" title="September 8, 2026 13:18:55 UTC">September 8, 2026 13:18:55</span>
+    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-datetime" title="December 15, 2026 11:10:04 UTC">December 15, 2026 11:10:04</span>
   </span>
 
     
@@ -8712,6 +8745,7 @@ level representation.</p>
     <nav>
       
         <a href="mailto:ansgar.korf@mzio.io">Ansgar Korf</a>, 
+        <a href="mailto:jonas.luebke@mzio.io">Jonas Lübke</a>, 
         <a href="mailto:rschmid1789@gmail.com">Robin Schmid</a>, 
         <a href="mailto:steffen.heuckeroth@mzio.io">Steffen Heuckeroth</a>, 
         <a href="mailto:kyrasolaris01@gmail.com">kyrasolaris01</a>, 

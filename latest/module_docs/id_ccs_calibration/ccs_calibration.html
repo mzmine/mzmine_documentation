@@ -5692,7 +5692,7 @@
   <span class="md-ellipsis">
     
   
-    Image viewer
+    Imaging data viewer
   
 
     
@@ -7810,7 +7810,7 @@ is selected.</p>
 <p>The calibration import is accessed via <strong>Feature list methods</strong> -&gt; <strong>Processing</strong> -&gt; <strong>External CCS
 Calibration</strong>. Then select the calibration "OverrideImsCal.xml"/"mob_cal.csv" from the raw data folder, and select
 the raw data files the calibration should be applied to.</p>
-<p><img alt="" src="external.jpg" /></p>
+<p><img alt="External CCS calibration dialog showing an example Agilent .d/AcqData/OverrideImsCal.xml path" src="external.jpg" /></p>
 <h2 id="reference-css-calibration"><strong>Reference CSS calibration</strong><a class="headerlink" href="#reference-css-calibration" title="Permanent link">&para;</a></h2>
 <p>If a mobility calibrant is infused during an HPLC run of every sample, a CCS calibration can be
 calculated on a per-raw file basis. (Common procedure on Bruker devices) Otherwise, a single run can 
@@ -7818,7 +7818,7 @@ be used to calibrate multiple files.</p>
 <p>Please note that this is currently only supported for TIMS and DTIMS data.</p>
 <p>The calibration module can be accessed via <strong>Feature list methods</strong> -&gt; <strong>Processing</strong> -&gt; <strong>Internal
 reference calibration</strong>.</p>
-<p><img alt="" src="reference.jpg" /></p>
+<p><img alt="Internal standard CCS calibration settings with reference list and tolerance fields" src="reference.jpg" /></p>
 <h3 id="parameters"><strong>Parameters</strong><a class="headerlink" href="#parameters" title="Permanent link">&para;</a></h3>
 <h4 id="set-to-additional-raw-files"><strong>Set to additional raw files</strong><a class="headerlink" href="#set-to-additional-raw-files" title="Permanent link">&para;</a></h4>
 <p>If a calibration calculated from a single feature list shall be applied to multiple other raw files, the raw files can be selected here. This requires only a single
@@ -7844,9 +7844,10 @@ Usually either the beginning or end of a HPLC run.</p>
 <p>After a calibration as been set (Agilent/Waters/Bruker mzML) (Bruker tdf works out-of-the-box)
 CCS values can be calculated via <strong>Feature list methods</strong> -&gt; <strong>Processing</strong> -&gt; <strong>Calculate CCS
 values</strong>.</p>
-<p>Here, a default charge state may be set, in case it could not be determined. Otherwise, the charge
-state determined via the isotope pattern will be used.</p>
-<p><img alt="" src="ccscalc.jpg" /></p>
+<p>For features with an assigned charge, mzmine uses that charge. For features with an unknown
+charge, enable <strong>Use fallback charge state for unknown charges</strong> and enter a charge for each
+applicable m/z range. The example uses a charge of 1 for m/z 0–15,000.</p>
+<p><img alt="Enabled fallback charge table showing charge 1 for the m/z range from 0 to 15,000" src="ccscalc.jpg" /></p>
 <p><span class='git-page-authors git-authors'><a href="mailto:jonas.luebke@mzio.io">Jonas Lübke</a>, <a href="mailto:steffen.heuckeroth@gmx.de">Steffen Heuckeroth</a>, <a href="mailto:mokshinaelena@ukr.net">omokshyna</a></span></p>
 
 
@@ -7868,7 +7869,7 @@ state determined via the isotope pattern will be used.</p>
     <span class="md-icon" title="Last update">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1zM12.5 7v5.2l4 2.4-1 1L11 13V7zM11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2z"/></svg>
     </span>
-    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-datetime" title="November 25, 2026 06:46:40 UTC">November 25, 2026 06:46:40</span>
+    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-datetime" title="December 15, 2026 09:47:19 UTC">December 15, 2026 09:47:19</span>
   </span>
 
     
