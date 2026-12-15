@@ -122,7 +122,7 @@ The feature selector in the noisy-EIC panel shows the height-to-area ratio.
 
 [![Full resolver preview with settings at left and noisy and cleaner chromatograms at right](local-minimum-resolver-preview.png)](local-minimum-resolver-preview.png)
 
-*Earlier Piper01 example with the settings that produced the two previews. At right, the black
+*In this earlier version of mzmine, the settings on the left apply to both previews. The black
 traces show the input EICs at m/z 124.0869 (top) and 276.1232 (bottom). The colored areas show
 where the resolver assigned features.*
 

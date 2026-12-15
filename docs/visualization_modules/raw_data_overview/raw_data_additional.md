@@ -9,7 +9,7 @@ x-axis shows retention time and the y-axis shows signal intensity. To keep the p
 while you work in the main window, right-click the **TIC Visualizer** tab and choose
 **Open in new window**.
 
-[![Two selected workshop files in the main window and their overlaid total ion chromatograms in a separate TIC Visualizer window](TIC_double_plot.png)](TIC_double_plot.png)
+[![Two selected files in the main window and their overlaid total ion chromatograms in a separate TIC Visualizer window](TIC_double_plot.png)](TIC_double_plot.png)
 
 ### **Parameters**
 
@@ -75,8 +75,9 @@ Shows raw data as a three-dimensional relief with the intensity as height. See
 This module creates histograms from signals across the selected scans. For an m/z histogram, each
 bar shows how many signals fall in that m/z bin. Adjust the bin width to change the resolution.
 
-This example uses raw MS1 signals from four workshop QC files. Set **MS data selection** to
-**RAW**, enter an **m/z** range of 371.1004–371.1021, and set **Bin width** to 0.0001.
+To compare raw MS1 signals, set **Scan filters** to MS1 and **MS data selection** to **RAW**.
+Choose an **m/z** range around a signal in your data. The example uses m/z 371.1004–371.1021
+and a **Bin width** of 0.0001.
 
 [![Scan histogram setup for four files, showing the MS1 filter, RAW data, m/z range, and bin width](scan-histogram-setup.png)](scan-histogram-setup.png)
 

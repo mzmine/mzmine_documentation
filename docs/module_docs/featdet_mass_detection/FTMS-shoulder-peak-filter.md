@@ -14,12 +14,11 @@ The method offers three theoretical peak models.
 
 Enable **Show preview** to inspect a scan. Select the **Data file** and **Scan number** below the plot.
 
-[![FTMS settings beside the preview for scan 881 with two remaining peaks and one removed peak](example-ftms.png)](example-ftms.png)
+[![FTMS settings beside the preview with two remaining peaks and one removed peak](example-ftms.png)](example-ftms.png)
 
-In scan 881 of the [M1 workshop sample](../../pro/mzassist-first-analysis.md), zoom in around
-m/z 427.23. With **Mass resolution** set to 10,000 and **Lorentzian extended** selected, the
-filter removes the orange peak at m/z 427.2557. The blue peaks at m/z 427.2034 and 427.2297
-remain.
+In the preview, **Mass resolution** is set to 10,000 and **Lorentzian extended** is selected.
+The filter removes the orange peak at m/z 427.2557 and retains the two blue peaks at
+m/z 427.2034 and 427.2297.
 
 ## **Parameters**
 

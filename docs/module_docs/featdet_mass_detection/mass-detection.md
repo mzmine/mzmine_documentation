@@ -38,10 +38,10 @@ signals retained in the mass list at the current threshold. See also
 [![Mass detection preview showing the Auto detector and retained mass signals in an MS1 scan](noise_level.png)](noise_level.png)
 
 To check the threshold for fragment scans, set **Scan filters** to MS2 and select an MS2 scan.
-In scan 1467 of the [M1 workshop sample](../../pro/mzassist-first-analysis.md), a noise level
-of 50,000 leaves seven signals marked in red. The smaller peaks below the threshold have no marker.
+In this preview, red dots mark the seven signals above the noise level of 50,000. The smaller
+peaks below the threshold have no marker.
 
-[![MS2 scan 1467 with Show preview enabled and seven red markers above the noise level of 5.0E4](noise-level-ms2-example.png)](noise-level-ms2-example.png)
+[![MS2 preview with seven red markers above the noise level of 5.0E4](noise-level-ms2-example.png)](noise-level-ms2-example.png)
 
 #### **Denormalize fragment scans (traps)**
 This option denormalizes scans with MS level > 1, acquired with trap instruments, including Orbitrap or trapped ion mobility

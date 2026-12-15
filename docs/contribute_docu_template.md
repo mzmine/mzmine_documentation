@@ -49,7 +49,8 @@ Provide here a concise description of the module functioning principles and usag
 
 Show the module's default settings. If a control reveals more settings, show where to open
 them and what opens, keeping the examples in the order readers use them.
-This example follows the **Setup...** button for [Extract sample metadata](module_docs/io/data-import.md#extract-sample-metadata). The preview extracts the values `M1` and `PA14` from two workshop filenames into the **Sample group** column.
+In this example, **Setup...** opens the [Extract sample metadata](module_docs/io/data-import.md#extract-sample-metadata)
+window. The preview highlights the part of each filename used for the **Sample group** column.
 
 Provide here a concise description of each processing parameter. Where possible, provide default values and/or recommended values to start the tuning from.
 

@@ -6,20 +6,21 @@ Double-click an LC-MS file in **MS data files** to open its raw data overview. T
 files, select them and choose **Visualization → Raw data → Raw data overview**. Enable the
 checkbox on the overview tab if you want it to follow changes to the file selection.
 
-The example overlays two runs from the [public workshop dataset](../../pro/mzassist-first-analysis.md).
-The M1 sample is blue and PA14 is orange. Select a row in the scan table to compare spectra at
-that retention time. Here, scan 2185 in M1 is selected at 4.07 min. The plot on the right shows
-its spectrum alongside scan 2195 from PA14.
+Select a row in the scan table to compare spectra at that retention time. The example shows
+two runs from the [public workshop dataset](../../pro/mzassist-first-analysis.md). The blue and
+orange traces on the left show the base peak chromatograms. The plot on the right compares
+the spectra at the selected retention time of 4.07 min.
 
-[![Two selected LC-MS files, overlaid base peak chromatograms and spectra, and the M1 scan table with scan 2185 selected](raw-data-visualizer.PNG)](raw-data-visualizer.PNG)
+[![Two selected LC-MS files, overlaid base peak chromatograms and spectra, and the selected scan in the table](raw-data-visualizer.PNG)](raw-data-visualizer.PNG)
 
 ## Chromatogram parameters
 
 Expand **Chromatogram parameters** and select **Show XIC** to extract a chromatogram for a
 specific m/z range. Enter the lower and upper bounds, then click **Update chromatogram(s)**.
-The example uses m/z 288.1929–288.1987. Zoom in around 4 min to compare the two peaks.
+Zoom in on a peak to compare the two traces. The example shows the region around 4 min
+for m/z 288.1929–288.1987.
 
-[![Extracted ion chromatograms for M1 and PA14 above the enabled Show XIC option, m/z bounds, and Update chromatogram(s) button](raw-data-chromatogram.PNG)](raw-data-chromatogram.PNG)
+[![Two overlaid extracted ion chromatograms above the enabled Show XIC option, m/z bounds, and Update chromatogram(s) button](raw-data-chromatogram.PNG)](raw-data-chromatogram.PNG)
 
 Click **Setup** to choose a plot type. **Base peak intensity** shows the strongest signal in
 each scan. **Total ion current** sums the signals. Use **Chromatogram scan selection** to

@@ -71,9 +71,9 @@ in the lower plots.
 
 [![GC-EI settings at left and a compound group, pseudo spectrum, and chromatographic profiles at right](spectral-deconvolution-preview.png)](spectral-deconvolution-preview.png)
 
-*Earlier example from `160718cOEsa08_1.cdf`. The settings at left produced 54 groups. The
-selected group at 11.22 min is shown in the overview, its pseudo spectrum and the overlay of its
-chromatographic profiles.*
+*In this earlier version of mzmine, the settings on the left produced 54 groups. The group
+selected at 11.22 min appears in the overview, with its pseudo spectrum and overlaid
+chromatographic profiles below.*
 
 ---
 

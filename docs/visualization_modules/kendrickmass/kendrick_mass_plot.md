@@ -86,8 +86,8 @@ with \(\{ \}\) being the fractional part function defined as \(x=x-floor(x)\)
 
 ## **Parameters**
 
-The **Suggested repeating units** panel uses the selected feature list. The example uses
-chromatograms from the public workshop sample **QC_01**. The repeating-unit fields are disabled
+The **Suggested repeating units** panel lists candidates for the selected feature list.
+In this example, the suggestions are CH₂, H₂, and C₂H₄O. The repeating-unit fields are disabled
 for axes, colors, and sizes that use the measured values directly. Select a Kendrick data type
 to enable its repeating-unit field.
 

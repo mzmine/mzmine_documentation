@@ -79,9 +79,8 @@ batches by discarding the input list after smoothing.
 
 [![Smoothing settings and retention time preview showing the original trace and smoothed profile](smoothingdialog.png)](smoothingdialog.png)
 
-*mzmine 4.11.15 preview of the workshop sample `171103_PMA_TK_QC_01.mzML`. For the feature
-at m/z 571.3528 and 3.77 min, the magenta line shows the original trace and the blue fill shows the
-profile after Savitzky–Golay smoothing with a five-scan retention time window.*
+*The magenta line shows the original chromatogram. The blue fill shows the result of
+Savitzky–Golay smoothing with a five-scan window.*
 
 ### Mobility dimension
 
