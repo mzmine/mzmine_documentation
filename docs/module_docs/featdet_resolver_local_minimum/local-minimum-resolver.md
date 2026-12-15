@@ -116,14 +116,15 @@ Minimum number of data points a resolved peak needs to have to be considered val
 
 #### **Show preview**
 
-Enable **Show preview** to compare how the selected settings resolve two EICs. Choose the **Feature
-list** and a **Feature** for each chart. Start with a well-defined EIC, then check a noisy EIC.
-The feature selector in the noisy-EIC panel shows the height-to-area ratio.
+Enable **Show preview** to compare how the selected settings resolve two EICs. Choose a **Feature
+list** below the lower chart, then select a **Feature** for each chart. Start with a well-defined
+EIC in the lower chart, then check a noisy EIC in the upper chart. The feature selector for the
+noisy EIC shows the height-to-area ratio.
 
 [![Full resolver preview with settings at left and noisy and cleaner chromatograms at right](local-minimum-resolver-preview.png)](local-minimum-resolver-preview.png)
 
-*In this earlier version of mzmine, the settings on the left apply to both previews. The black
-traces show the input EICs at m/z 124.0869 (top) and 276.1232 (bottom). The colored areas show
-where the resolver assigned features.*
+*The settings on the left apply to both previews. The magenta lines show the input EICs at
+m/z 394.1980 (top) and 571.3528 (bottom). The colored areas show where the resolver assigned
+features. The lower chart is zoomed in on the main peak.*
 
 {{ git_page_authors }}

@@ -4,11 +4,20 @@ Select an ion mobility file under **MS data files**, then choose **Visualization
 Ion mobility raw data overview**. You can also right-click the file and choose
 **Show ion mobility raw data overview**.
 
-The numbered example shows a Bruker timsTOF run in an earlier version of mzmine.
-The six linked plots share the selected frame, mobility scan, and m/z value.
-The cursor lines mark the current selection. The display controls are at the bottom right.
+The six plots share the selected frame, mobility scan, and m/z value. Click a signal in the
+**Frame heatmap** [5] to see its mobility spectrum [3] and follow it over time in the
+**Ion trace chart** [6]. The dashed lines mark the selection.
 
-[![Numbered ion mobility plots and display controls for a Bruker timsTOF run](im-data-overview.png)](im-data-overview.png)
+[![Six linked ion mobility plots with m/z 614.3509 selected, overlaid EICs and mobilograms, and numbered panels and display controls](im-data-overview.png)](im-data-overview.png)
+
+The two m/z ranges in **EIC/Mobilogram ranges** [7] have similar retention times in the
+chromatogram [2]. The mobilogram [4] separates them. The orange trace peaks near 1.18
+and the blue trace near 1.27 V·s/cm².
+
+*Data from [Pauline Hans’s mzML conversion](https://doi.org/10.5281/zenodo.22671213) of the
+[AlphaTims example](https://doi.org/10.1016/j.mcpro.2021.100149) by Willems and colleagues.
+For this view, we selected 13 MS1 frames and split the combined spectra into scans by their
+recorded mobility values.*
 
 ## Missing summed frame spectra after mzML import
 

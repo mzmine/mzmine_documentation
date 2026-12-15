@@ -20,9 +20,12 @@ reduction.
 where \(KM\) is Kendrick mass, \(KMD\) - Kendrick mass defect, \(R\) - exact mass of selected base
 unit.
 
-In this earlier polymer example, color shows retention time and bubble size shows intensity.
+This plot of NIST plasma reference material shows the Kendrick mass defect for CH₂ on the
+vertical axis and m/z on the horizontal axis. Color shows retention time and bubble size
+shows intensity. Use **Highlight
+annotated** to mark the features that have annotations.
 
-[![Kendrick plot of polymer series with color and intensity legends and charge and divisor controls](Kendrick_Polymer_Plot.png)](Kendrick_Polymer_Plot.png)
+[![Kendrick mass defect plot of the NIST plasma reference material, with axis controls and color and size legends](kendrick-current.png)](kendrick-current.png)
 
 If you use this module for your analysis or visualization, please cite:
 
@@ -50,6 +53,11 @@ where \(Z\) is charge.
 !!! quote " "
 
     Fouquet, Thierry NJ, et al. "On the Kendrick Mass Defect Plots of Multiply Charged Polymer Ions: Splits, Misalignments, and How to Correct Them." Journal of The American Society for Mass Spectrometry 29.8 (2018): 1611-1626.
+
+In this earlier polymer example, the **Charge** and **Divisor** controls on the right
+set the values used to calculate the Kendrick mass defect.
+
+[![Kendrick plot of polymer series with color and intensity legends and charge and divisor controls](Kendrick_Polymer_Plot.png)](Kendrick_Polymer_Plot.png)
 
 ### **Resolution enhanced Kendrick mass defect plots**
 
@@ -143,27 +151,31 @@ if Kendrick, Kendrick Mass Defect, or Remainder of Kendrick Mass is selected.
 
 ## Region of interest ROI extraction
 
-The Kendrick/4D plot can be used to extract regions of interest from a plot. E.g., you can use this
-to extract polymers, PFAS, Lipids and more depending on their localization in a m/z vs. RT plot or
-in a Kendrick plot.
+Draw a region of interest (ROI) to extract a group of features from a Kendrick or m/z versus
+retention time plot. The example below uses the plasma sample shown above.
 
-The following screenshots show the region controls in an earlier version of mzmine.
+1. Expand **Regions of interest (ROI) selection** below the plot.
 
-1. Find the **Region** panel below the Kendrick plot. ![Region controls](region.png)
-2. Start drawing by pressing the "Start" button.
-3. Draw your region of interest in the plot. Unfinished ROIs will be filled in
-   gray. ![region_unfinished.png](region_unfinished.png)
-4. Finish drawing the region by pressing the "Finish" button. The finished region will just be
-   outlined. ![region_finished.png](region_finished.png)
-5. Click the "Extract to feature list" button to create a new feature list of features in this
-   region.
+    [![ROI toolbar with Start enabled and Finish and Extract disabled](region.png)](region.png)
 
-!!! Note: The chart supports multiple regions. Region drawing can be canceled, regions can be
-removed or loaded and saved using the respective buttons.
+2. Select **Start** and click the vertices around the points of interest. mzmine fills the region in
+   gray while you draw.
 
-!!! Batch mode: To use the ROI extraction in the batch mode, set up the desired ROI using the 4D
-chart and save the region or extract it. You can either save the whole batch from the feature list
-summary or load the regions into the 'Region extraction' module.
+    [![Kendrick plot with a gray region in progress and the Finish button enabled](region_unfinished.png)](region_unfinished.png)
+
+3. Select **Finish** to close the region. The outline remains visible and **Extract to feature
+   list** becomes available.
+
+    [![Kendrick plot with a completed outline and the Extract to feature list button enabled](region_finished.png)](region_finished.png)
+
+4. Select **Extract to feature list** to create a list containing the features in the region.
+
+You can draw several regions, cancel a drawing, or remove a region.
+
+!!! tip "Reuse regions in batch mode"
+
+    Save the regions and load them in the **Region extraction** module. If you have already
+    extracted a feature list, you can also save the batch from its feature list summary.
 
 ## **Automatic Repeating Unit Suggestion**
 

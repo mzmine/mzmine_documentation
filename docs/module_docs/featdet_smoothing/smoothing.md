@@ -92,8 +92,8 @@ depends on the number of spectra acquired in the observed mobility range. A widt
 
 [![Smoothing settings and mobility preview showing the original mobilogram and smoothed profile](mobilitysmoothing.png)](mobilitysmoothing.png)
 
-*Earlier mobility example at m/z 272.1276. The callouts connect the 11-point window [1] with
-the **Mobility** preview dimension [2]. The original mobilogram is black and the smoothed profile
-is filled in blue.*
+*The black line shows the original mobilogram at m/z 566.8875. The blue fill shows the result
+of Savitzky–Golay smoothing with an 11-scan window [1] and the preview dimension set to
+**Mobility** [2].*
 
 {{ git_page_authors }}

@@ -7,13 +7,15 @@
 Select an aligned feature list to compare feature areas between two raw data files. Select one
 sample in **Axis X** and a second sample in **Axis Y**. Each point compares the area of one feature
 row across the two files. Change **Fold (x)** to set the fold-change guides around the equality
-line. Use **Search** to find features by name, m/z, or retention time.
+line. The summary above the plot reports the number of displayed features and the percentage
+within the fold-change guides. Use **Search** to find features by name, m/z, or retention time.
 
-The historical example below shows feature areas on logarithmic axes, with guides for equal,
-two-fold higher, and two-fold lower areas. The summary above the scatter plot reports how many
-features were found in both samples, within the fold margin, or in one sample only.
+In this example, 43% of the 4,940 displayed points fall between the two-fold guides.
+The vertical and horizontal bands near the axes are features without a positive area in
+one of the two runs. To show them on a logarithmic scale, mzmine substitutes half the
+smallest positive area for the missing or zero value.
 
-[![Historical scatter plot, with the feature counts, area comparison, and axis, fold-change, and search controls](scatter_plot.png)](scatter_plot.png)
+[![Scatter plot with feature areas from two runs, fold-change guides, and search and axis controls](feature-scatter-current.png)](feature-scatter-current.png)
 
 ## Correlated features $\Delta$m/z histogram
 
@@ -35,6 +37,12 @@ with **Keep extended stats** enabled.
 Open **Gaussian fit** below the histogram to fit a distribution over a selected m/z difference
 range.
 
+In this NIST plasma reference material example, the left panel shows absolute m/z differences.
+The right panel shows signed differences between ion m/z and the neutral masses inferred from
+ion identities.
+
+[![Correlated features delta m/z histograms for ion-pair differences and differences relative to neutral mass](correlation-delta-current.png)](correlation-delta-current.png)
+
 ## Correlation coefficient histogram
 
 :material-menu-open: **Visualization → Feature list → Correlation coefficient histogram (grouped feature shapes)**
@@ -44,7 +52,11 @@ values. mzmine shows separate histograms for pairs in the same ion identity netw
 correlated pairs. The **m/z bin width** field in the setup controls the starting bin width for the
 Pearson correlation values.
 
-![Historical example of a Pearson correlation histogram for pairs without a shared ion identity network](cor-coef-hist.png)
+In the same example, the left panel contains 11,560 shape correlations for pairs outside a
+shared ion identity network. The right panel shows 249 correlations within a shared network.
+Both distributions concentrate near a Pearson r of 1.
+
+[![Pearson correlation histograms for other correlated pairs and pairs in a shared ion identity network](correlation-pearson-current.png)](correlation-pearson-current.png)
 
 ## Feature intensity plot
 
@@ -59,10 +71,11 @@ Compare selected features across individual raw data files.
 
 ![Feature intensity plot setup with feature list, raw data files, axis settings, and peak selection](feature-intensity-setup.png)
 
-The historical example below compares the peak areas of three features across three raw data
-files.
+The example follows three features detected in all three runs. Each feature reaches its
+largest area in a different run. Use the legend to match each line to a row ID, m/z, and
+retention time.
 
-![Historical peak area comparison of three feature rows across three raw data files](historical-feature-areas-by-file.png)
+[![Peak areas of three features, each with a maximum in a different run](feature-intensity-current.png)](feature-intensity-current.png)
 
 For comparisons by sample metadata group in current mzmine, choose a metadata column in the
 height or area box plots in the [feature table](../../module_docs/lc-ms_featdet/featdet_results/featdet_results.md).

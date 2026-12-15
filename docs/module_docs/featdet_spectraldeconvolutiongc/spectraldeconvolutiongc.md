@@ -64,16 +64,16 @@ compounds with similar but shifted elution profiles.
 ## Preview
 
 Enable **Show preview**, select a feature list and click **Update preview** to inspect the results.
-The upper plot colors features by compound group. **Compound RT range** marks the RT range of the
-representative feature, and **RT tolerance range** marks the tolerance used to form the group.
-Use the group selector to inspect the group's pseudo spectrum and overlaid chromatographic profiles
-in the lower plots.
+The upper plot colors features by compound group. Enable **Show RT widths** to show the retention
+time span of each feature. **Compound RT range** marks the RT range of the representative feature,
+and **RT tolerance range** marks the tolerance used to form the group. Use the group selector to
+inspect the group's pseudo spectrum and overlaid chromatographic profiles in the lower plots.
 
-[![GC-EI settings at left and a compound group, pseudo spectrum, and chromatographic profiles at right](spectral-deconvolution-preview.png)](spectral-deconvolution-preview.png)
+[![GC-EI spectral deconvolution settings, with the compound overview, pseudo spectrum, and chromatographic profiles visible for the selected group at 22.31 min.](spectral-deconvolution-preview.png)](spectral-deconvolution-preview.png)
 
-*In this earlier version of mzmine, the settings on the left produced 54 groups. The group
-selected at 11.22 min appears in the overview, with its pseudo spectrum and overlaid
-chromatographic profiles below.*
+*With the settings shown, mzmine found eight compound groups. The group selected at 22.31 min
+has a base peak at m/z 129.0728 in its pseudo spectrum. The bottom plot overlays the chromatographic
+profiles of the group's signals.*
 
 ---
 

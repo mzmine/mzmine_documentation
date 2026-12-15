@@ -11,16 +11,15 @@ feature has the selected value.
    **m/z**, **Height**, or **Area**.
 3. Open **Histogram** below the plot to adjust the **bin width**. Use **Ranges** to set axis limits.
 
-## Historical example charts
+## Example histograms
 
-These examples show the original feature distributions from an older mzmine release. The retention
-time histogram has its tallest bar near 17 minutes.
+These plots use a list of 4,242 chromatograms detected in a public workshop LC-MS run. The
+**RT** view shows the most features in the first minute and a smaller group near 8.4 minutes.
 
-![Historical retention time histogram with the tallest bar near 17 minutes](historical-retention-time-histogram.png)
+[![Retention-time histogram with the RT data type selected and bin-width settings open](feature-retention-time-current.png)](feature-retention-time-current.png)
 
-The m/z histogram spans approximately 350 to 1400 m/z, with most features in the lower part of
-that range.
+The **m/z** view plots the same list. The most populated bins are near m/z 300.
 
-![Historical feature m/z histogram with fewer features at higher m/z](historical-mz-histogram.png)
+[![Feature m/z histogram with the m/z data type selected and bin-width settings open](feature-mz-current.png)](feature-mz-current.png)
 
 {{ git_page_authors }}

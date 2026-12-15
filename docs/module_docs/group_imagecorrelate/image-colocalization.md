@@ -10,15 +10,11 @@ The [2D visualizer](../../visualization_modules/intensity_map/intensity_map_visu
 opens the selected ion image and its co-located images from the same raw data file, ordered by
 similarity to the selected feature.
 
-![Four ion images illustrating the 2D visualizer's side-by-side layout](../../visualization_modules/intensity_map/img/images_side_by_side.png)
+[![The 2D visualizer showing the reference ion and three co-located ion images in a grid, with their m/z windows marked in the pixel spectrum below.](colocated_images.png)](colocated_images.png)
 
-*Example of the side-by-side layout in the 2D visualizer.*
-
-[![Earlier co-localization result showing the reference ion image, a spectrum, and ranked matches](colocated_images.png)](colocated_images.png)
-
-*Earlier result for the reference image at m/z 265.9614 (similarity 1.000). The smaller panels
-show candidate m/z values and their scores relative to the reference. The adjacent spectrum
-labels the m/z values of correlated features.*
+*The reference image at m/z 297.153 is at upper left. The matches appear in descending Pearson
+similarity. In reading order they are m/z 339.200 (0.821), 325.184 (0.820), and 311.169
+(0.796). Each image uses its own intensity scale. The spectrum from pixel (77, 7) marks the four m/z windows.*
 
 ## Parameters
 
