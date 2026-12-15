@@ -14,7 +14,7 @@ only select the correct MS2 files, e.g., with a more specific name pattern.
 
 ## **Parameters**
 
-![MS2 scan pairing dialog](assign_maldi_ms2s.png)
+![Example MALDI MS2 pairing settings with mobility range locking and minimum merged intensity enabled](assign_maldi_ms2s.png)
 
 #### Feature lists
 

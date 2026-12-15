@@ -30,7 +30,10 @@ setup.
 
 ## mzwizard parameter tabs
 
-![mzwizard](img/wizard.png)
+The numbered callouts match the sections below. The preview at [8](#8-create-batch) shows the
+batch queue generated from the UHPLC, TIMS, QTOF, and DDA presets in this example.
+
+[![Processing wizard with numbered callouts for Data, UHPLC, TIMS, QTOF, Filters, Annotation, DDA, and Create batch. The generated batch queue is shown in an inset.](img/wizard.png)](img/wizard.png)
 
 ## [1] Data import
 
@@ -391,9 +394,11 @@ export.
 
 ## [8] Create Batch
 
-Select on the "Create batch" button to open a batch queue. Each step in the batch queue can be modified via double click. Find more information how to modify a [batch queue](workflows/batch_processing/batch-processing.md).
-Click on "OK" to start the processing.
-![Processing wizard](img/wizard_batch.png)
+Select **Create batch** to open the generated queue. Double-click a step or select it and click
+**Setup** to edit its parameters. Select **OK** to run the batch. See
+[Batch mode processing](workflows/batch_processing/batch-processing.md) for the other queue controls.
+
+[![Full Batch mode dialog for the UHPLC–TIMS–QTOF DDA example, with available modules, the 22-step queue, and the Setup and OK buttons.](img/wizard_batch.png)](img/wizard_batch.png)
 
 ## Optimizing the wizard workflow
 

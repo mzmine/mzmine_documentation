@@ -5,40 +5,42 @@ you work and returns once you close mzmine or leave it unused for a longer time.
 
 ## Sign up / Registration
 
-Users can sign in to an existing account or sign up (register) a new free account within seconds.
-Open mzmine and navigate to **Users → Manage users**, alternatively click on the user icon on the
-mzmine landing page. If you have a user account, sign in. Otherwise, click on **register**.
-If you experience any issues with the built-in webview, click the external browser button and sign
-up online. Or go directly to the mzio
-[user management website](https://auth.mzio.io/realms/mzio/account/).
+Choose **Users → Sign in / Sign up** or click the user icon on the mzmine landing page.
+Sign in with an existing mzio account or select **Register** to create a free account.
 
-![users_menu.png](img/users_menu.png)
+![Sign in / Sign up highlighted in the Users menu](img/users_menu.png){ width="230" }
 
-![users_signin.png](img/users_signin.png)
+[![Sign-in form with the Register link and three numbered toolbar buttons](img/users_signin.png){ width="480" }](img/users_signin.png)
 
-Fill in the registration form and provide all details including:
+Use the numbered toolbar buttons to manage sign-in.
+
+1. **Reload page** refreshes the form after you verify your email.
+2. **Open in external browser** opens the page in your browser if the built-in view fails.
+3. **Manage user details online** opens the [mzio account console](https://auth.mzio.io/realms/mzio/account/).
+
+When you register, complete the required fields and review the agreement.
 
 - **Username**: Fixed identifier that cannot be changed
 - **Define your use case**: The intended use of this user profile, either **commercial use** or
   **non-profit academic use**
 - **Email**: Either an academic or company email address. It is required to use an academic email
   address to gain a non-profit academic license.
-- **Read and accept the [Terms and Conditions](https://mzio.io/general-terms-and-conditions/)**
+- Review the **Data Processing Agreement** and select **I accept** to continue.
 
-![users_register.png](img/users_register.png)
+![Registration form showing the use case, affiliation, and Data Processing Agreement fields](img/users_register.png){ width="370" }
 
-After clicking the register button, a verification email is sent to the provided address. This can
-take a few minutes.
+After you select **Register**, the verification email may take a few minutes to arrive.
 
-![users_email.png](img/users_email.png)
+1. Open the verification email and follow the link.
+2. In your browser, select **Click here to proceed** if prompted to confirm the address.
+3. Return to mzmine. The verification page refreshes every 30 seconds. To refresh it immediately,
+   select **Reload page** (1).
 
-1. Please open the email
-2. Click the verification link that redirects to the user portal
-3. Verify the email by **Click here to proceed** to verify your email
-4. Return to mzmine and refresh the page (automatically done every 30 seconds)
-5. Check your license status in mzmine. Every user will receive a 30-day trial license or a
-   non-profit academic license. Please reach out if your academic institution still needs our
-   automatic validation.
+[![Example verification sequence with the email link and browser confirmation marked by arrows](img/users_email.png)](img/users_email.png)
+
+Check your license status in mzmine. You should see a 30-day trial or a non-profit academic
+license. If your academic institution still needs validation,
+[contact support](mailto:info@mzio.io).
 
 ![users_users.png](img/users_users.png)
 

@@ -185,7 +185,9 @@ $$score_{MS/MS}=\frac{n_{found}}{n_{total}}$$
 
 where $n_{found}$ is the number of ions for which the neutral loss could be interpreted, and $n_{total}$ is the total number of considered fragment ions.
 
-![MSMS filter parameters](msms-filter.png)
+The example applies an 80% score threshold to the 20 most abundant signals.
+
+[![MS/MS filter with an example score threshold of 80% and the top 20 signals selected](msms-filter.png)](msms-filter.png)
 
 ##### **Available parameters**
 

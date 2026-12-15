@@ -1,34 +1,27 @@
 # Main window overview
 
-The mzmine main window is made up of mainly four important building blocks.
-
-![mzmine main window overview](Main_window_overview.png)
+[![mzmine main window with the project tabs (1), main content pane (2), main menu (3), and task and memory indicators (4)](Main_window_overview.png)](Main_window_overview.png)
 
 ## MS data files and feature lists tab
 
-[1]: The (raw) ms data, Feature list, and Libraries tabs. Here you can find your imported raw data files, 
-processed feature lists, and imported spectral libraries.
-!!! tip
-
-    You can also import files by dragging & dropping them to the ms data tab.
+**1.** The **MS data files**, **Feature lists**, and **Libraries** tabs on the left hold the data in
+your project. Drag raw files onto **MS data files** to import them.
 
 ## Main content pane
 
-[2]: Landing page and main content pane. Visualisations such as a raw data overview or a feature list can be
-viewed here. This pane can also contain multiple tabs. Every tab can also be opened in a new
-separate window by right-clicking on the header.
-!!! tip
-
-    The landing page has many short cuts to helpful tools e.g. the mzwizard.
+**2.** The **Welcome to mzmine** tab has shortcuts to the Quick Start guide and the
+[processing wizard](wizard.md). When you open a raw data overview or feature table, it appears in
+this pane as a tab. Right-click a tab header to open it in a separate window.
 
 ## Main menu
 
-[3]: The main menu. Here you can find methods to import and process your data files and feature
-lists and visualise the results. Projects can be saved and preferences can be set. Furthermore, the user management as well as the documentation can be accessed.
+**3.** Use the menus along the top to import and process data, open visualizations, and manage
+projects, preferences, and user accounts.
 
 ## Task overview
 
-[4]: The progress of the current tasks and batch are displayed and the latest logged activity is displayed. A detailed task overview can be found in the task tab in the main content pane.
+**4.** The status bar along the bottom shows the latest activity, task count, and memory use.
+Open the **Tasks** tab for details of running tasks and batch progress.
 
 ## Page Contributors
 

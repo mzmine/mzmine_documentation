@@ -2,11 +2,13 @@
 
 ## **Description**
 
-:material-menu-open: **Feature detection → LC-IMS-MS → Ion mobility trace builder**.
+In the Academic workspace, open **Project → Batch mode**. Add **Ion mobility trace builder**
+from **Feature detection → Chromatogram detection** in the module list. Select the step in
+the batch queue and click **Setup**.
 
 The **Ion mobility trace builder** will build [ion mobility traces](../../../terminology/ion-mobility-terminology.md#ion-mobility-trace) from the raw data. Alternatively, the **Recursive IMS builder** can be used, which requires less RAM but takes longer.
 
-![imstracebuilder-dialog](imstracebuilderdialog.png)
+[![Batch module list and queue with the Ion mobility trace builder settings open](imstracebuilderdialog.png)](imstracebuilderdialog.png)
 
 ## **Parameters**
 
@@ -27,7 +29,7 @@ window may need to be set higher that for classic LC-MS feature detection (e.g. 
 scans compared to LC-MS scans. Note that the overall accuracy is achieved via LC-IMS-MS is the same
 due to the higher number of scans.
 
-##### Minimum consecutive retention time data points
+##### Minimum consecutive scans (RT)
 
 This parameter specifies the number of consecutive detections of the same m/z value in a
 chromatographic peak (rt dimension only). This means that a single m/z has to be detected in, e.g, 5
