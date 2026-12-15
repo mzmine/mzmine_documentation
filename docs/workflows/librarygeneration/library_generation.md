@@ -119,9 +119,10 @@ configure your metadata sheet.
   such as `_A20_`.
 - Under **Columns**, enable the columns you want to import. Select **Neutral mass** if the file
   provides the mass for calculating precursors, or **Precursor m/z** to import the measured values.
-  To change a column name, double-click it, edit it, and press **Enter**.
+  To map a header from your file, double-click the name, edit it, and press **Enter**. In the example
+  below, `monoisotopic_mass` maps to **Neutral mass** and `compound_name` maps to **Compound**.
 
-[![Processing wizard with the Annotation tab open and Local compound database search expanded to show precursor m/z options, the filename column, specific adducts, and column mappings](processing_wizard_library_annotation.png)](processing_wizard_library_annotation.png)
+[![Library generation workflow with Local compound database search expanded, showing precursor settings, the unique_sample_id filename column, and the selected mass, structure, and compound name mappings.](processing_wizard_library_annotation.png)](processing_wizard_library_annotation.png)
 
 Go to **Library generation** tab:
 - You can add specific information to your library, e.g., what was the library, which instrument, who

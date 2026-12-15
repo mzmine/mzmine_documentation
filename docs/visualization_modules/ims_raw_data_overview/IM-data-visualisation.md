@@ -4,7 +4,7 @@ Select an ion mobility file under **MS data files**, then choose **Visualization
 Ion mobility raw data overview**. You can also right-click the file and choose
 **Show ion mobility raw data overview**.
 
-The numbered example uses LC-IMS-MS data acquired on a Bruker timsTOF instrument.
+The numbered example shows a Bruker timsTOF run in an earlier version of mzmine.
 The six linked plots share the selected frame, mobility scan, and m/z value.
 The cursor lines mark the current selection. The display controls are at the bottom right.
 
@@ -14,10 +14,11 @@ The cursor lines mark the current selection. The display controls are at the bot
 
 An IMS mzML file can contain individual mobility scans without summed frame spectra.
 The mzmine 4.11 example below shows a populated **Mobility scan** after mass detection while
-the **Summed frame spectrum** and **BPC** panels still lack signal. The status check for the
-selected frame is orange. [Test dataset used in the example](https://raw.githubusercontent.com/mzmine/mzmine/852a7a570d5d39d30102322185b6fda1480d7f75/mzmine-community/src/test/resources/rawdatafiles/additional/lc-tims-ms-pasef-a_2frames.mzML)
+the **Summed frame spectrum** and **BPC** panels still lack signal. The status indicators above
+the mobilogram show detected masses in the mobility scans and missing masses in the selected
+frame. [Test dataset used in the example](https://raw.githubusercontent.com/mzmine/mzmine/852a7a570d5d39d30102322185b6fda1480d7f75/mzmine-community/src/test/resources/rawdatafiles/additional/lc-tims-ms-pasef-a_2frames.mzML)
 
-[![Masses detected in mobility scans with blank summed-frame and base peak plots before mobility scan merging](im-data-before-scan-merging.png)](im-data-before-scan-merging.png)
+[![Full IMS overview before scan merging, with status checks, a populated mobility spectrum and mobilogram, blank summed-frame plots, and display controls](im-data-before-scan-merging.png)](im-data-before-scan-merging.png)
 
 Run [mass detection](../../module_docs/featdet_mass_detection/mass-detection.md) for all mobility
 scans first, then run

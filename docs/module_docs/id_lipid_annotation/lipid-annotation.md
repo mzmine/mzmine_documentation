@@ -4,7 +4,7 @@
 
 :material-menu-open: Feature list methods → Annotation → Search spectra → Lipid annotation
 
-This module uses lipid-class-specific and ion-specific fragmentation rules to annotate lipids in feature lists. Candidate lipids are rank lipid annotations by an overall quality score. This score combines MS1 mass accuracy, optional MS/MS explained intensity, adduct agreement, isotope pattern similarity, interference by competing annotations, and analysis-type-specific retention-time behavior.
+This module uses lipid-class-specific and ion-specific fragmentation rules to annotate lipids in feature lists. mzmine ranks candidate lipid annotations by an overall quality score. This score combines MS1 mass accuracy, optional MS/MS explained intensity, adduct agreement, isotope pattern similarity, interference by competing annotations, and analysis-type-specific retention-time behavior.
 
 This rule-based workflow follows Lipidomics Standards Initiative guidelines and uses current shorthand notation to avoid over-annotation. Species-level and molecular-species-level annotations are currently supported.
 
@@ -13,6 +13,14 @@ This rule-based workflow follows Lipidomics Standards Initiative guidelines and 
 !!! tip
 
     Lipid annotations are added directly to the feature list and sorted by their overall quality score. To inspect the matched fragments for one feature, right-click its row and choose **Show → Matched lipid signals**.
+
+The feature-table menu and spectrum below are from an earlier version of mzmine. In the spectrum,
+green peaks mark the matched signals. Each label identifies the assigned fragment, its m/z,
+and its mass error. The blue header reports the number of matched signals and the score.
+
+[![Feature-table row menu with Show → Matched lipid signals highlighted](contextmenu-matched-signals.png)](contextmenu-matched-signals.png)
+
+[![Earlier mzmine view showing two labeled acyl-chain fragments, mass errors, the score, and lipid information for TG 16:0_18:0_18:0](matched-lipid-signals.png)](matched-lipid-signals.png)
 
 The [Lipid annotation QC dashboard](../../visualization_modules/lipid_annotation_qc_dashboard/lipid_annotation_qc_dashboard.md#matched-lipid-signals)
 also shows the matched fragments alongside the evidence used to score the selected annotation.

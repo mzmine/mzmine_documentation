@@ -2,7 +2,7 @@
 
 ## **Description**
 
-:material-menu-open: **Visualization → 4D feature plot (Kendrick)**
+:material-menu-open: **Visualization → Feature list → 4D feature plot (Kendrick)**
 
 In 1963 Kendrick published his idea of a mass scale, the so-called Kendrick mass scale, which is
 based on defining the mass of CH2 as 14.0000 u.
@@ -20,7 +20,9 @@ reduction.
 where \(KM\) is Kendrick mass, \(KMD\) - Kendrick mass defect, \(R\) - exact mass of selected base
 unit.
 
-![Kendrick example](Kendrick_Polymer_Plot.png)
+In this earlier polymer example, color shows retention time and bubble size shows intensity.
+
+[![Kendrick plot of polymer series with color and intensity legends and charge and divisor controls](Kendrick_Polymer_Plot.png)](Kendrick_Polymer_Plot.png)
 
 If you use this module for your analysis or visualization, please cite:
 
@@ -84,7 +86,12 @@ with \(\{ \}\) being the fractional part function defined as \(x=x-floor(x)\)
 
 ## **Parameters**
 
-![Kendrick mass plot setup with axis, repeating unit, color scale, and bubble size settings](kendrick_mass_plot_parameters.png)
+The **Suggested repeating units** panel uses the selected feature list. The example uses
+chromatograms from the public workshop sample **QC_01**. The repeating-unit fields are disabled
+for axes, colors, and sizes that use the measured values directly. Select a Kendrick data type
+to enable its repeating-unit field.
+
+[![Kendrick setup with a selected feature list, disabled repeating-unit fields for measured values, and three suggested formulas](kendrick_mass_plot_parameters.png)](kendrick_mass_plot_parameters.png)
 
 #### **Feature List**
 
@@ -140,7 +147,9 @@ The Kendrick/4D plot can be used to extract regions of interest from a plot. E.g
 to extract polymers, PFAS, Lipids and more depending on their localization in a m/z vs. RT plot or
 in a Kendrick plot.
 
-1. Find the "Region" panel below the kendrick plot ![region.png](region.png)
+The following screenshots show the region controls in an earlier version of mzmine.
+
+1. Find the **Region** panel below the Kendrick plot. ![Region controls](region.png)
 2. Start drawing by pressing the "Start" button.
 3. Draw your region of interest in the plot. Unfinished ROIs will be filled in
    gray. ![region_unfinished.png](region_unfinished.png)

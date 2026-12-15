@@ -14,6 +14,12 @@ similarity to the selected feature.
 
 *Example of the side-by-side layout in the 2D visualizer.*
 
+[![Earlier co-localization result showing the reference ion image, a spectrum, and ranked matches](colocated_images.png)](colocated_images.png)
+
+*Earlier result for the reference image at m/z 265.9614 (similarity 1.000). The smaller panels
+show candidate m/z values and their scores relative to the reference. The adjacent spectrum
+labels the m/z values of correlated features.*
+
 ## Parameters
 
 ![Image co-localization settings with percentile filters and Pearson similarity](dialog.png)

@@ -12,7 +12,10 @@ focus on the values of interest you can highlight specific data points and sort 
 This tool can be very useful to get an overview of large amounts of MS/MS data by tuning parameters
 and filters.
 
-![MS/MS scatter plot of precursor m/z against retention time, colored by precursor intensity](img/msms_plot.png)
+The example plots product m/z against retention time. The tooltip for a fragment at 6.15 min
+lists its scan number, precursor and product m/z, neutral loss, charge, and intensities.
+
+[![MS/MS scatter plot colored by precursor intensity, with the selected fragment's tooltip open](img/msms_plot.png)](img/msms_plot.png)
 
 ## **Parameters**
 
@@ -93,16 +96,18 @@ fragmentation filtering: <!-- markdown-link-check-disable-next-line -->
 - Drag from left to right over the plot to zoom in and from right to left to reset the zoom.
 - Use the menus beneath the plot to change the axes.
 - Hover over a point for details and double-click to open its spectrum.
-- Select ![Highlight points](img/highlight_points_btn.png) to highlight values in up to two ranges. Green marks points that satisfy both ranges.
+- Select ![Highlight points](img/highlight_points_btn.png) to set up to two ranges, then choose
+  **Apply**. The first range is red and the second is purple. Green marks points in both ranges.
+  In the example, the retention time is 2.50–5.50 min and the neutral loss is 150–250 Da.
 
-    ![MS/MS scatter plot with retention time and precursor m/z ranges highlighted and their overlap in green](img/msms_plot_highlight.png)
+    [![Highlight dialog and scatter plot with red, purple, and green points](img/msms_plot_highlight.png)](img/msms_plot_highlight.png)
 
 - Select ![Sort with intense points in front](img/sort_z_asc_btn.png) to bring intense points to the front.
 
-    ![MS/MS scatter plot with intense points drawn in front of pale points](img/msms_plot_sortz_asc.png)
+    [![The example zoomed into 3.2–6.0 min, with dark, intense points drawn in front](img/msms_plot_sortz_asc.png)](img/msms_plot_sortz_asc.png)
 
 - Select ![Sort with pale points in front](img/sort_z_desc_btn.png) to bring pale points to the front.
 
-    ![MS/MS scatter plot with pale points drawn in front of intense points](img/msms_plot_sortz_desc.png)
+    [![The same ranges with pale points drawn in front, obscuring some of the intense points](img/msms_plot_sortz_desc.png)](img/msms_plot_sortz_desc.png)
 
 {{ git_page_authors }}

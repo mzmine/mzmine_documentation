@@ -12,7 +12,9 @@ The diagram cross-plots the hydrogen:carbon (hydrogen index) as a function of th
 
     Since element ratios are plotted only annotated features are considered. 
 
-![vankrevelenexample](van_krevelen_example.png)
+In this earlier example, color shows retention time and bubble size shows intensity.
+
+[![Van Krevelen diagram with O/C on the horizontal axis and H/C on the vertical axis](van_krevelen_example.png)](van_krevelen_example.png)
 
 ### Parameters
 ![Van Krevelen diagram setup with feature list, color scale, and bubble size settings](vankrevelenparameters.png)

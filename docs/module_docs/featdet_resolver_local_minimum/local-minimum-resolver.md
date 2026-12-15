@@ -39,7 +39,7 @@ However, [_mobilograms_](../../terminology/ion-mobility-terminology.md#mobilogra
 
 ## **Parameters**
 
-![Local minimum feature resolver settings in mzmine 4.11.15](local-minimum-resolver.png)
+[![Local minimum feature resolver settings in mzmine 4.11.15](local-minimum-resolver.png)](local-minimum-resolver.png)
 
 #### **Suffix**
 
@@ -120,9 +120,10 @@ Enable **Show preview** to compare how the selected settings resolve two EICs. C
 list** and a **Feature** for each chart. Start with a well-defined EIC, then check a noisy EIC.
 The feature selector in the noisy-EIC panel shows the height-to-area ratio.
 
-![Original resolver preview plots for a noisy EIC above and a cleaner EIC below](local-minimum-resolver-preview.png)
+[![Full resolver preview with settings at left and noisy and cleaner chromatograms at right](local-minimum-resolver-preview.png)](local-minimum-resolver-preview.png)
 
-*Earlier example from the Piper01 data. The black traces are the input EICs at m/z 124.0869
-(top) and 276.1232 (bottom). Colored areas identify the regions the resolver assigned to features.*
+*Earlier Piper01 example with the settings that produced the two previews. At right, the black
+traces show the input EICs at m/z 124.0869 (top) and 276.1232 (bottom). The colored areas show
+where the resolver assigned features.*
 
 {{ git_page_authors }}

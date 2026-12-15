@@ -2,7 +2,9 @@
 
 ## **Description**
 
-:material-menu-open: **Feature list methods → Isotopes → Isotopic peaks finder.**
+:material-menu-open: **Feature list methods → Isotopes → Isotopic peaks finder**.
+
+[![Feature list methods and Isotopes menus open with Isotopic peaks finder visible](isotope-finder-menu.png)](isotope-finder-menu.png)
 
 !!! info
 

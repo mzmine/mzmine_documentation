@@ -14,14 +14,14 @@ The method offers three theoretical peak models.
 
 Enable **Show preview** to inspect a scan. Select the **Data file** and **Scan number** below the plot.
 
-![Earlier LTQ Orbitrap spectrum showing one removed peak and two remaining peaks](example-ftms.png)
+[![FTMS settings beside the preview for scan 881 with two remaining peaks and one removed peak](example-ftms.png)](example-ftms.png)
 
-*Earlier LTQ Orbitrap example from scan 12477, processed with the Lorentzian extended model and
-a mass resolution of 10,000.*
+In scan 881 of the [M1 workshop sample](../../pro/mzassist-first-analysis.md), zoom in around
+m/z 427.23. With **Mass resolution** set to 10,000 and **Lorentzian extended** selected, the
+filter removes the orange peak at m/z 427.2557. The blue peaks at m/z 427.2034 and 427.2297
+remain.
 
 ## **Parameters**
-
-![FTMS shoulder peaks filter settings with mass resolution 10,000 and Lorentzian extended selected](ftms-filter-parameters.png)
 
 #### **Mass resolution**
 

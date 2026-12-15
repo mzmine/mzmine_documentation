@@ -9,7 +9,7 @@ This ADAP-inspired module groups resolved features into pseudo spectra represent
 
 ## Parameters
 
-![GC-EI spectral deconvolution settings with retention time and shape correlation parameters](spectral_decon_gc_parameters.png)
+[![GC-EI spectral deconvolution settings with retention time and shape correlation parameters](spectral_decon_gc_parameters.png)](spectral_decon_gc_parameters.png)
 
 ### Deconvolution algorithm
 
@@ -69,9 +69,11 @@ representative feature, and **RT tolerance range** marks the tolerance used to f
 Use the group selector to inspect the group's pseudo spectrum and overlaid chromatographic profiles
 in the lower plots.
 
-![Original GC-EI preview plots for a selected compound group, its pseudo spectrum, and its chromatographic profiles](spectral-deconvolution-preview.png)
+[![GC-EI settings at left and a compound group, pseudo spectrum, and chromatographic profiles at right](spectral-deconvolution-preview.png)](spectral-deconvolution-preview.png)
 
-*Earlier example from `160718cOEsa08_1.cdf` showing a selected compound group at 11.22 min.*
+*Earlier example from `160718cOEsa08_1.cdf`. The settings at left produced 54 groups. The
+selected group at 11.22 min is shown in the overview, its pseudo spectrum and the overlay of its
+chromatographic profiles.*
 
 ---
 

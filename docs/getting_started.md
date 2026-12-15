@@ -76,7 +76,7 @@ Before starting your first project, configure a few key settings:
     - Use a fast SSD (not your system drive) with sufficient free space for best processing
       performance and visualizations.
 
-    ![General preferences filtered by “temp”, showing the Temporary file directory field](getting_started_set_parameters.png)
+    ![Temporary file directory highlighted in the expanded General preferences](getting_started_set_parameters.png)
 
 See [mzmine preferences](preferences.md) for the full list of global settings.
 

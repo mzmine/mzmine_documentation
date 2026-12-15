@@ -2,7 +2,7 @@
 
 ## **Description**
 
-:material-menu-open: **Raw data methods → Mass detection → Mass detection**
+:material-menu-open: **Raw data methods → Spectra processing → Mass detection**
 
 The mass detection module generates a [mass list](../../terminology/general-terminology.md#mass-list) (_i.e._ list of m/z values and corresponding signal intensities) for each scan, in each raw data file. During the mass detection, noise filtering is performed based on a user-defined threshold (see [Setting the noise level](#setting-the-noise-level)). Additionally, profile raw data are centroided.
 
@@ -35,7 +35,13 @@ a selected scan. Choose the **Data file** and **Scan number** below the plot. Th
 signals retained in the mass list at the current threshold. See also
 [How do I determine the noise level in my data?](#how-do-i-determine-the-noise-level-in-my-data).
 
-![Mass detection preview showing the Auto detector and retained mass signals in an MS1 scan](noise_level.png)
+[![Mass detection preview showing the Auto detector and retained mass signals in an MS1 scan](noise_level.png)](noise_level.png)
+
+To check the threshold for fragment scans, set **Scan filters** to MS2 and select an MS2 scan.
+In scan 1467 of the [M1 workshop sample](../../pro/mzassist-first-analysis.md), a noise level
+of 50,000 leaves seven signals marked in red. The smaller peaks below the threshold have no marker.
+
+[![MS2 scan 1467 with Show preview enabled and seven red markers above the noise level of 5.0E4](noise-level-ms2-example.png)](noise-level-ms2-example.png)
 
 #### **Denormalize fragment scans (traps)**
 This option denormalizes scans with MS level > 1, acquired with trap instruments, including Orbitrap or trapped ion mobility

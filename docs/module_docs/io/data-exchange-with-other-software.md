@@ -6,11 +6,13 @@
 
 ### **Description**
 
-:material-menu-open:  **Feature list methods → Export feature lists → GNPS - feature based molecular networking**.
+:material-menu-open: **Feature list methods → Export feature list → Export molecular networking files (e.g., GNPS, FBMN, IIMN, MetGem)**.
+
+[![Feature list methods and Export feature list menus open with Export molecular networking files highlighted](gnps-export-menu.png)](gnps-export-menu.png)
 
 This module connects mzmine feature finding results to the [GNPS](https://gnps.ucsd.edu/) workflows for [Feature-based Molecular Networking (FBMN)](https://ccms-ucsd.github.io/GNPSDocumentation/featurebasedmolecularnetworking/) and [Ion Identity Molecular Networking (IIMN)](https://ccms-ucsd.github.io/GNPSDocumentation/fbmn-iin).
 
-![Molecular networking export settings for an output filename, row filtering, fragmentation, and GNPS submission](gnps_export.png)
+[![Molecular networking export dialog with citation information open above the file, row filtering, fragment scan, and GNPS submission settings](gnps_export.png)](gnps_export.png)
 
 Using this module, the user can export the feature list needed for the manual submission to GNPS' feature based molecular networking (GNPS FBMN) or directly submit the job to the GNPS platform from mzmine. In both cases, two files are created:
 

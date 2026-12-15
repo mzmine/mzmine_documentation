@@ -30,7 +30,10 @@ This option is great for large datasets and for profile mode data.
 
 See also: [Advanced import](module_docs/io/data-import.md#advanced-mass-detection)
 
-![Advanced import with separate MS1 and MS2 detectors and noise levels enabled](img/advanced_import.png)
+[![Import MS data window with Advanced import expanded, showing MS1 and MS2 detectors and noise levels](img/advanced_import.png)](img/advanced_import.png)
+
+*Example of the import window with separate detector settings for MS1 and MS2. **Show** expands
+the settings in place and changes to **Hide** while they are visible.*
 
 ### Handling original feature lists
 Most processing steps in mzmine create new feature lists and have options to handle the original lists. 

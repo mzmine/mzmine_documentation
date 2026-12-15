@@ -33,8 +33,6 @@ More details on LOESS smoothing can be found in [[2](#references)].
     2.  William S. Cleveland & Susan J. Devlin (1988) Locally Weighted Regression: An Approach to Regression Analysis by Local Fitting, Journal of the American Statistical Association, 83:403, 596-610, DOI: 10.1080/01621459.1988.10478639
 ## **Parameters**
 
-![Smoothing settings with a five-scan retention time width and Original feature list set to KEEP](smoothing-parameters.png)
-
 #### **Feature lists**
 
 Feature lists that the module will take as an input.
@@ -74,15 +72,16 @@ Number of data point to smooth in mobility dimension. The points about previous 
 Smoothing chromatograms is optional.
 The necessity of smoothing in RT dimension is determined by the noisiness of chromatographic peaks. These can be influenced by the overall spray stability, instrument accumulation times, transfer efficiency and many more.
 
-Enable **Retention time width (scans)** and enter the window width. Enable **Show preview**,
-choose a **Feature list** and **Feature**, and set **Preview dimension** to **Retention time**.
+Enable **Retention time width (scans)** and set the window width [1]. Enable **Show preview**,
+choose a **Feature list** and **Feature**, and set **Preview dimension** to **Retention time** [2].
 Set **Original feature list** to **KEEP** during optimization. **REMOVE** saves memory in large
 batches by discarding the input list after smoothing.
 
-![An original chromatographic trace overlaid on its smoothed retention time profile](smoothingdialog.png)
+[![Smoothing settings and retention time preview showing the original trace and smoothed profile](smoothingdialog.png)](smoothingdialog.png)
 
-*Earlier retention time example at m/z 722.6771 using a five-point window. The black line shows
-the original trace and the blue fill shows the smoothed profile.*
+*mzmine 4.11.15 preview of the workshop sample `171103_PMA_TK_QC_01.mzML`. For the feature
+at m/z 571.3528 and 3.77 min, the magenta line shows the original trace and the blue fill shows the
+profile after Savitzky–Golay smoothing with a five-scan retention time window.*
 
 ### Mobility dimension
 
@@ -92,9 +91,10 @@ Enable **Mobility width (scans)** and set **Preview dimension** to **Mobility**.
 depends on the number of spectra acquired in the observed mobility range. A width between 5 and
 15 scans can be a starting point.
 
-![An original mobilogram overlaid on its smoothed mobility profile](mobilitysmoothing.png)
+[![Smoothing settings and mobility preview showing the original mobilogram and smoothed profile](mobilitysmoothing.png)](mobilitysmoothing.png)
 
-*Earlier mobility example at m/z 272.1276 using an 11-point window. The black line shows the
-original trace and the blue fill shows the smoothed profile.*
+*Earlier mobility example at m/z 272.1276. The callouts connect the 11-point window [1] with
+the **Mobility** preview dimension [2]. The original mobilogram is black and the smoothed profile
+is filled in blue.*
 
 {{ git_page_authors }}

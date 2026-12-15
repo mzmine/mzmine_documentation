@@ -4,11 +4,12 @@
 
 :material-menu-open: **Visualization → Raw data → TIC/XIC visualizer**
 
-There is a possibility to display chromatographic peaks outside of raw data overview. This standalone two-dimensional plot visualizes TIC/XIC data. All the chromatograms are displayed in the same plot.
+Select several files in **MS data files** to compare their chromatograms in one plot. The
+x-axis shows retention time and the y-axis shows signal intensity. To keep the plot visible
+while you work in the main window, right-click the **TIC Visualizer** tab and choose
+**Open in new window**.
 
-The x-axis corresponds to retention time and the y-axis is the intensity level of the signal.
-
-![Total ion chromatograms from two LC-MS runs overlaid in the standalone chromatogram plot](TIC_double_plot.png)
+[![Two selected workshop files in the main window and their overlaid total ion chromatograms in a separate TIC Visualizer window](TIC_double_plot.png)](TIC_double_plot.png)
 
 ### **Parameters**
 
@@ -74,9 +75,16 @@ Shows raw data as a three-dimensional relief with the intensity as height. See
 This module creates histograms from signals across the selected scans. For an m/z histogram, each
 bar shows how many signals fall in that m/z bin. Adjust the bin width to change the resolution.
 
-![Histogram of MS1 signals in a narrow m/z window, with the largest count near m/z 371.101](scan-histogram-plot.png)
+This example uses raw MS1 signals from four workshop QC files. Set **MS data selection** to
+**RAW**, enter an **m/z** range of 371.1004–371.1021, and set **Bin width** to 0.0001.
 
-![Scan histogram setup with scan filters, data selection, histogram type, and bin width](scan-histogram-setup.png)
+[![Scan histogram setup for four files, showing the MS1 filter, RAW data, m/z range, and bin width](scan-histogram-setup.png)](scan-histogram-setup.png)
+
+To fit a peak in the distribution, expand **Gaussian fit**, enter the same m/z limits, select
+**Gaussian fit**, and click **Update**. Use **Toggle legend** to show the fit summary.
+The curve follows the signal distribution near m/z 371.101.
+
+[![Scan histogram with a fitted Gaussian curve, dashed fit markers, legend, and the fit controls open](scan-histogram-plot.png)](scan-histogram-plot.png)
 
 <https://youtu.be/31hwc74vUjA>
 
