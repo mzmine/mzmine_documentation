@@ -9,6 +9,7 @@ If mzmine itself cannot open the data or run the method, resolve that problem in
 | --- | --- |
 | No mzassist menu | Confirm the selected account in [Users management](../services/users.md). The connection requires an Academic, Pro, or Pro trial account and an mzmine installation that includes mzassist. |
 | The assistant cannot find mzmine | Keep both applications on the same computer. Open **mzassist → Agent activity**, then click **Enable local connection**. Confirm that the mzassist plugin/connector is enabled in your chat app. If you previously disconnected, select **Enable local connection when mzmine starts** to restore the normal startup behavior. |
+| GitHub Copilot cannot find the mzassist tools or skills | [Open the extracted folder](mzassist-setup.md#github-copilot) in a **This computer** session. Check that `.mcp.json` is at the top level and that `.github/skills` contains the three skill folders. If your organization manages Copilot, ask whether its [MCP policy](https://docs.github.com/en/copilot/concepts/customizations/mcp) allows the local `mzmine-mcp` server. |
 | Several mzmine instances appear | Choose the instance containing the project you intend to use. |
 | The assistant still has old tools after an update | Update the included mzassist packages, restart the assistant, and start a new chat. |
 | A documented task is unavailable | Check the installed mzmine version and account access. Ask the assistant which tasks that installation supports; a failed documentation search is not an availability check. |
