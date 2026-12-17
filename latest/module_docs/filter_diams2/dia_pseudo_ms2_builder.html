@@ -3466,27 +3466,27 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#sliding-mz-window" class="md-nav__link">
+  <a href="#zt-scan-dia-deconvolution" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Sliding m/z window
+        ZT Scan DIA deconvolution
       
     </span>
   </a>
   
-    <nav class="md-nav" aria-label="Sliding m/z window">
+    <nav class="md-nav" aria-label="ZT Scan DIA deconvolution">
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#sliding-mz-window-parameters" class="md-nav__link">
+  <a href="#zt-scan-dia-deconvolution-parameters" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Sliding m/z window parameters
+        ZT Scan DIA deconvolution parameters
       
     </span>
   </a>
   
-    <nav class="md-nav" aria-label="Sliding m/z window parameters">
+    <nav class="md-nav" aria-label="ZT Scan DIA deconvolution parameters">
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
@@ -3629,10 +3629,10 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#sliding-quadrupole-data" class="md-nav__link">
+  <a href="#zt-scan-dia-data" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Sliding quadrupole data
+        ZT Scan DIA data
       
     </span>
   </a>
@@ -8192,27 +8192,27 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#sliding-mz-window" class="md-nav__link">
+  <a href="#zt-scan-dia-deconvolution" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Sliding m/z window
+        ZT Scan DIA deconvolution
       
     </span>
   </a>
   
-    <nav class="md-nav" aria-label="Sliding m/z window">
+    <nav class="md-nav" aria-label="ZT Scan DIA deconvolution">
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#sliding-mz-window-parameters" class="md-nav__link">
+  <a href="#zt-scan-dia-deconvolution-parameters" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Sliding m/z window parameters
+        ZT Scan DIA deconvolution parameters
       
     </span>
   </a>
   
-    <nav class="md-nav" aria-label="Sliding m/z window parameters">
+    <nav class="md-nav" aria-label="ZT Scan DIA deconvolution parameters">
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
@@ -8355,10 +8355,10 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#sliding-quadrupole-data" class="md-nav__link">
+  <a href="#zt-scan-dia-data" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Sliding quadrupole data
+        ZT Scan DIA data
       
     </span>
   </a>
@@ -8442,8 +8442,7 @@ combination rules.</p>
 <h4 id="algorithm">Algorithm<a class="headerlink" href="#algorithm" title="Permanent link">&para;</a></h4>
 <p>Selects how pseudo MS2 spectra are paired to features. Four options are available: <a href="#rt-correlation">RT
 correlation</a>
-(default), <a href="#no-correlation">No correlation</a>, <a href="#sliding-mz-window">Sliding m/z window</a> (sliding
-quadrupole DIA only), and <strong>Auto</strong>, which selects one of these per file.</p>
+(default), <a href="#no-correlation">No correlation</a>, <a href="#zt-scan-dia-deconvolution">ZT Scan DIA</a>, and <strong>Auto</strong>, which selects one of these per file.</p>
 <hr />
 <h3 id="rt-correlation">RT correlation<a class="headerlink" href="#rt-correlation" title="Permanent link">&para;</a></h3>
 <p>Correlates the chromatographic shape (EIC) of each fragment ion with the MS1 feature shape over
@@ -8546,7 +8545,7 @@ module. If disabled, features that already have MS2 scans are skipped. Default: 
 <li>The resulting pseudo spectra are assigned to the feature.</li>
 </ol>
 <hr />
-<h3 id="sliding-mz-window">Sliding m/z window<a class="headerlink" href="#sliding-mz-window" title="Permanent link">&para;</a></h3>
+<h3 id="zt-scan-dia-deconvolution">ZT Scan DIA deconvolution<a class="headerlink" href="#zt-scan-dia-deconvolution" title="Permanent link">&para;</a></h3>
 <p>For DIA methods with a <strong>sliding quadrupole</strong> (SCIEX ZT Scan DIA), where the isolation
 window moves continuously across the m/z range within each cycle. In addition to the retention
 time dimension, this option checks the intensity correlation of fragment and precursor ions along
@@ -8555,7 +8554,7 @@ the quadrupole (Q1) m/z dimension.</p>
 <p class="admonition-title">Warning</p>
 <p>Only use this option for ZT Scan DIA data. It does not work with regular <strong>narrow window DIA</strong>.</p>
 </div>
-<h4 id="sliding-mz-window-parameters">Sliding m/z window parameters<a class="headerlink" href="#sliding-mz-window-parameters" title="Permanent link">&para;</a></h4>
+<h4 id="zt-scan-dia-deconvolution-parameters">ZT Scan DIA deconvolution parameters<a class="headerlink" href="#zt-scan-dia-deconvolution-parameters" title="Permanent link">&para;</a></h4>
 <h5 id="minimum-fragment-intensity_1">Minimum fragment intensity<a class="headerlink" href="#minimum-fragment-intensity_1" title="Permanent link">&para;</a></h5>
 <p>Only fragment ions above this intensity are considered. The value also applies to the selected
 pre-grouping, so the RT correlation pre-grouping has no separate fragment intensity parameter.
@@ -8637,7 +8636,7 @@ any feature row and use the <strong>Show</strong> submenu.</p>
 </ul>
 <p>This view is the primary way to assess whether the correlation-based pairing has produced a
 chemically sensible pseudo spectrum.</p>
-<h4 id="sliding-quadrupole-data">Sliding quadrupole data<a class="headerlink" href="#sliding-quadrupole-data" title="Permanent link">&para;</a></h4>
+<h4 id="zt-scan-dia-data">ZT Scan DIA data<a class="headerlink" href="#zt-scan-dia-data" title="Permanent link">&para;</a></h4>
 <p><a href="pseudo_spectrum_view_sliding_mz.png"><img alt="Pseudo spectrum view of a SCIEX ZT Scan DIA feature: (a) deconvoluted MS2 spectrum, (b) RT correlation of the MS1 feature and its fragment ions, (c) Q1 correlation of the fragment ions with the precursor m/z" src="pseudo_spectrum_view_sliding_mz.png" /></a></p>
 <p>For files acquired with a sliding quadrupole (e.g. SCIEX ZT Scan DIA), the view adds a third
 panel:</p>
@@ -8692,11 +8691,11 @@ use <a href="#rt-correlation">RT correlation</a> and <a href="#no-correlation">N
 the <a href="#replace-existing-ms2-spectra">Replace existing MS2 spectra</a>. That way you get correlated MS2s
 where possible and uncorrelated MS2s for everything else. This requires extra care with interpreting
 the MS2 spectra, as no cleanup is done.</p>
-<p>Q: I don't have the <a href="#auto-recommended">Auto</a> or <a href="#sliding-mz-window">Sliding m/z window</a> option or
+<p>Q: I don't have the <a href="#auto-recommended">Auto</a> or <a href="#zt-scan-dia-deconvolution">ZT Scan DIA</a> option or
 mzmine stops processing when I select the sliding option.
 A: This functionality was introduced in mzmine 4.12 and is only available in official mzmine builds,
 as the algorithm is not available in mzmine community. Usage of
-the <a href="#sliding-mz-window">Sliding m/z window</a> is available to <strong>ALL</strong> mzmine users, academic or
+the <a href="#zt-scan-dia-deconvolution">ZT Scan DIA</a> is available to <strong>ALL</strong> mzmine users, academic or
 commercial.</p>
 <hr />
 <p><span class='git-page-authors git-authors'><a href="mailto:steffen.heuckeroth@mzio.io">Steffen Heuckeroth</a></span></p>
@@ -8720,7 +8719,7 @@ commercial.</p>
     <span class="md-icon" title="Last update">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1zM12.5 7v5.2l4 2.4-1 1L11 13V7zM11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2z"/></svg>
     </span>
-    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-datetime" title="December 17, 2026 10:27:46 UTC">December 17, 2026 10:27:46</span>
+    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-datetime" title="December 17, 2026 10:42:48 UTC">December 17, 2026 10:42:48</span>
   </span>
 
     
