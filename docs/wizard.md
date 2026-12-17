@@ -328,7 +328,27 @@ this workflow for targeted analysis and combine it with the [Local compound data
 
 #### DIA
 
-The data-independent acquisition workflow is can process any type of MSe, broad band CID, or all ion fragmentation experiments. Add a minimum DIA correlation coefficient and a minimum number correlated data points in of MS2 data points.
+The data-independent acquisition workflow can process any type of MSe, broad band CID, or all ion
+fragmentation experiments. **DIA pseudo MS2 algorithm** selects how MS2 fragments are paired with
+MS1 features in the
+[DIA pseudo MS2 builder](module_docs/filter_diams2/dia_pseudo_ms2_builder.md):
+
+- **Auto** _(default)_ — selects the algorithm and its correlation settings per file, see
+  [Auto](module_docs/filter_diams2/dia_pseudo_ms2_builder.md#auto). Files without DIA data are
+  skipped.
+- **ZT Scan** — for SCIEX ZT Scan DIA. Currently the same as **Auto**: uses the sliding m/z window
+  if mzmine pro is available, otherwise RT correlation.
+- **RT correlation** — RT correlation with your own **Minimum correlation coefficient**
+  (default 0.80) and **Minimum correlated points** (default 5, minimum 3).
+
+Presets saved with the former **Minimum DIA correlation coefficient** and **Minimum DIA correlated
+points** load as **RT correlation** with these values.
+
+!!! warning
+
+    With **Auto**, SCIEX ZT Scan DIA files are processed with the sliding m/z window when mzmine pro
+    is available, so new workflows on this data produce different pseudo MS2 spectra than with
+    RT correlation. Select **RT correlation** to keep the previous behaviour.
 
 #### Library generation
 

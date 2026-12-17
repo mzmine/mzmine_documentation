@@ -32,9 +32,9 @@ combination rules.
 
 #### Algorithm
 
-Selects how pseudo MS2 spectra are paired to features. Three options are available: **RT
-correlation**, **No correlation**, and **Sliding m/z window** (sliding quadrupole DIA only,
-requires mzmine pro).
+Selects how pseudo MS2 spectra are paired to features. Four options are available: **RT
+correlation** (default), **No correlation**, **Sliding m/z window** (sliding quadrupole DIA only,
+requires mzmine pro), and **Auto**, which selects one of these per file.
 
 ---
 
@@ -174,13 +174,20 @@ the quadrupole (Q1) m/z dimension.
 
 #### Sliding m/z window parameters
 
+##### Minimum fragment intensity
+
+Only fragment ions above this intensity are considered. The value also applies to the selected
+pre-grouping, so the RT correlation pre-grouping has no separate fragment intensity parameter.
+Default: 1 000.
+
 ##### Pre-grouping
 
 Selects how candidate fragments are pre-grouped in the retention time dimension before the m/z
 correlation. Default: **RT correlation**.
 
 - **RT correlation** — uses the same parameters as the
-  [RT correlation](#rt-correlation-parameters) option above, plus **Fragment rescue**.
+  [RT correlation](#rt-correlation-parameters) option above, except **Minimum fragment
+  intensity** (see above), plus **Fragment rescue**.
 - **No correlation** — uses the same parameters as the
   [No correlation](#no-correlation-parameters) option above.
 
@@ -203,6 +210,44 @@ fragment across the sliding isolation windows) has a clear peak shape. Default: 
 
 Batches saved before fragment rescue existed load with rescue set to **Off**, so they produce the
 same result as before.
+
+---
+
+### Auto
+
+Selects the algorithm for each file from its MS2 isolation windows. Use it for batches that mix
+DIA methods or when you don't want to tune the correlation parameters yourself.
+
+1. **Acquisition mode** — mzmine classifies the acquisition mode when the data is imported. If the
+   **MS2 scan selection** differs from the default (all MS2 scans), or the file was imported before
+   the mode was stored, the file is classified again on the selected scans. Isolation windows
+   that are acquired in at least half of the MS1 cycles count as DIA windows.
+2. **File without DIA data** — if less than half of all MS2 acquisitions belong to such repeating
+   windows (e.g. DDA data), the file is skipped and keeps its MS2 spectra.
+3. **SCIEX sliding quadrupole data** (e.g. ZT Scan DIA) — at least 30 repeating m/z windows that
+   tile the m/z range in near-linear steps (median gap between windows ≤ 0.5 m/z, step ≤ 15 m/z),
+   in a .wiff/.wiff2 file or with a SCIEX instrument model in the file metadata. With mzmine
+   pro, **Sliding m/z window** is used with RT correlation pre-grouping and fixed settings:
+   3 correlated points, minimum Pearson correlation 0.6, relative intensity threshold 0.01 %,
+   1 correlated point per edge, fragment rescue off. Without mzmine pro, mzmine logs a warning
+   and uses RT correlation instead.
+4. **All other DIA data** (including sliding windows of other vendors) — **RT correlation** with
+   its default correlation settings (5 correlated points, minimum Pearson correlation 0.80,
+   advanced parameters disabled).
+
+#### Auto parameters
+
+##### Minimum feature intensity
+
+Only MS1 features with a height above this threshold are processed. Default: 5 000.
+
+##### Minimum fragment intensity
+
+Only fragment ions above this intensity are considered. Default: 1 000.
+
+##### MS2 scan-to-scan m/z tolerance
+
+m/z tolerance used to trace fragment ions across MS2 scans. Default: ±0.005 Da or ±15 ppm.
 
 ---
 
