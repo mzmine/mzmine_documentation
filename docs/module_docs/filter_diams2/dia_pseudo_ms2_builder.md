@@ -34,8 +34,7 @@ combination rules.
 
 Selects how pseudo MS2 spectra are paired to features. Four options are available: [RT
 correlation](#rt-correlation)
-(default), [No correlation](#no-correlation), [Sliding m/z window](#sliding-mz-window) (sliding
-quadrupole DIA only), and **Auto**, which selects one of these per file.
+(default), [No correlation](#no-correlation), [ZT Scan DIA](#zt-scan-dia-deconvolution), and **Auto**, which selects one of these per file.
 
 ---
 
@@ -161,7 +160,7 @@ module. If disabled, features that already have MS2 scans are skipped. Default: 
 
 ---
 
-### Sliding m/z window
+### ZT Scan DIA deconvolution
 
 For DIA methods with a **sliding quadrupole** (SCIEX ZT Scan DIA), where the isolation
 window moves continuously across the m/z range within each cycle. In addition to the retention
@@ -172,7 +171,7 @@ the quadrupole (Q1) m/z dimension.
 
     Only use this option for ZT Scan DIA data. It does not work with regular **narrow window DIA**.
 
-#### Sliding m/z window parameters
+#### ZT Scan DIA deconvolution parameters
 
 ##### Minimum fragment intensity
 
@@ -271,7 +270,7 @@ Opens a two-panel view for the selected feature:
 This view is the primary way to assess whether the correlation-based pairing has produced a
 chemically sensible pseudo spectrum.
 
-#### Sliding quadrupole data
+#### ZT Scan DIA data
 
 [![Pseudo spectrum view of a SCIEX ZT Scan DIA feature: (a) deconvoluted MS2 spectrum, (b) RT correlation of the MS1 feature and its fragment ions, (c) Q1 correlation of the fragment ions with the precursor m/z](pseudo_spectrum_view_sliding_mz.png)](pseudo_spectrum_view_sliding_mz.png)
 
@@ -333,11 +332,11 @@ the [Replace existing MS2 spectra](#replace-existing-ms2-spectra). That way you 
 where possible and uncorrelated MS2s for everything else. This requires extra care with interpreting
 the MS2 spectra, as no cleanup is done.
 
-Q: I don't have the [Auto](#auto-recommended) or [Sliding m/z window](#sliding-mz-window) option or
+Q: I don't have the [Auto](#auto-recommended) or [ZT Scan DIA](#zt-scan-dia-deconvolution) option or
 mzmine stops processing when I select the sliding option.
 A: This functionality was introduced in mzmine 4.12 and is only available in official mzmine builds,
 as the algorithm is not available in mzmine community. Usage of
-the [Sliding m/z window](#sliding-mz-window) is available to **ALL** mzmine users, academic or
+the [ZT Scan DIA](#zt-scan-dia-deconvolution) is available to **ALL** mzmine users, academic or
 commercial.
 
 ---
