@@ -19,7 +19,7 @@ verified by Pearson correlation of their ion chromatograms.
 
 #### Feature lists
 
-The feature list(s) to process. Must contain features from a single raw data file each.
+The feature list (s) to process. Must contain features from a single raw data file each.
 
 #### MS2 scan selection
 
@@ -32,9 +32,10 @@ combination rules.
 
 #### Algorithm
 
-Selects how pseudo MS2 spectra are paired to features. Four options are available: **RT
-correlation** (default), **No correlation**, **Sliding m/z window** (sliding quadrupole DIA only,
-requires mzmine pro), and **Auto**, which selects one of these per file.
+Selects how pseudo MS2 spectra are paired to features. Four options are available: [RT
+correlation](#rt-correlation-_default_)
+(default), [No correlation](#no-correlation), [Sliding m/z window](#sliding-mz-window) (sliding
+quadrupole DIA only), and **Auto**, which selects one of these per file.
 
 ---
 
@@ -63,6 +64,12 @@ Minimum number of data points used for the Pearson correlation between the MS1 a
 Should reflect the expected number of MS2 scans acquired across a chromatographic peak. Depends
 on the DIA cycle time and chromatographic peak width. Default: 5.
 
+!!! Note:
+
+    If you want to process data with less than 5 points on a peak, you need to enable the advanced 
+    parameters and set the **Minimum correlated points per edge** to a lower value. The default 
+    value enforces at least 2 points per edge. (Which means 2 per side plus the apex = 5)
+
 ##### Minimum Pearson correlation
 
 Minimum Pearson correlation coefficient (R) between the MS1 feature shape and a fragment ion
@@ -78,13 +85,13 @@ fragment EICs. Default: ±0.005 Da or ±15 ppm.
 ###### Relative intensity threshold _(Optional)_
 
 Scans below this fraction of the chromatogram maximum are excluded from the correlation
-calculation. This avoids correlating noise at the chromatographic baseline. Default: 0.1 %
-(mzmine ≥ 4.8) / 10 % (mzmine < 4.8).
+calculation. This avoids correlating noise at the chromatographic baseline. Default: 0.1 % (mzmine ≥
+4.8) / 10 % (mzmine < 4.8).
 
 ###### Minimum correlated points per edge
 
-Minimum number of correlated data points required on **each** side of the chromatographic apex
-(the rising and the falling edge) for a fragment to be correlated with the feature. Fragments
+Minimum number of correlated data points required on **each** side of the chromatographic apex for a
+fragment to be correlated with the feature. Fragments
 whose traces do not reach this number on both edges are not correlated and therefore excluded.
 Options:
 
@@ -121,13 +128,14 @@ this parameter was added.
 
 ### No correlation
 
-Assigns the closest MS2 scan(s) to each feature by retention time without any shape correlation
+Assigns the closest MS2 scan (s) to each feature by retention time without any shape correlation
 filter. The isolation window is still checked (quadrupole-aware), so only scans whose isolation
 window covers the feature's precursor m/z are considered. For IMS data, the mobility range is
 also checked.
 
 This option is faster but yields pseudo spectra (`UNCORRELATED`) that may contain fragment ions
-from co-eluting precursors isolated in the same window.
+from co-eluting precursors isolated in the same window. This requires extra care with interpreting
+the MS2 spectra, as no cleanup is done.
 
 !!! tip
 
@@ -144,7 +152,7 @@ module. If disabled, features that already have MS2 scans are skipped. Default: 
 
 #### No correlation algorithm
 
-1. For each feature, a binary search finds the MS2 scan closest to the feature's apex RT.
+1. For each feature, a search finds the MS2 scan closest to the feature's apex RT.
 2. Scans are expanded outward from the apex until no scan falls within the feature's RT range.
 3. Only one scan per collision energy is retained (the first matching one encountered).
 4. For IMS data (diaPASEF), mobility scans within the feature's mobility FWHM are merged into
@@ -155,22 +163,14 @@ module. If disabled, features that already have MS2 scans are skipped. Default: 
 
 ### Sliding m/z window
 
-For DIA methods with a **sliding quadrupole** (e.g. SCIEX ZT Scan DIA), where the isolation
+For DIA methods with a **sliding quadrupole** (SCIEX ZT Scan DIA), where the isolation
 window moves continuously across the m/z range within each cycle. In addition to the retention
 time dimension, this option checks the intensity correlation of fragment and precursor ions along
 the quadrupole (Q1) m/z dimension.
 
 !!! warning
 
-    The sliding m/z window deconvolution is provided by **mzmine pro**. Without it, the parameter
-    check fails with "Sliding m/z window DIA deconvolution requires mzmine pro." and the module
-    does not run.
-
-!!! warning
-
-    Only use this option for sliding quadrupole data. mzmine merges the MS2 scans of three cycles
-    around a feature and stops with an error if these contain fewer than 150 MS2 scans (50 per
-    cycle), because the data is then most likely not acquired with a sliding quadrupole.
+    Only use this option for ZT Scan DIA data. It does not work with regular **narrow window DIA**.
 
 #### Sliding m/z window parameters
 
@@ -193,18 +193,16 @@ correlation. Default: **RT correlation**.
 
 ##### Fragment rescue
 
-Only available with the **RT correlation** pre-grouping. Rescues fragments that fail the
-**Minimum Pearson correlation** in the RT dimension if their Q1 profile (the intensity of the
+Only available with the **RT correlation** pre-grouping. Rescues fragments that fail the **Minimum
+Pearson correlation** in the RT dimension if their Q1 profile (the intensity of the
 fragment across the sliding isolation windows) has a clear peak shape. Default: **Off**.
 
 - **Off** — no rescue, only fragments passing the RT correlation are kept.
 - **Lipidomics** — Q1 shape 4/2, minimum RT Pearson r ≥ −0.4.
-  <!-- VERIFY: the parameter description states r ≥ −0.4 for Lipidomics, but the selectable RT floors in community code are only r ≥ 0 and r ≥ −0.2; the preset values are resolved in mzmine pro. -->
 - **Metabolomics** — Q1 shape 4/2, minimum RT Pearson r ≥ 0.
 - **Custom** — set the Q1 shape and RT floor independently:
     - **Q1 – Strict (4/4)** or **Q1 – Mild (4/2)**: minimum number of non-increasing steps on
       the two flanks of the Q1 profile. The second number is the minimum for the shorter flank.
-      <!-- VERIFY: interpretation of the first number (4) as the minimum for the longer flank is inferred from the labels; only the shorter flank value is exposed in community code. -->
     - **RT – Strict (r ≥ 0)** or **RT – Mild (r ≥ −0.2)**: minimum RT Pearson correlation of a
       rescue candidate.
 
@@ -213,24 +211,21 @@ same result as before.
 
 ---
 
-### Auto
+### Auto (recommended)
 
 Selects the algorithm for each file from its MS2 isolation windows. Use it for batches that mix
 DIA methods or when you don't want to tune the correlation parameters yourself.
 
-1. **Acquisition mode** — mzmine classifies the acquisition mode when the data is imported. If the
-   **MS2 scan selection** differs from the default (all MS2 scans), or the file was imported before
-   the mode was stored, the file is classified again on the selected scans. Isolation windows
-   that are acquired in at least half of the MS1 cycles count as DIA windows.
+1. **Acquisition mode** — mzmine classifies the acquisition mode when the data is imported. When you
+   run multiple acquisition modes within a single file (e.g. diaPASEF and PASEF), narrow the **MS2
+   scan selection** to the diaPASEF range.
 2. **File without DIA data** — if less than half of all MS2 acquisitions belong to such repeating
    windows (e.g. DDA data), the file is skipped and keeps its MS2 spectra.
-3. **SCIEX sliding quadrupole data** (e.g. ZT Scan DIA) — at least 30 repeating m/z windows that
-   tile the m/z range in near-linear steps (median gap between windows ≤ 0.5 m/z, step ≤ 15 m/z),
-   in a .wiff/.wiff2 file or with a SCIEX instrument model in the file metadata. With mzmine
-   pro, **Sliding m/z window** is used with RT correlation pre-grouping and fixed settings:
+3. **SCIEX ZT Scan DIA data** — at least 30 repeating m/z windows that
+   tile the m/z range in near-linear steps (median gap between windows ≤ 0.5 m/z, step ≤ 15 m/z).
+   **Sliding m/z window** is used with RT correlation pre-grouping and fixed settings:
    3 correlated points, minimum Pearson correlation 0.6, relative intensity threshold 0.01 %,
-   1 correlated point per edge, fragment rescue off. Without mzmine pro, mzmine logs a warning
-   and uses RT correlation instead.
+   1 correlated point per edge, fragment rescue off.
 4. **All other DIA data** (including sliding windows of other vendors) — **RT correlation** with
    its default correlation settings (5 correlated points, minimum Pearson correlation 0.80,
    advanced parameters disabled).
@@ -307,6 +302,25 @@ and indicate a problem. Signals present in the bottom but absent in the top were
 correlation filter — inspect the EICs in the **Pseudo spectrum** view to judge whether the
 rejection was correct. A high cosine score between the two indicates that the majority of signal
 intensity in the isolation window is explained by the correlated pseudo MS2.
+
+## Troubleshooting:
+
+Q: I don't get a lot of MS2 scans for my DIA/MSe data.
+A: Assignment of MS2 scans in DIA data relies on correlation of MS1 to MS2/MSe ion shapes. If your
+peaks have less that 5 points, the default correlation settings will not have enough points for a
+safe correlation. (see [Number of correlated points](#number-of-correlated-points))
+If your data reproducibly has less than 5 points per feature, you can
+use [RT correlation](#rt-correlation-_default_) and [No correlation](#no-correlation) and disable
+the [Replace existing MS2 spectra](#replace-existing-ms2-spectra). That way you get correlated MS2s
+where possible and uncorrelated MS2s for everything else. This requires extra care with interpreting
+the MS2 spectra, as no cleanup is done.
+
+Q: I don't have the [Auto](#auto-recommended) or [Sliding m/z window](#sliding-mz-window) option or
+mzmine stops processing when I select the sliding option.
+A: This functionality was introduced in mzmine 4.12 and is only available in official mzmine builds,
+as the algorithm is not available in mzmine community. Usage of
+the [Sliding m/z window](#sliding-mz-window) is available to **ALL** mzmine users, academic or
+commercial.
 
 ---
 

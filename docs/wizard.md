@@ -334,7 +334,7 @@ MS1 features in the
 [DIA pseudo MS2 builder](module_docs/filter_diams2/dia_pseudo_ms2_builder.md):
 
 - **Auto** _(default)_ — selects the algorithm and its correlation settings per file, see
-  [Auto](module_docs/filter_diams2/dia_pseudo_ms2_builder.md#auto). Files without DIA data are
+  [Auto](module_docs/filter_diams2/dia_pseudo_ms2_builder.md#auto-recommended). Files without DIA data are
   skipped.
 - **ZT Scan** — for SCIEX ZT Scan DIA. Currently the same as **Auto**: uses the sliding m/z window
   if mzmine pro is available, otherwise RT correlation.
