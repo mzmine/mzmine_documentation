@@ -34,7 +34,8 @@ combination rules.
 
 Selects how pseudo MS2 spectra are paired to features. Four options are available: [RT
 correlation](#rt-correlation)
-(default), [No correlation](#no-correlation), [ZT Scan DIA](#zt-scan-dia-deconvolution), and **Auto**, which selects one of these per file.
+(default), [No correlation](#no-correlation), [ZT Scan DIA](#zt-scan-dia-deconvolution), and
+**Auto**, which selects one of these per file.
 
 ---
 
@@ -274,14 +275,13 @@ chemically sensible pseudo spectrum.
 
 [![Pseudo spectrum view of a SCIEX ZT Scan DIA feature: (a) deconvoluted MS2 spectrum, (b) RT correlation of the MS1 feature and its fragment ions, (c) Q1 correlation of the fragment ions with the precursor m/z](pseudo_spectrum_view_sliding_mz.png)](pseudo_spectrum_view_sliding_mz.png)
 
-For files acquired with a sliding quadrupole (e.g. SCIEX ZT Scan DIA), the view adds a third
+For files acquired with a ZT Scan DIA, the view adds a third
 panel:
 
 - **(a) Deconvoluted MS2 spectrum** and **(b) RT correlation** — the two panels described
   above.
 - **(c) Q1 correlation:** Shows the intensity of each pseudo MS2 fragment ion across the
-  quadrupole isolation windows (x-axis: center m/z of the window), merged over the MS2 cycles
-  around the feature's retention time. Fragments of the selected precursor peak at the precursor
+  quadrupole isolation windows (x-axis: center m/z of the window). Fragments of the selected precursor peak at the precursor
   m/z (dashed line). A fragment that peaks at a different quadrupole m/z most likely belongs to
   another co-eluting precursor.
 
