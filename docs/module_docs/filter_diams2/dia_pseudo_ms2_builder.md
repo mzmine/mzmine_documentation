@@ -32,7 +32,9 @@ combination rules.
 
 #### Algorithm
 
-Selects how pseudo MS2 spectra are paired to features. Two options are available:
+Selects how pseudo MS2 spectra are paired to features. Three options are available: **RT
+correlation**, **No correlation**, and **Sliding m/z window** (sliding quadrupole DIA only,
+requires mzmine pro).
 
 ---
 
@@ -78,6 +80,20 @@ fragment EICs. Default: ±0.005 Da or ±15 ppm.
 Scans below this fraction of the chromatogram maximum are excluded from the correlation
 calculation. This avoids correlating noise at the chromatographic baseline. Default: 0.1 %
 (mzmine ≥ 4.8) / 10 % (mzmine < 4.8).
+
+###### Minimum correlated points per edge
+
+Minimum number of correlated data points required on **each** side of the chromatographic apex
+(the rising and the falling edge) for a fragment to be correlated with the feature. Fragments
+whose traces do not reach this number on both edges are not correlated and therefore excluded.
+Options:
+
+- **Default** — 2 points per edge.
+- **Custom** — set your own value. Higher values require more of the peak shape to match, which
+  can remove fragments of narrow peaks; lower values accept fragments with fewer points.
+
+When the advanced parameters are disabled, 2 points per edge are used, the same value as before
+this parameter was added.
 
 #### RT correlation algorithm
 
@@ -134,6 +150,59 @@ module. If disabled, features that already have MS2 scans are skipped. Default: 
 4. For IMS data (diaPASEF), mobility scans within the feature's mobility FWHM are merged into
    a single pseudo spectrum; the isolation window and mobility range are both checked for a match.
 5. The resulting pseudo spectra are assigned to the feature.
+
+---
+
+### Sliding m/z window
+
+For DIA methods with a **sliding quadrupole** (e.g. SCIEX ZT Scan DIA), where the isolation
+window moves continuously across the m/z range within each cycle. In addition to the retention
+time dimension, this option checks the intensity correlation of fragment and precursor ions along
+the quadrupole (Q1) m/z dimension.
+
+!!! warning
+
+    The sliding m/z window deconvolution is provided by **mzmine pro**. Without it, the parameter
+    check fails with "Sliding m/z window DIA deconvolution requires mzmine pro." and the module
+    does not run.
+
+!!! warning
+
+    Only use this option for sliding quadrupole data. mzmine merges the MS2 scans of three cycles
+    around a feature and stops with an error if these contain fewer than 150 MS2 scans (50 per
+    cycle), because the data is then most likely not acquired with a sliding quadrupole.
+
+#### Sliding m/z window parameters
+
+##### Pre-grouping
+
+Selects how candidate fragments are pre-grouped in the retention time dimension before the m/z
+correlation. Default: **RT correlation**.
+
+- **RT correlation** — uses the same parameters as the
+  [RT correlation](#rt-correlation-parameters) option above, plus **Fragment rescue**.
+- **No correlation** — uses the same parameters as the
+  [No correlation](#no-correlation-parameters) option above.
+
+##### Fragment rescue
+
+Only available with the **RT correlation** pre-grouping. Rescues fragments that fail the
+**Minimum Pearson correlation** in the RT dimension if their Q1 profile (the intensity of the
+fragment across the sliding isolation windows) has a clear peak shape. Default: **Off**.
+
+- **Off** — no rescue, only fragments passing the RT correlation are kept.
+- **Lipidomics** — Q1 shape 4/2, minimum RT Pearson r ≥ −0.4.
+  <!-- VERIFY: the parameter description states r ≥ −0.4 for Lipidomics, but the selectable RT floors in community code are only r ≥ 0 and r ≥ −0.2; the preset values are resolved in mzmine pro. -->
+- **Metabolomics** — Q1 shape 4/2, minimum RT Pearson r ≥ 0.
+- **Custom** — set the Q1 shape and RT floor independently:
+    - **Q1 – Strict (4/4)** or **Q1 – Mild (4/2)**: minimum number of non-increasing steps on
+      the two flanks of the Q1 profile. The second number is the minimum for the shorter flank.
+      <!-- VERIFY: interpretation of the first number (4) as the minimum for the longer flank is inferred from the labels; only the shorter flank value is exposed in community code. -->
+    - **RT – Strict (r ≥ 0)** or **RT – Mild (r ≥ −0.2)**: minimum RT Pearson correlation of a
+      rescue candidate.
+
+Batches saved before fragment rescue existed load with rescue set to **Off**, so they produce the
+same result as before.
 
 ---
 
