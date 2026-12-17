@@ -77,8 +77,9 @@ The app can use the [same local tools and skills as Copilot CLI](https://docs.gi
 On macOS, Copilot CLI recognized all three workflow skills and successfully queried the
 mzmine knowledge pack. The full connection to mzmine through the desktop app remains unverified.
 
-1. In mzmine, choose **mzassist → Set up mzassist → Claude Desktop → Show plugin ZIP**.
-   This opens the folder containing all the setup files. You do not need to install Claude.
+1. In mzmine, open **mzassist → Set up mzassist** and click **Show plugin ZIP** to open the
+   folder containing all mzassist packages. The button appears only when **AI application**
+   is set to **Claude Desktop** (the default).
 2. Extract the `mzassist-plugin-openai` ZIP for your computer into a dedicated folder such as
    `Documents/mzassist`. It includes the connector, the mzmine knowledge pack and the workflow
    skills. Keep all extracted files together, including the hidden `.mcp.json` file.
