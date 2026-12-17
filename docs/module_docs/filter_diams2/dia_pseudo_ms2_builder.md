@@ -33,13 +33,13 @@ combination rules.
 #### Algorithm
 
 Selects how pseudo MS2 spectra are paired to features. Four options are available: [RT
-correlation](#rt-correlation-_default_)
+correlation](#rt-correlation)
 (default), [No correlation](#no-correlation), [Sliding m/z window](#sliding-mz-window) (sliding
 quadrupole DIA only), and **Auto**, which selects one of these per file.
 
 ---
 
-### RT correlation _(default)_
+### RT correlation
 
 Correlates the chromatographic shape (EIC) of each fragment ion with the MS1 feature shape over
 the feature's retention time range. Only fragments with sufficient correlation are retained in the
@@ -328,7 +328,7 @@ A: Assignment of MS2 scans in DIA data relies on correlation of MS1 to MS2/MSe i
 peaks have less that 5 points, the default correlation settings will not have enough points for a
 safe correlation. (see [Number of correlated points](#number-of-correlated-points))
 If your data reproducibly has less than 5 points per feature, you can
-use [RT correlation](#rt-correlation-_default_) and [No correlation](#no-correlation) and disable
+use [RT correlation](#rt-correlation) and [No correlation](#no-correlation) and disable
 the [Replace existing MS2 spectra](#replace-existing-ms2-spectra). That way you get correlated MS2s
 where possible and uncorrelated MS2s for everything else. This requires extra care with interpreting
 the MS2 spectra, as no cleanup is done.
