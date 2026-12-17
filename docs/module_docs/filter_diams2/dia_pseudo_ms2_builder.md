@@ -271,6 +271,24 @@ Opens a two-panel view for the selected feature:
 This view is the primary way to assess whether the correlation-based pairing has produced a
 chemically sensible pseudo spectrum.
 
+#### Sliding quadrupole data
+
+[![Pseudo spectrum view of a SCIEX ZT Scan DIA feature: (a) deconvoluted MS2 spectrum, (b) RT correlation of the MS1 feature and its fragment ions, (c) Q1 correlation of the fragment ions with the precursor m/z](pseudo_spectrum_view_sliding_mz.png)](pseudo_spectrum_view_sliding_mz.png)
+
+For files acquired with a sliding quadrupole (e.g. SCIEX ZT Scan DIA), the view adds a third
+panel:
+
+- **(a) Deconvoluted MS2 spectrum** and **(b) RT correlation** — the two panels described
+  above.
+- **(c) Q1 correlation:** Shows the intensity of each pseudo MS2 fragment ion across the
+  quadrupole isolation windows (x-axis: center m/z of the window), merged over the MS2 cycles
+  around the feature's retention time. Fragments of the selected precursor peak at the precursor
+  m/z (dashed line). A fragment that peaks at a different quadrupole m/z most likely belongs to
+  another co-eluting precursor.
+
+The Q1 panel is shown for pseudo spectra built with the **Sliding m/z window** option, and also
+for **RT correlation** or **No correlation** pseudo spectra of sliding quadrupole files.
+
 ### DIA spectral mirror: correlated to all signals
 
 :material-menu-open: **Feature table → right-click → Show → Dia spectral mirror: correlated to all
