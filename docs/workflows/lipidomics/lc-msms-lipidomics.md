@@ -234,8 +234,9 @@ edit **Lipid Annotation → Setup** in mzmine. The
    to the polarity you want to analyze. Prepare separate positive and negative runs for a
    polarity-switching file. Leave **Ion mobility** off unless your acquisition measured it.
 3. Choose **Workflow → DDA** or **Workflow → DIA** and enable
-   [**Annotation → Annotate lipids**](../../wizard.md#annotate-lipids). For DIA, **Workflow**
-   also contains **Minimum DIA correlated points** and **Minimum DIA correlation coefficient**.
+   [**Annotation → Annotate lipids**](../../wizard.md#annotate-lipids). For DIA, the
+   [**DIA pseudo MS2 algorithm**](../../wizard.md#dia) defaults to **Auto**. Choose
+   **RT correlation** to set the minimum correlation and number of correlated points yourself.
 4. Click **Create batch** and review the **Lipid Annotation** step. The wizard starts with all
    lipid classes selected and chains of 4 to 26 carbons. The plasma batch is narrower, with
    10 classes and 12 to 26 carbons per chain. Reduce the classes and chain range to those
@@ -299,7 +300,7 @@ fragment is lost in the test run.
 | **Import MS data → Advanced import** | Check scan levels and polarity. Set MS1 and MS2 noise separately so weak reproducible peaks and diagnostic fragments survive mass detection. In the [raw data overview](../../visualization_modules/raw_data_overview/raw_data_overview.md), inspect the spectrum and enable **Show mass list** to see which ions survived. |
 | **Chromatogram builder**, **Smoothing**, and **Local minimum feature resolver** | Open extracted-ion chromatograms of standards or representative peaks. Make sure a narrow peak has enough scans to meet the minimum scan count. Check that the *m/z* window covers the measured drift and that smoothing preserves separate peak apices. |
 | **MS/MS scan pairing** for DDA | Compare the recorded precursor *m/z* with the feature *m/z* to check the pairing tolerance. **Use feature edges** limits pairing to scans acquired within the peak boundaries. Inspect the isolation window for nearby precursors that could contribute fragments. |
-| **DIA pseudo MS2 builder** for DIA | Check the minimum points against the number of scans that sampled the window across a typical peak. Use a standard or familiar lipid to check the minimum correlation. Look for settings that retain diagnostic fragments that follow the precursor peak and exclude fragment traces that peak elsewhere. |
+| **DIA pseudo MS2 builder** for DIA | Check which [algorithm](../../module_docs/filter_diams2/dia_pseudo_ms2_builder.md#algorithm) applies to your data. For **RT correlation**, compare the minimum points with the number of scans that sampled the window across a typical peak. Use a standard or familiar lipid to check that the correlation threshold retains diagnostic fragments that follow the precursor peak and excludes traces that peak elsewhere. |
 | **Lipid Annotation** | Choose the separation under **Lipid analysis type**, such as reversed phase or HILIC. Select **Lipid classes** and click **Show** beside **Side chain parameters** to set chain lengths and double bond equivalents. Use **Advanced → Ions to ignore** to exclude adducts incompatible with your polarity and mobile-phase additives. Every checked ion type is excluded. Wizard-built batches save every ion type as checked, so clear the list before you enable **Advanced**, then check only the adducts to exclude. |
 | **Lipid Annotation → Search for lipid class specific fragments in MS/MS spectra** | Enable the search and click **Show** to configure the fragment tolerance and which spectra to search. Leave **Keep unconfirmed annotations** off for assignments that require fragment evidence. Set MS1 and MS2 tolerances from mass errors measured at each level. See the [Lipid Annotation settings reference](../../module_docs/id_lipid_annotation/lipid-annotation.md#configure-a-search) for the search options. |
 

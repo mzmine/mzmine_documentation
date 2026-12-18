@@ -2,13 +2,14 @@
 
 ### **Description**
 
-:material-menu-open: **Visualization → Chromatogram plot**
+:material-menu-open: **Visualization → Raw data → TIC/XIC visualizer**
 
-There is a possibility to display chromatographic peaks outside of raw data overview. This standalone two-dimensional plot visualizes TIC/XIC data. All the chromatograms are displayed in the same plot.
+Select several files in **MS data files** to compare their chromatograms in one plot. The
+x-axis shows retention time and the y-axis shows signal intensity. To keep the plot visible
+while you work in the main window, right-click the **TIC Visualizer** tab and choose
+**Open in new window**.
 
-The x-axis corresponds to retention time and the y-axis is the intensity level of the signal.
-
-![Chromatogram example](TIC_double_plot.png)
+[![Two selected files in the main window and their overlaid total ion chromatograms in a separate TIC Visualizer window](TIC_double_plot.png)](TIC_double_plot.png)
 
 ### **Parameters**
 
@@ -69,21 +70,35 @@ Shows raw data as a three-dimensional relief with the intensity as height. See
 
 ### **Description**
 
-:material-menu-open: **Visualization → Scan histogram**
+:material-menu-open: **Visualization → Raw data → Scan histograms**
 
-This module creates m/z distribution histograms of all m/z values in mass lists across specified scans. The binning width, in which the m/z values are counted, can be changed dynamically. The number of scans that contain a specific m/z value (bin) are plotted.
+This module creates histograms from signals across the selected scans. For an m/z histogram, each
+bar shows how many signals fall in that m/z bin. Adjust the bin width to change the resolution.
 
-![Scan histogram dialog](scan-histogram-dialog.PNG)
+To compare raw MS1 signals, set **Scan filters** to MS1 and **MS data selection** to **RAW**.
+Choose an **m/z** range around a signal in your data. The example uses m/z 371.1004–371.1021
+and a **Bin width** of 0.0001.
 
-[//]: # (TODO Maybe change the picture)
+[![Scan histogram setup for four files, showing the MS1 filter, RAW data, m/z range, and bin width](scan-histogram-setup.png)](scan-histogram-setup.png)
+
+To fit a peak in the distribution, expand **Gaussian fit**, enter the same m/z limits, select
+**Gaussian fit**, and click **Update**. Use **Toggle legend** to show the fit summary.
+The curve follows the signal distribution near m/z 371.101.
+
+[![Scan histogram with a fitted Gaussian curve, dashed fit markers, legend, and the fit controls open](scan-histogram-plot.png)](scan-histogram-plot.png)
 
 <https://youtu.be/31hwc74vUjA>
 
 ### **Parameters**
 
-#### **Scans**
+#### **Scan filters**
 
-Here user can set up the level (MS1,MS2,... ,MSn), polarity, retention time, and the other parameters of the scans to be used.
+Select scans by MS level, polarity, retention time, and other
+[scan selection filters](../../module_docs/scan_selection/scan_selection.md).
+
+#### **MS data selection**
+
+Use mass lists from mass detection or select raw data for centroided scans.
 
 #### **m/z**
 

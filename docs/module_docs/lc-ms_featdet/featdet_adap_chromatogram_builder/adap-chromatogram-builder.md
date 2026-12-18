@@ -4,7 +4,7 @@
 
 :material-menu-open: **Feature detection → LC-MS → Chromatogram builder**
 
-![Chromatogram builder](chromatogram_builder.png)
+[![Chromatogram builder example settings with the How to cite panel expanded](chromatogram_builder.png)](chromatogram_builder.png)
 
 The _Chromatogram builder_ module is one of the LC-MS feature detection algorithms provided by mzmine. 
 The module essentially builds an [EIC](../../../terminology/general-terminology.md#extracted-ion-chromatogram) for each _m/z_ value that was detected over a minimum 

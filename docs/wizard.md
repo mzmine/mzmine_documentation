@@ -30,7 +30,10 @@ setup.
 
 ## mzwizard parameter tabs
 
-![mzwizard](img/wizard.png)
+The numbered callouts match the sections below. The preview at [8](#8-create-batch) shows the
+batch queue generated from the UHPLC, TIMS, QTOF, and DDA presets in this example.
+
+[![Processing wizard with numbered callouts for Data, UHPLC, TIMS, QTOF, Filters, Annotation, DDA, and Create batch. The generated batch queue is shown in an inset.](img/wizard.png)](img/wizard.png)
 
 ## [1] Data import
 
@@ -345,12 +348,26 @@ this workflow for targeted analysis and combine it with the [Local compound data
 
 The data-independent acquisition workflow processes MSe, broadband CID and all-ion fragmentation
 experiments, as well as windowed DIA. Choose **DIA** with an HPLC, UHPLC or HILIC preset.
-The wizard builds fragment chromatograms from MS/MS scans and uses their co-elution with
-MS1 features to assemble pseudo MS/MS spectra before alignment. Under **Minimum DIA correlated
-points**, set how many observations must support the comparison. **Minimum DIA correlation
-coefficient** sets the required similarity of the precursor and fragment peak shapes.
-The [DIA pseudo MS2 builder](module_docs/filter_diams2/dia_pseudo_ms2_builder.md) page describes
-spectrum construction and how to review the resulting spectra.
+Before alignment, the [DIA pseudo MS2 builder](module_docs/filter_diams2/dia_pseudo_ms2_builder.md)
+assembles a pseudo MS/MS spectrum for each feature. **DIA pseudo MS2 algorithm** determines
+how mzmine pairs fragments with MS1 features.
+
+- **Auto** _(default)_ — selects the algorithm and its correlation settings per file, see
+  [Auto](module_docs/filter_diams2/dia_pseudo_ms2_builder.md#auto-recommended). Files without DIA data are
+  skipped.
+- **ZT Scan** — for SCIEX ZT Scan DIA. Currently the same as **Auto**: uses the sliding m/z window
+  if mzmine pro is available, otherwise RT correlation.
+- **RT correlation** — RT correlation with your own **Minimum correlation coefficient**
+  (default 0.80) and **Minimum correlated points** (default 5, minimum 3).
+
+Presets saved with the former **Minimum DIA correlation coefficient** and **Minimum DIA correlated
+points** load as **RT correlation** with these values.
+
+!!! warning
+
+    With **Auto**, SCIEX ZT Scan DIA files are processed with the sliding m/z window when mzmine pro
+    is available, so new workflows on this data produce different pseudo MS2 spectra than with
+    RT correlation. Select **RT correlation** to keep the previous behaviour.
 
 #### Library generation
 
@@ -416,9 +433,11 @@ export.
 
 ## [8] Create Batch
 
-Select on the "Create batch" button to open a batch queue. Each step in the batch queue can be modified via double click. Find more information how to modify a [batch queue](workflows/batch_processing/batch-processing.md).
-Click on "OK" to start the processing.
-![Processing wizard](img/wizard_batch.png)
+Select **Create batch** to open the generated queue. Double-click a step or select it and click
+**Setup** to edit its parameters. Select **OK** to run the batch. See
+[Batch mode processing](workflows/batch_processing/batch-processing.md) for the other queue controls.
+
+[![Full Batch mode dialog for the UHPLC–TIMS–QTOF DDA example, with available modules, the 22-step queue, and the Setup and OK buttons.](img/wizard_batch.png)](img/wizard_batch.png)
 
 ## Optimizing the wizard workflow
 

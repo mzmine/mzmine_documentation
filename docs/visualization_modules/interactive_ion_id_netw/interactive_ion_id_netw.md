@@ -2,9 +2,9 @@
 
 ## **Description**
 
-:material-menu-open: **Visualization  → Interactive ion identity molecular networks**
+:material-menu-open: **Visualization → Feature list → Feature overview / Interactive Ion Identity Molecular Networks**
 
-![Interactive network visualizer dashboard](network_dashboard.png)
+[![Interactive network dashboard with the graph, selected node annotation, and feature table with chromatograms and sample abundances](network_dashboard.png)](network_dashboard.png)
 
 [Molecular Networking](../../module_docs/group_spectral_net/molecular_networking.md) is available in mzmine or through other tools (GNPS, matchms) and connects mass spectra of molecules based on the similarity of their fragmentation patterns. However, during ionization, molecules commonly form multiple ion species with different fragmentation behavior. As a result, the fragmentation spectra of these ion species often remain unconnected in tandem mass spectrometry-based molecular networks, leading to redundant and disconnected sub-networks of the same compound classes. 
 
@@ -18,28 +18,14 @@ More detailed description of theory behind IIMN can be found in the following vi
 
 <iframe width="560" height="315" src="https://www.youtube.com/embed/UnqVtZngzl0?si=qpwvpW-0HT2H2ZAF&amp;start=2517" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
 
-## **Parameters**
+## Explore a network
 
-![Parameters](parameters.png)
-
-#### **Only best networks**
-
-Only the networks that only contain first ranked ion identities for all rows.
-
-#### **Collapse nodes**
-
-Collapse all nodes into neutral molecule nodes. 
-
-#### **Connect by relations**
-
-Connect neutral molecule nodes by network relations. 
-
-#### **MS1 feature edges**
-
-Include feature correlation edges.
-
-#### **MS2 similarity edges**
-
-Show MS2 similarity edges.
+Select a feature list containing relationships from molecular networking or ion identity networking
+before opening the dashboard. Select a feature in the table to inspect its node and connected
+features. The dashboard links the graph with the feature table and updates the annotation view when
+you select a feature. Open **Filters** above the graph to choose the visible relationship types,
+such as MS1 feature correlations or MS2 similarity edges. The choices depend on the relationships
+in the selected list. Use **Collapse ions** to group related ion forms into a neutral molecule node.
+Use the **Edges** table to inspect an individual connection.
 
 {{ git_page_authors }}
