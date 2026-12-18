@@ -55,12 +55,23 @@ if the upload option has moved.
 [Work](https://learn.chatgpt.com/docs/get-started-with-work) is ChatGPT's mode for completing tasks
 with files and tools. For mzassist, use Work or Codex in the desktop app on the computer running mzmine.
 
-1. Open **mzassist → Set up mzassist** and choose **ChatGPT desktop / Work / Codex**.
-2. Click **Prepare plugin**. This makes the included package available to the assistant's
-   **Personal** plugin collection; it does not complete installation inside the assistant.
-3. Restart the assistant. Open **Plugins → Personal**, open **mzassist plugin**, and use **+**
-   to add it (or the update control if it is already installed).
-4. Start a new local Work or Codex chat with the plugin enabled.
+### In mzmine
+
+1. Open **mzassist → Set up mzassist**.
+2. Select **ChatGPT desktop / Work / Codex**.
+3. Click **Prepare plugin** and keep mzmine running.
+
+### In ChatGPT / Codex desktop
+
+1. Fully quit and restart the desktop app.
+2. Open **Plugins** from the sidebar.
+3. Scroll to the bottom of the plugin directory to find your local plugins.
+4. Find **mzassist plugin** and click **+** to install it.
+   If the plugin is already installed, use the update control.
+
+Older versions may show local plugins in a separate tab.
+
+Start a new local Work or Codex chat with the plugin enabled.
 
 This package includes the connection and workflow instructions together. If your assistant does
 not offer local plugin installation, check its version and your organization's settings before
