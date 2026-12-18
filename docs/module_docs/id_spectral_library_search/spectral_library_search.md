@@ -79,7 +79,7 @@ area across aligned samples.
 
 ## **Parameters**
 
-![Spectral library search settings showing fragment scan selection, mass tolerances, and weighted cosine similarity](spectral_library_search.png)
+[![Spectral library search with the weighted cosine similarity controls and Advanced settings expanded in the same window](spectral_library_search.png)](spectral_library_search.png)
 
 #### **Spectral libraries**
 
@@ -148,12 +148,20 @@ Several algorithms can be applied to calculate the similarity of the query and l
 - Weighted cosine similarity,
 - Composite cosine identity (e.g., GC-EI-MS; similar to NIST search).
 
-More details are available [here](spectral-similarity-measures.md).
+The **Weights**, **Minimum cos similarity**, and **Handle unmatched signals** controls
+appear directly below **Similarity** when you select **Weighted cosine similarity**,
+as shown in the setup screenshot above. See [spectral similarity measures](spectral-similarity-measures.md)
+for how these options affect the comparison.
 
 :material-lightbulb: The **weighted cosine similarity** is used for comparing MS^2^ data, whereas the
 **composite cosine identity (e.g., GC-EI-MS; similar to NIST search)** considers the relative intensity of
 neighboring signals and is, therefore, applied to MS^1^ spectra from GC-EI-MS.
 
+
+### **Advanced settings**
+
+Expand and enable **Advanced** below the [similarity controls](#parameters) to configure
+retention time, retention index, CCS, isotope matching, and spectrum overlap.
 
 #### **Retention time tolerance**
 

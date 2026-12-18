@@ -4,19 +4,37 @@
 
 :material-menu-open: Feature list methods → Annotation → Search spectra → Lipid annotation
 
-This module uses lipid-class-specific and ion-specific fragmentation rules to annotate lipids in feature lists. Candidate lipids are rank lipid annotations by an overall quality score. This score combines MS1 mass accuracy, optional MS/MS explained intensity, adduct agreement, isotope pattern similarity, interference by competing annotations, and analysis-type-specific retention-time behavior.
+This module uses lipid-class-specific and ion-specific fragmentation rules to annotate lipids in feature lists. mzmine ranks candidate lipid annotations by an overall quality score. This score combines MS1 mass accuracy, optional MS/MS explained intensity, adduct agreement, isotope pattern similarity, interference by competing annotations, and analysis-type-specific retention-time behavior.
 
 This rule-based workflow follows Lipidomics Standards Initiative guidelines and uses current shorthand notation to avoid over-annotation. Species-level and molecular-species-level annotations are currently supported.
 
-![featurelist](featurelist-example.png)
+## Inspect matched fragments
 
-!!! tip
+The feature table shows the highest-ranked lipid annotation for each row. In this plasma
+example, the first row shows **TG 16:0_18:0_18:1** with an overall quality score of **0.684**.
+The small spectrum at the right shows which MS/MS signals support the annotation.
 
-    Lipid annotations are added directly to the feature list and sorted by their overall quality score. Matched fragments can be inspected quickly. To validate the annotation quality, right click on the annotated feature list row and select Matched lipid signals.
+[![Lipid annotations, quality scores, and matched MS/MS signals for a triglyceride and a phosphatidylcholine](featurelist-example.png)](featurelist-example.png)
 
-:material-menu-open: Show → Matched lipid signals
-![contextmenu](contextmenu-matched-signals.png)
-![matched-signals](matched-lipid-signals.png)
+Right-click the row and choose **Show → Matched lipid signals** to inspect the assignments.
+
+[![Feature table with the triglyceride row selected and Matched lipid signals highlighted in the Show submenu](contextmenu-matched-signals.png)](contextmenu-matched-signals.png)
+
+In the **Lipid matches** tab, the three blue peaks mark the matched signals. Their labels
+show the assigned acyl chains, fragment formulas, m/z values, and mass errors. The **60.0**
+in the header means that these signals explain **60.0% of the MS/MS intensity** after
+excluding the precursor in this example. This percentage contributes to the overall quality
+score in the feature table.
+
+[![Matched spectrum for TG 16:0_18:0_18:1 with three labeled acyl chains and the lipid and scan details on the right](matched-lipid-signals.png)](matched-lipid-signals.png)
+
+To compare this spectrum with the other evidence, select the same row in the
+[Lipid annotation QC dashboard](../../visualization_modules/lipid_annotation_qc_dashboard/lipid_annotation_qc_dashboard.md#matched-lipid-signals).
+The **Lipid annotation quality** panel shows the rounded overall score of **68%** alongside
+**60%** for **MS2 diagnostics**. The bottom panels show where the feature falls in the
+Kendrick mass plot, its retention time relative to other triglycerides, and its isotope pattern.
+
+[![Lipid annotation QC dashboard with the same triglyceride selected in the feature table and all six linked panels](lipid-qc-dashboard.png)](lipid-qc-dashboard.png)
 
 ## Recommended citations
 
@@ -29,7 +47,7 @@ This rule-based workflow follows Lipidomics Standards Initiative guidelines and 
     3. Schmid, R., Heuckeroth, S., Korf, A., et al. Integrative analysis of multimodal mass spectrometry data in MZmine 3, Nature Biotechnology (2023), doi:10.1038/s41587-023-01690-2.
 
 ## Parameters
-![matched-signals](lipid-annotation-parameters.png)
+![Lipid Annotation settings with reversed-phase LC–MS, lipid classes, and MS/MS fragment matching](lipid-annotation-parameters.png)
 
 #### Lipid analysis type
 
