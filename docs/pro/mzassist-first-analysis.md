@@ -119,8 +119,11 @@ the detected separation range. The verified run applied these values:
 | Intra-sample / alignment RT tolerance | 0.04 / 0.06 min |
 | Resolver chromatographic threshold / top-to-edge ratio | 85% / 1.7 |
 
-The displayed values reflect rounding when estimates are applied. Noise factors and the two resolver
-settings above are starting rules, rather than independent noise or peak-quality measurements.
+Automatic estimation can round the thresholds it recommends. If you edit **Minimum feature height**,
+[check the applied threshold](mzassist-methods.md#check-applied-threshold) before processing.
+
+Noise factors and the two resolver settings above are starting rules, rather than independent
+noise or peak-quality measurements.
 Retention-time correction was off in this method. Optimization is outside this first exercise;
 see [Build and improve a method](mzassist-methods.md) for further refinement.
 
