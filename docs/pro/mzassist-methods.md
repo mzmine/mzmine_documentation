@@ -40,6 +40,22 @@ A higher score does not necessarily mean a better method for every analyte. Chec
 coelution, blanks, mass/retention-time tolerances, and memory requirements before processing all files.
 See [Optimize wizard parameters](../module_docs/wizard_optimizer/wizard_optimize.md).
 
+## Check the applied threshold {#check-applied-threshold}
+
+If you set [**Minimum feature height**](../wizard.md#minimum-feature-height) to `2345.67891`,
+a rounded summary may show `2.3E3`. The [updated wizard editor](https://github.com/mzmine/mzmine/pull/3699)
+keeps the full value of `2345.67891`. In mzmine 4.11.15, the default intensity format can also
+round the stored value to `2300`.
+
+**Estimate** and **Optimize** can round the thresholds they generate. This matters for peaks
+near the cutoff. A peak with a height of `2320` meets a threshold of `2300` but falls below
+`2345.67891`.
+
+To check which value your method will use, ask mzassist before processing.
+
+> Read the current minimum feature height from the wizard and show all digits. Wait for my
+> confirmation before running the batch.
+
 ## Review and process
 
 Review the method summary in chat, especially the selected files, annotation steps and export
