@@ -262,7 +262,7 @@ shows its stored data on top of the raw data:
 ## Imaging data
 
 Images open in the 2D visualizer with x and y in µm if the file contains the pixel size, otherwise
-in pixels. As in the image viewer of mzmine, the origin is at the top left, and every image starts
+in pixels. The origin is at the top left, and every image starts
 with its color range at the 50 % and 98 % quantiles of its intensities.
 
 ![Image with scale bar](img/image_2d.png)

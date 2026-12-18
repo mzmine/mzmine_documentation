@@ -11,7 +11,7 @@ detected m/z.
 
 ## Parameters
 
-![image](parameters_image_builder.png)
+![Example Image builder settings with MS1 selected and minimum total and consecutive signals](parameters_image_builder.png)
 
 ### Scan filters
 

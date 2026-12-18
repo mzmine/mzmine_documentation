@@ -1,51 +1,23 @@
-# Image viewer
+# Imaging data viewer
 
-!!! info
+Double-click an imaging file in **MS data files** to open it in the 2D visualizer. The image
+appears above the spectrum. In the **Overlays** panel on the right, enter an m/z value or range
+and select the **+** beside the field to add an ion image. Click a pixel to inspect its spectrum.
+Click a signal in the spectrum to show its ion image. **Ctrl-click** (**⌘-click** on macOS)
+toggles that m/z window while keeping the other overlays visible.
 
-    Images now open in the [2D and 3D visualizer](../intensity_map/intensity_map_visualizer.md#imaging-data),
-    e.g. by double-clicking an imaging file. This page describes the former image viewer.
+[![2D imaging visualizer with a scale bar, the selected pixel spectrum, and overlay settings](../intensity_map/img/image_2d.png)](../intensity_map/img/image_2d.png)
 
-## Description
+## Set an ion window when opening a file
 
-:material-menu-open: Visualization  → Image viewer
+Select the file, then choose **Visualization → Raw data → 2D visualizer** to specify scan filters
+and the m/z window before opening the image. Select **Imaging (x, y)** in **Data dimensions**.
+This setup selects raw MS1 data from m/z 281.2450 to 281.2520.
 
-This visualization module provides an overview of imaging data.
+[![Imaging setup with an imzML file, MS1 scan filter, raw data source, and m/z extraction bounds](imaging-ion-window-setup.png)](imaging-ion-window-setup.png)
 
-![viewer](image_viewer.png)
-
-The interactive imaging plot (left) allows to choose any pixel and explore the underlying spectrum (bottom right). When selecting a signal from the spectrum, the corresponding image will be generated. In *Spectrum options* menu, the user can choose a feature from a feature list to be depicted on a scan (prior feature detection is required).
-
-The top right panel gives information about the raw file and imaging parameters used for the acquisition.
-
-!!! tip
-    
-    The Settings menu on top can be used to change the imaging parameters.
-
-## Parameters and Settings
-
-![settings](settings.png)
-The following parameters have to be set when running the module. They can be adjusted in the image viewer settings menu.
-
-### Raw data files ###
-Select raw data files
-
-### Scan selection ###
-Select which scans should be shown in the image. Typical filter for imaging experiments is MS level filter, level = 1. 
-
-See [Scan selection filters](../../module_docs/scan_selection/scan_selection.md) for all available
-criteria and combination rules.
-
-### m/z range ###
-Define m/z extraction window.
-
-### Mobility ###
-Define mobility extraction window if available.
-
-### Transform pain scale ###
-Apply a paint scale transformation for the image plot.
-
-### Normalize images ###
-Apply image normalization. 
-
+In the viewer, open **Display** to adjust the intensity colors and image normalization.
+See [Imaging data in the 2D and 3D visualizer](../intensity_map/intensity_map_visualizer.md#imaging-data)
+for mobility ranges, feature images, and side-by-side ion images.
 
 {{ git_page_authors }}

@@ -2,7 +2,7 @@
 
 ## **Description**
 
-:material-menu-open: **Feature detection → Chromatogram resolving → Local minimum resolver**
+:material-menu-open: **Feature detection → Resolving → Local minimum feature resolver**
 
 During the EICs building, overlapping and partially co-eluting features are retained as single features in the feature list (see, for example, [Chromatogram builder](../lc-ms_featdet/featdet_adap_chromatogram_builder/adap-chromatogram-builder.md)). As a local minimum in the EIC trace might correspond to the valley between two adjacent, partially-resolved peaks, the **Local minimum resolver (LMR)** utilizes such minima to split "shoulder" LC peaks into individual features (_i.e._ [chromatographic resolving](../../terminology/general-terminology.md#chromatographic-resolving)).
 
@@ -39,7 +39,7 @@ However, [_mobilograms_](../../terminology/ion-mobility-terminology.md#mobilogra
 
 ## **Parameters**
 
-![](local-minimum-resolver.png)
+[![Local minimum feature resolver settings in mzmine 4.11.15](local-minimum-resolver.png)](local-minimum-resolver.png)
 
 #### **Suffix**
 
@@ -47,13 +47,7 @@ String added as suffix to when creating the new feature list(s).
 
 #### **Original feature list**
 
-Defines the processing.
-
-Standard is to KEEP the original feature list and create a new processed list.
-
-REMOVE saves memory.
-
-PROCESS IN PLACE is an advanced option to process directly in the feature list and reduce memory consumption more - this might come with side effects, apply with caution.
+**KEEP** retains the original feature list alongside the resolved list. **REMOVE** discards the original list after resolving to save memory.
 
 #### **MS/MS scan pairing**
 
@@ -122,6 +116,15 @@ Minimum number of data points a resolved peak needs to have to be considered val
 
 #### **Show preview**
 
-By checking this box, an interactive visualization panel will open to help the user to adjust the algorithm parameters. Two EIC traces can be displayed simultaneously in two sub-panels to assess the impact of chosen settings on both "good" and "noisy" EIC traces. The feature list and EIC traces to display can be selected from the corresponding drop-down menus. A noisy EIC can generally be found by sorting the feature table by decreasing area, or by looking at the height/area ratio provided for each feature in the top sub-panel (noisy EIC tend to have low height/area ratios). We recommend optimising the parameters on good EICs and checking the results of these parameters with a noisy EIC.
+Enable **Show preview** to compare how the selected settings resolve two EICs. Choose a **Feature
+list** below the lower chart, then select a **Feature** for each chart. Start with a well-defined
+EIC in the lower chart, then check a noisy EIC in the upper chart. The feature selector for the
+noisy EIC shows the height-to-area ratio.
+
+[![Full resolver preview with settings at left and noisy and cleaner chromatograms at right](local-minimum-resolver-preview.png)](local-minimum-resolver-preview.png)
+
+*The settings on the left apply to both previews. The magenta lines show the input EICs at
+m/z 394.1980 (top) and 571.3528 (bottom). The colored areas show where the resolver assigned
+features. The lower chart is zoomed in on the main peak.*
 
 {{ git_page_authors }}

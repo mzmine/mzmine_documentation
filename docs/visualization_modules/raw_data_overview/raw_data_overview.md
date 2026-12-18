@@ -1,38 +1,37 @@
-# **Raw data overview (LC-MS)**
+# Raw data overview (LC-MS)
 
-## **Description**
+## Description
 
-:material-menu-open: **Visualization → Raw data overview**, or it can be accesed by **double-click of left mouse button**, or by clicking the right mouse button on **MS data files** table and choosing :material-menu-open: **Show raw data overview**
+Double-click an LC-MS file in **MS data files** to open its raw data overview. To overlay several
+files, select them and choose **Visualization → Raw data → Raw data overview**. Enable the
+checkbox on the overview tab if you want it to follow changes to the file selection.
 
-[//]: # (TODO Add the same level of detalization for each menu item in data table and feature table)
+Select a row in the scan table to compare spectra at that retention time. The example shows
+two runs from the [public workshop dataset](../../pro/mzassist-first-analysis.md). The blue and
+orange traces on the left show the base peak chromatograms. The plot on the right compares
+the spectra at the selected retention time of 4.07 min.
 
-Raw data overview allows user to explore both chromatogram and MS views across all the selected files. By double-clicking on the raw file of interest in the "MS data files" tab, **Raw data overview** tab will open in the main content pane. Raw data overview can either display single or multiple overlaid chromatograms, depending on how many raw files are selected.
+[![Two selected LC-MS files, overlaid base peak chromatograms and spectra, and the selected scan in the table](raw-data-visualizer.PNG)](raw-data-visualizer.PNG)
 
-:material-lightbulb: To allow selection of multiple raw files, click the checkbox near the tab name "Raw data overview".
+## Chromatogram parameters
 
-The view consists of three panes - chromatogram representation (on the left), mass spectrum (on the right), and table with tabs containing additional information about raw data files.
+Expand **Chromatogram parameters** and select **Show XIC** to extract a chromatogram for a
+specific m/z range. Enter the lower and upper bounds, then click **Update chromatogram(s)**.
+Zoom in on a peak to compare the two traces. The example shows the region around 4 min
+for m/z 288.1929–288.1987.
 
-![Raw data visualizer](raw-data-visualizer.PNG)
+[![Two overlaid extracted ion chromatograms above the enabled Show XIC option, m/z bounds, and Update chromatogram(s) button](raw-data-chromatogram.PNG)](raw-data-chromatogram.PNG)
 
-## **Chromatogram parameters**
+Click **Setup** to choose a plot type. **Base peak intensity** shows the strongest signal in
+each scan. **Total ion current** sums the signals. Use **Chromatogram scan selection** to
+[filter the scans](../../module_docs/scan_selection/scan_selection.md).
 
-**Show XIC**
+![Chromatogram setup with the Plot type menu open, showing Base peak intensity and Total ion current (TIC/XIC)](raw-data-chromatogram-setup.PNG)
 
-To display an extracted ion chromatogram (XIC), the user can tick the "Show XIC" box. There are several options for defining the m/z range - from mass, from formula and auto range. 
+## Spectrum parameters
 
-
-![Raw data chromatogram](raw-data-chromatogram.PNG)
-
-"Setup" button allows to choose the appropriate plot type. **Base peak intensity** plot only shows the signal of the most intense mass peak in each MS spectrum, while the **Total ion current** plot shows the summed signal intensity of all masses at any one retention time point.
-
-The chromatogram setup also uses the shared
-[Scan selection filters](../../module_docs/scan_selection/scan_selection.md).
-
-![Raw data chromatogram setup](raw-data-chromatogram-setup.PNG)
-
-## **Spectrum parameters**
-
-When masses are detected, it is possible to display them on the spectrum by ticking an option "Show mass list".
+Expand **Spectrum parameters** and select **Show mass list** to overlay detected masses when
+a mass list is available for the selected scan.
 
 ## Page Contributors
 

@@ -1,45 +1,25 @@
-# **Histogram plot**
+# Feature histograms
 
-[//]: # (TODO Change "Histogram" name to "Feature list histogram")
+:material-menu-open: **Visualization → Feature list → Feature histograms**
 
-## **Description**
+Use this plot to see the distribution of a numeric feature value. Each bar counts feature values
+within one interval. In an aligned list, a row can contribute a value from each sample where that
+feature has the selected value.
 
-:material-menu-open: **Visualization  → Histogram plot**
+1. Select the feature list and open **Feature histograms**.
+2. In **Data type**, select a numeric field available in the list, such as **RT** (retention time),
+   **m/z**, **Height**, or **Area**.
+3. Open **Histogram** below the plot to adjust the **bin width**. Use **Ranges** to set axis limits.
 
-This plot displays a graphic representation of frequencies. Each rectangle represents an interval of frequency. The height is also equal to the frequency density in that interval. The total area of the histogram is equal to the number of data. This tool can use the m/z value, height, area or retention time as frequency value (X axis) and number of peaks in each interval (Y axis).
+## Example histograms
 
-## **Parameters**
+These plots use a list of 4,242 chromatograms detected in a public workshop LC-MS run. The
+**RT** view shows the most features in the first minute and a smaller group near 8.4 minutes.
 
-#### **Raw data files**
+[![Retention-time histogram with the RT data type selected and bin-width settings open](feature-retention-time-current.png)](feature-retention-time-current.png)
 
-Column of peaks to be plotted.
+The **m/z** view plots the same list. The most populated bins are near m/z 300.
 
-#### **Plotted data type**
-
-Peak's data to be plotted ( m/z value, height, area or retention time)
-
-#### **Plotted data range**
-
-Range of data to be plotted. This range is automatically loaded with max values from the raw data.
-
-#### **Number of bins**
-
-The plot is divides into this number of bins.
-
-## **Functionality**
-
-This plot is using the third part library JfreeChart for its basic functionality.
-
-To zoom in, drag the mouse from left to right, selecting the area to zoom. To zoom out drag the zoom from right to left.
-
-The next figure shows a histogram using the retention time value. This data is coming from a raw data with a duration of 60 min. Most of the peaks appears around 17 min.
-
-![RT histogram](histogram_rt.png)
-
-The next figure shows a histogram using the m/z value. This data is coming from a raw data with a range from 350 to 1400 m/z.
-
-![mz histogram](histogram_mz.png)
-
-[//]: # (TODO rewrite)
+[![Feature m/z histogram with the m/z data type selected and bin-width settings open](feature-mz-current.png)](feature-mz-current.png)
 
 {{ git_page_authors }}

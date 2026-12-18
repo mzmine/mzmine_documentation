@@ -52,7 +52,8 @@ and default [mzmine](#default-annotation-ranking-in-mzmine) sorting.
 The preferred annotation ranking module allows you to modify the scoring tolerances and scoring
 weights of the [annotation quality summary (AQS)](#annotation-quality-summary) and the confidence
 sorting for the preferred annotations.
-![img.png](ranking_param.png)
+
+![Preferred annotation ranking with mass, retention time, CCS and RI tolerances, score weights, and confidence sorting](ranking_param.png)
 
 #### Parameters
 

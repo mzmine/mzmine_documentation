@@ -1,4 +1,7 @@
 # Van Krevelen diagram
+
+:material-menu-open: **Visualization → Feature list → Van Krevelen Diagram**
+
 ### Description
 **Van Krevelen diagrams** are graphical plots developed by Dirk Willem van Krevelen (chemist and professor of fuel technology at the TU Delft) that are used to assess the origin and maturity of kerogen and petroleum.
 
@@ -12,10 +15,16 @@ The diagram cross-plots the hydrogen:carbon (hydrogen index) as a function of th
 
     Since element ratios are plotted only annotated features are considered. 
 
-![vankrevelenexample](van_krevelen_example.png)
+The NIST plasma reference material example uses annotated lipid formulas. Color shows retention
+time and bubble size shows m/z. Features with the same oxygen-to-carbon and hydrogen-to-carbon
+ratios share coordinates.
+
+[![Van Krevelen diagram of annotated lipids with O/C and H/C axes, formula-derived positions, and legends for retention time and m/z](van-krevelen-current.png)](van-krevelen-current.png)
 
 ### Parameters
-![vankrevelenparameters](vankrevelenparameters.png)
+
+[![Van Krevelen diagram setup with feature list, color scale, and bubble size settings](vankrevelenparameters.png)](vankrevelenparameters.png)
+
 #### Feature lists
 Select feature list to display as Van Krevelen diagram.
 
