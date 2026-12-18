@@ -48,7 +48,9 @@ across all available CPU threads, giving significantly faster processing for lar
 
 ## Parameters
 
-![img.png](gap_filling_param.png)
+![Example gap-filling settings with a 0.05 min retention time tolerance and a four-scan minimum](gap_filling_param.png)
+
+*Example settings for LC–MS gap filling.*
 
 #### Name suffix
 

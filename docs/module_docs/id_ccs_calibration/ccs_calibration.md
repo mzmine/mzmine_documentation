@@ -24,7 +24,7 @@ The calibration import is accessed via **Feature list methods** -> **Processing*
 Calibration**. Then select the calibration "OverrideImsCal.xml"/"mob_cal.csv" from the raw data folder, and select
 the raw data files the calibration should be applied to.
 
-![](external.jpg)
+![External CCS calibration dialog showing an example Agilent .d/AcqData/OverrideImsCal.xml path](external.jpg)
 
 [//]: # (TODO Describe parameters here)
 
@@ -39,7 +39,7 @@ Please note that this is currently only supported for TIMS and DTIMS data.
 The calibration module can be accessed via **Feature list methods** -> **Processing** -> **Internal
 reference calibration**.
 
-![](reference.jpg)
+![Internal standard CCS calibration settings with reference list and tolerance fields](reference.jpg)
 
 ### **Parameters**
 
@@ -84,10 +84,11 @@ After a calibration as been set (Agilent/Waters/Bruker mzML) (Bruker tdf works o
 CCS values can be calculated via **Feature list methods** -> **Processing** -> **Calculate CCS
 values**.
 
-Here, a default charge state may be set, in case it could not be determined. Otherwise, the charge
-state determined via the isotope pattern will be used.
+For features with an assigned charge, mzmine uses that charge. For features with an unknown
+charge, enable **Use fallback charge state for unknown charges** and enter a charge for each
+applicable m/z range. The example uses a charge of 1 for m/z 0–15,000.
 
-![](ccscalc.jpg)
+![Enabled fallback charge table showing charge 1 for the m/z range from 0 to 15,000](ccscalc.jpg)
 
 [//]: # (TODO Describe parameters)
 

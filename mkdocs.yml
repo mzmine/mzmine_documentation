@@ -13,6 +13,22 @@ validation:
 nav:
   - Home page: index.md
   - Getting started: getting_started.md
+  - Use an AI assistant with mzassist:
+      - Overview: pro/agent-assisted-mzmine.md
+      - Set up mzassist: pro/mzassist-setup.md
+      - Data sharing and agent controls: pro/mzassist-data-sharing.md
+      - Process your first dataset: pro/mzassist-first-analysis.md
+      - Build and improve a method: pro/mzassist-methods.md
+      - Explore and evaluate results: pro/mzassist-results.md
+      - Scientific analyses:
+          - Scientific analyses with mzassist: pro/scientific-analysis.md
+          - Quantification: pro/analysis/quantification.md
+          - Batch diagnostics: pro/analysis/batch-diagnostics.md
+          - Study comparison: pro/analysis/study-comparison.md
+          - Activity association: pro/analysis/activity-association.md
+          - Exposure calculation: pro/analysis/exposure-calculation.md
+      - Save and reproduce your work: pro/mzassist-saving.md
+      - Troubleshooting: pro/mzassist-troubleshooting.md
   - User account: services/users.md
   - Learners corner: learners_corner.md
   - Main window overview: main-window-overview.md
@@ -172,7 +188,7 @@ nav:
           - Additional tools: visualization_modules/raw_data_overview/raw_data_additional.md
           - 2D and 3D visualizer: visualization_modules/intensity_map/intensity_map_visualizer.md
       - Ion mobility data visualisation: visualization_modules/ims_raw_data_overview/IM-data-visualisation.md
-      - Image viewer: visualization_modules/image_raw_data/image_viewer.md
+      - Imaging data viewer: visualization_modules/image_raw_data/image_viewer.md
       - Image co-localization: module_docs/group_imagecorrelate/image-colocalization.md
       - Processed data visualization:
           - MSMS Visualizer: visualization_modules/msmsplot/msms-plot.md
@@ -197,29 +213,13 @@ nav:
       - Untargeted MS imaging workflow:
           - Detect features and view ion images: workflows/imagingworkflow/imaging-workflow.md
           - Match LC-MS/MS features to ion images: workflows/imagingworkflow/lc-msms-ion-images.md
+
       - Batch processing: workflows/batch_processing/batch-processing.md
       - Library generation: workflows/librarygeneration/library_generation.md
       - SIMSEF: workflows/simsef/simsef_workflow.md
       - MRM workflow: workflows/mrmworkflow/mrm-workflow.md
       - Workflow optimization: workflows/optimization/workflow_optimization.md
       - Pro workflows: pro/workflows.md
-
-  - AI-assisted mzmine:
-      - Overview: pro/agent-assisted-mzmine.md
-      - Set up mzassist: pro/mzassist-setup.md
-      - Data sharing and agent controls: pro/mzassist-data-sharing.md
-      - Process your first dataset: pro/mzassist-first-analysis.md
-      - Build and improve a method: pro/mzassist-methods.md
-      - Explore and evaluate results: pro/mzassist-results.md
-      - Scientific analyses:
-          - Scientific analyses with mzassist: pro/scientific-analysis.md
-          - Quantification: pro/analysis/quantification.md
-          - Batch diagnostics: pro/analysis/batch-diagnostics.md
-          - Study comparison: pro/analysis/study-comparison.md
-          - Activity association: pro/analysis/activity-association.md
-          - Exposure calculation: pro/analysis/exposure-calculation.md
-      - Save and reproduce your work: pro/mzassist-saving.md
-      - Troubleshooting: pro/mzassist-troubleshooting.md
 
   - Tools:
       - SIMSEF scheduler: module_docs/tools_simsef/simsef.md
@@ -342,5 +342,4 @@ markdown_extensions:
       generic: true
 
 extra_javascript:
-  - javascripts/mathjax.js
   - https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js

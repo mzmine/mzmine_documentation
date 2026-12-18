@@ -9,7 +9,7 @@ you can use the **Import MS data** module.
 
     mzmine can use MSConvert for raw data conversion automatically. Make sure to setup the MSConvert installation path in the mzmine preferences.
 
-![MSConvert_settings](../../MSConvert_settings.png)
+![MSConvert path highlighted in MS data import preferences](../../MSConvert_settings.png)
 
 ## **MS data**
 
@@ -18,7 +18,7 @@ you can use the **Import MS data** module.
 Raw data can be imported via :material-menu-open: **Raw data methods → Import MS data**.
 The module combines the import of many MS data formats (see [formats](../../data_conversion.md)) and adds advanced, format- and vendor-specific import options.
 
-![ms_data_advanced](ms_data_advanced_import.png)
+[![Import MS data dialog with raw data, vendor options, advanced import, metadata, and spectral library inputs](ms_data_advanced_import.png)](ms_data_advanced_import.png)
 
 ### **File names**
 
@@ -68,6 +68,11 @@ overriding the preference defaults for that run only. Each option has a
     always carries its own explicit vendor options rather than re-reading the preferences.
 
 ### **Advanced import**
+
+In **Import MS data**, enable **Advanced import** and click **Show** to expand its settings.
+In this example, both detector options are enabled to show their noise settings.
+
+[![Expanded Advanced import settings showing scan filters, MS1 m/z cropping, both detector settings, and fragment scan denormalization](advanced-import-settings.png)](advanced-import-settings.png)
 
 #### **Scan filter**
 You can set up the scan filter to reduce the overall data. Options include e.g. polarity, or retention time range.

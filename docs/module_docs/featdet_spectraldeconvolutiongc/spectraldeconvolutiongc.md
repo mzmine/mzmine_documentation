@@ -9,7 +9,7 @@ This ADAP-inspired module groups resolved features into pseudo spectra represent
 
 ## Parameters
 
-![GC-EI spectral deconvolution dialog](spectral_decon_gc_parameters.png)
+[![GC-EI spectral deconvolution settings with retention time and shape correlation parameters](spectral_decon_gc_parameters.png)](spectral_decon_gc_parameters.png)
 
 ### Deconvolution algorithm
 
@@ -44,9 +44,10 @@ A list of m/z values or ranges (e.g., `1-50, 73, 100`) to exclude from being sel
 
 String appended to the output feature list name. Default: **decon**.
 
-### Remove original feature list
+### Original feature list
 
-If enabled, the input feature list is removed after processing.
+**KEEP** retains the input feature list alongside the output. **REMOVE** discards the input list
+after processing.
 
 ---
 
@@ -62,11 +63,17 @@ compounds with similar but shifted elution profiles.
 
 ## Preview
 
-The parameter dialog includes a live preview. Click **Update preview** to visualise the current results:
+Enable **Show preview**, select a feature list and click **Update preview** to inspect the results.
+The upper plot colors features by compound group. Enable **Show RT widths** to show the retention
+time span of each feature. **Compound RT range** marks the RT range of the representative feature,
+and **RT tolerance range** marks the tolerance used to form the group. Use the group selector to
+inspect the group's pseudo spectrum and overlaid chromatographic profiles in the lower plots.
 
-- **Upper plot** — features colored by assigned compound group. The grey band marks the RT range of the most abundant feature in the selected group; the orange band shows the RT tolerance.
-- **Lower plots** — the deconvoluted pseudo spectrum and an overlay of grouped feature profiles for quality control.
-- **Compound selector** — a combo box to navigate between groups, showing a summary of the selected representative feature and the total number of groups.
+[![GC-EI spectral deconvolution settings, with the compound overview, pseudo spectrum, and chromatographic profiles visible for the selected group at 22.31 min.](spectral-deconvolution-preview.png)](spectral-deconvolution-preview.png)
+
+*With the settings shown, mzmine found eight compound groups. The group selected at 22.31 min
+has a base peak at m/z 129.0728 in its pseudo spectrum. The bottom plot overlays the chromatographic
+profiles of the group's signals.*
 
 ---
 

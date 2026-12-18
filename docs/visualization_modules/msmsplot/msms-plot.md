@@ -2,7 +2,7 @@
 
 ## **Description**
 
-:material-menu-open: **Visualization → MS/MS scatter plot**
+:material-menu-open: **Visualization → Raw data → MS/MS scatter plot**
 
 This module provides a colored scatter plot of the MS/MS data. There are 4 options for X and Y axes:
 retention time, precursor ion m/z, product ion m/z, neutral loss and 3 options for Z axis (color):
@@ -12,7 +12,10 @@ focus on the values of interest you can highlight specific data points and sort 
 This tool can be very useful to get an overview of large amounts of MS/MS data by tuning parameters
 and filters.
 
-![MS/MS plot](img/msms_plot.png)
+The example plots product m/z against retention time. The tooltip for a fragment at 6.15 min
+lists its scan number, precursor and product m/z, neutral loss, charge, and intensities.
+
+[![MS/MS scatter plot colored by precursor intensity, with the selected fragment's tooltip open](img/msms_plot.png)](img/msms_plot.png)
 
 ## **Parameters**
 
@@ -42,9 +45,10 @@ MS level of the scans to be plotted.
 
 Retention time range.
 
-#### **m/z range**
+#### **Product m/z**
 
-Range of m/z values for precursor ions in MSn scans.
+In mzmine 4.11.15, the control labeled **Product m/z** filters scans by precursor m/z.
+To select scans containing a particular fragment, use **Diagnostic product ions (m/z)**.
 
 #### **m/z tolerance**
 
@@ -57,8 +61,7 @@ Optional parameter to filter ions by intensity. There are 3 different ways of fi
 <ul>
     <li>Number of best fragments - Number of ions with highest intensities from each scan to be visualized.
         <br>For example 5(for each scan 5 ions with highest intensities will be plotted).</li>
-    <li>Base peak percent, % - Ions with intensity values lower than the given percent of base peak intensity will be plotted.
-        <br>For example 95(ions with intensity values lower than 0.95 multiplied by base peak intensity will not be plotted).</li>
+    <li>Base peak percent, % - Sets the minimum fragment intensity relative to the base peak of each scan. At 95%, the plot shows fragments at or above 95% of the base peak intensity.</li>
     <li>Intensity threshold - Ions having intensities lower than the given value will not be plotted.
         <br>For example 6.0E6(ions with intensity values lower than 6.0E6 will not be plotted).</li>
 </ul>
@@ -90,21 +93,21 @@ fragmentation filtering: <!-- markdown-link-check-disable-next-line -->
 
 ## **Functionality**
 
-This plot is using the third part library JfreeChart for its basic functionality.
-<ul>
-<li>Drag the mouse from left to right - selecting the area to zoom</li>
-<li>Drag the mouse from right to left - zoom out</li>
-<li>Select combo boxes below - change axes types</li>
-<li>Hold the mouse on data point - show detailed information in a tooltip</li>
-<li>Double click on data point - show spectrum plot</li>
-<li><img src="img/highlight_points_btn.png"> - highlight points representing ions with specific
-values given by input ranges (Note: colors of range input boxes determine the highlighting color,
-green color denotes ions satisfying both ranges)</li>
-<img src = "img/msms_plot_highlight.png" style="width:60%;">
-<li><img src="img/sort_z_asc_btn.png"> - show intense points in front</li>
-<img src = "img/msms_plot_sortz_asc.png" style="width:60%;">
-<li><img src="img/sort_z_desc_btn.png"> - show pale points in front</li>
-<img src = "img/msms_plot_sortz_desc.png" style="width:60%;">
-</ul>
+- Drag from left to right over the plot to zoom in and from right to left to reset the zoom.
+- Use the menus beneath the plot to change the axes.
+- Hover over a point for details and double-click to open its spectrum.
+- Select ![Highlight points](img/highlight_points_btn.png) to set up to two ranges, then choose
+  **Apply**. The first range is red and the second is purple. Green marks points in both ranges.
+  In the example, the retention time is 2.50–5.50 min and the neutral loss is 150–250 Da.
+
+    [![Highlight dialog and scatter plot with red, purple, and green points](img/msms_plot_highlight.png)](img/msms_plot_highlight.png)
+
+- Select ![Sort with intense points in front](img/sort_z_asc_btn.png) to bring intense points to the front.
+
+    [![The example zoomed into 3.2–6.0 min, with dark, intense points drawn in front](img/msms_plot_sortz_asc.png)](img/msms_plot_sortz_asc.png)
+
+- Select ![Sort with pale points in front](img/sort_z_desc_btn.png) to bring pale points to the front.
+
+    [![The same ranges with pale points drawn in front, obscuring some of the intense points](img/msms_plot_sortz_desc.png)](img/msms_plot_sortz_desc.png)
 
 {{ git_page_authors }}

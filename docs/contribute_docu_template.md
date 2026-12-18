@@ -45,9 +45,12 @@ Provide here a concise description of the module functioning principles and usag
 
 
 ## Parameters
-![Example image description](img/contribute/example_dialog.png)
+[![The Setup button for Extract sample metadata in Import MS data points to the separate settings window with its mapping controls and preview](img/contribute/example_dialog.png)](img/contribute/example_dialog.png)
 
-Screenshot of the module dialog should contain default values. If multiple sub dialogs are available from parameters, either create one or multiple dialog images.
+Show the module's default settings. If a control reveals more settings, show where to open
+them and what opens, keeping the examples in the order readers use them.
+In this example, **Setup...** opens the [Extract sample metadata](module_docs/io/data-import.md#extract-sample-metadata)
+window. The preview highlights the part of each filename used for the **Sample group** column.
 
 Provide here a concise description of each processing parameter. Where possible, provide default values and/or recommended values to start the tuning from.
 
