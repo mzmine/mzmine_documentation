@@ -21,7 +21,7 @@
       
       
       <link rel="icon" href="../../assets/images/favicon.png">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
     
     
       
@@ -53,7 +53,7 @@
     
       <link rel="stylesheet" href="../../css/extra.css">
     
-    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
     
       
 
@@ -3646,6 +3646,34 @@
   
   
     <li class="md-nav__item">
+      <a href="../../module_docs/filter_duplicate_features_gc_ei/gc-ei-duplicate-filter.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    GC-EI duplicate row filter
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../../module_docs/feature_list_row_filter/feature_list_rows_filter.html" class="md-nav__link">
         
   
@@ -4240,6 +4268,34 @@
     
   
     Same RT and m/z range gap filler
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../module_docs/gapfill_gc_ei/gc-ei-gap-filling.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    GC-EI gap filling
   
 
     
@@ -6289,6 +6345,28 @@
   
 </li>
         
+          <li class="md-nav__item">
+  <a href="#gap-filling" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Gap filling
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#duplicate-filtering" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Duplicate filtering
+      
+    </span>
+  </a>
+  
+</li>
+        
       </ul>
     </nav>
   
@@ -7756,6 +7834,28 @@
   
 </li>
         
+          <li class="md-nav__item">
+  <a href="#gap-filling" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Gap filling
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#duplicate-filtering" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Duplicate filtering
+      
+    </span>
+  </a>
+  
+</li>
+        
       </ul>
     </nav>
   
@@ -7841,11 +7941,17 @@ The grouping results in a cleaned up feature list as well as high quality deconv
 <h3 id="gc-aligner">GC aligner<a class="headerlink" href="#gc-aligner" title="Permanent link">&para;</a></h3>
 <p>This module aligns detected features in different samples through a match score. The score is calculated based on the retention time and spectral similarity of each feature. 
 For more information, see the <a href="../../module_docs/align_gcei/align_gc_ei.html">GC aligner</a> module. </p>
+<h3 id="gap-filling">Gap filling<a class="headerlink" href="#gap-filling" title="Permanent link">&para;</a></h3>
+<p>After alignment, compounds that were not detected in some samples leave gaps in the feature list. The GC-EI gap filling re-detects the most intense signals of each row's deconvoluted spectrum in these samples
+and only fills a gap if all of them co-elute. For more information, see the <a href="../../module_docs/gapfill_gc_ei/gc-ei-gap-filling.html">GC-EI gap filling</a> module.</p>
+<h3 id="duplicate-filtering">Duplicate filtering<a class="headerlink" href="#duplicate-filtering" title="Permanent link">&para;</a></h3>
+<p>A compound may still be split into several rows, e.g., if different quantifier ions were picked in different samples. The GC-EI duplicate row filter merges rows with similar retention time and similar deconvoluted spectra into the best row.
+For more information, see the <a href="../../module_docs/filter_duplicate_features_gc_ei/gc-ei-duplicate-filter.html">GC-EI duplicate row filter</a> module.</p>
 <h2 id="annotation-filtering-statistics-and-export">Annotation, Filtering, Statistics and Export<a class="headerlink" href="#annotation-filtering-statistics-and-export" title="Permanent link">&para;</a></h2>
 <p>Depending on the downstream analyses, there are several options which are accessible through the <strong>Feature list methods</strong> menu. Annotate compounds using <a href="../../module_docs/id_spectral_library_search/spectral_library_search.html">spectral library search</a>,
 apply various filtering criteria, explore the results using the statistics dashboard, or export the results.</p>
 <h2 id="page-contributors">Page Contributors<a class="headerlink" href="#page-contributors" title="Permanent link">&para;</a></h2>
-<p><span class='git-page-authors git-authors'><a href="mailto:ansgar.korf@mzio.io">Ansgar Korf</a>, <a href="mailto:rschmid1789@gmail.com">Robin Schmid</a></span></p>
+<p><span class='git-page-authors git-authors'><a href="mailto:ansgar.korf@mzio.io">Ansgar Korf</a>, <a href="mailto:rschmid1789@gmail.com">Robin Schmid</a>, <a href="mailto:steffen.heuckeroth@mzio.io">Steffen Heuckeroth</a></span></p>
 
 
 
@@ -7866,7 +7972,7 @@ apply various filtering criteria, explore the results using the statistics dashb
     <span class="md-icon" title="Last update">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1zM12.5 7v5.2l4 2.4-1 1L11 13V7zM11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2z"/></svg>
     </span>
-    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-datetime" title="August 15, 2025 19:03:26 UTC">August 15, 2025 19:03:26</span>
+    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-datetime" title="December 18, 2026 13:17:35 UTC">December 18, 2026 13:17:35</span>
   </span>
 
     
@@ -7883,7 +7989,8 @@ apply various filtering criteria, explore the results using the statistics dashb
     <nav>
       
         <a href="mailto:ansgar.korf@mzio.io">Ansgar Korf</a>, 
-        <a href="mailto:rschmid1789@gmail.com">Robin Schmid</a>
+        <a href="mailto:rschmid1789@gmail.com">Robin Schmid</a>, 
+        <a href="mailto:steffen.heuckeroth@mzio.io">Steffen Heuckeroth</a>
     </nav>
   </span>
 
