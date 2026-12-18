@@ -13,6 +13,10 @@ The workflow proposed herein is intended as a general pipeline for untargeted LC
 The magenta steps only refer to ion mobility data processing and are omitted here.
 
 
+The [LC-MS/MS lipidomics guide](../lipidomics/lc-msms-lipidomics.md) follows a plasma sample
+from raw data to two lipid annotations and shows how to prepare a DDA or DIA batch for your
+own samples.
+
 ## Raw data processing
 The raw data processing consists of essentially two steps: [Data import](../../module_docs/io/data-import.md#ms-data) and [Mass detection](../../module_docs/featdet_mass_detection/mass-detection.md)
   

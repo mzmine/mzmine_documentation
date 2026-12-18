@@ -2,7 +2,7 @@
 
 ## Description
 
-:material-menu-open: **Feature list methods → Processing → Assign MS2 to feature**
+:material-menu-open: **Feature list methods → Processing → Group MS2 scans with features**
 
 This module pairs MS2 (fragmentation) scans with features in a feature list. For each feature,
 all MS2 scans whose precursor m/z and retention time fall within the configured tolerances are
