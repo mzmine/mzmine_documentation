@@ -49,6 +49,14 @@ Feature alignment enables alignment of corresponding features across multiple sa
 This module aligns detected features in different samples through a match score. The score is calculated based on the retention time and spectral similarity of each feature. 
 For more information, see the [GC aligner](../../module_docs/align_gcei/align_gc_ei.md) module. 
 
+### Gap filling
+After alignment, compounds that were not detected in some samples leave gaps in the feature list. The GC-EI gap filling re-detects the most intense signals of each row's deconvoluted spectrum in these samples
+and only fills a gap if all of them co-elute. For more information, see the [GC-EI gap filling](../../module_docs/gapfill_gc_ei/gc-ei-gap-filling.md) module.
+
+### Duplicate filtering
+A compound may still be split into several rows, e.g., if different quantifier ions were picked in different samples. The GC-EI duplicate row filter merges rows with similar retention time and similar deconvoluted spectra into the best row.
+For more information, see the [GC-EI duplicate row filter](../../module_docs/filter_duplicate_features_gc_ei/gc-ei-duplicate-filter.md) module.
+
 ## Annotation, Filtering, Statistics and Export
 Depending on the downstream analyses, there are several options which are accessible through the **Feature list methods** menu. Annotate compounds using [spectral library search](../../module_docs/id_spectral_library_search/spectral_library_search.md),
 apply various filtering criteria, explore the results using the statistics dashboard, or export the results.
