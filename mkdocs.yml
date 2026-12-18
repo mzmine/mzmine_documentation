@@ -9,6 +9,8 @@ validation:
   links:
     not_found: warn
     anchors: warn
+    absolute_links: relative_to_docs
+    unrecognized_links: warn
 
 nav:
   - Home page: index.md

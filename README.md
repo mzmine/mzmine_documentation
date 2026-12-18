@@ -20,6 +20,12 @@ Run the strict documentation build, including internal file and anchor validatio
 
 The generated site is written to `site/`. Both `site/` and `.venv/` are ignored by Git.
 
+The pull request build uses this same check. MkDocs reports the source page
+and destination for missing files and anchors. Link to a local Markdown file
+and add its heading fragment, for example `[See installation](getting_started.md#install-update)`
+from a page in the same directory. Check third-party URLs separately when you
+add or change them.
+
 ## Documentation versions
 
 The published site is versioned with [mike](https://github.com/jimporter/mike). Every version
