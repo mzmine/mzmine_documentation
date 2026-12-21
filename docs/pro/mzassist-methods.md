@@ -60,7 +60,7 @@ tell mzassist what you changed so it can use the current settings.
 
 **Library search** matches your measured spectra to an existing library. Tell mzassist which library
 to use, review the matching settings, and inspect the spectral evidence for important hits.
-Use the [spectral-library search guide](../module_docs/id_spectral_library_search/spectral_library_search.md).
+Use the [spectral-library search guide](../module_docs/id_mzatlas_library_search/mzatlas.md).
 
 **Library generation** creates a library from known reference standards. Prepare the raw data and
 compound CSV, map the compound identifiers and mass information, and choose an export destination.

@@ -5,13 +5,15 @@ compound database annotations, lipid annotations, and manual annotation.
 
 ## Spectral library matches
 
-To annotate compounds by matching experimental **MS2 (or MSn)** spectra against spectral libraries
-using
-the [Spectral library search](../module_docs/id_spectral_library_search/spectral_library_search.md)
-module. mzmine supports several open library formats (see
-[here](../module_docs/id_spectral_library_search/spectral_library_search.md#downloads-for-open-spectral-libraries))
-and also features a [workflow](../workflows/librarygeneration/library_generation.md) to build your
-own spectral libraries.
+To annotate compounds by matching experimental **MS2 (or MSn)** or GC-EI-MS spectra against
+spectral libraries, use the
+[Spectral library search](../module_docs/id_mzatlas_library_search/mzatlas.md) module. mzmine
+supports several open library formats (see
+[supported spectral libraries](../module_docs/io_spectral_library_import/supported_spectral_libraries.md))
+and [mzatlas databases](../module_docs/tools_mzatlas_databases/mzatlas_databases.md)
+such as the NIST library. mzmine also features a
+[workflow](../workflows/librarygeneration/library_generation.md) to build your own spectral
+libraries.
 
 ## Compound database annotations
 

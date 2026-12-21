@@ -214,7 +214,7 @@ Influences batch steps:
 [Chromatogram builder](module_docs/lc-ms_featdet/featdet_adap_chromatogram_builder/adap-chromatogram-builder.md),
 [Gap filling](module_docs/gapfill_peak_finder/gap-filling.md),
 [Lipid annotation (MS2)](module_docs/id_lipid_annotation/lipid-annotation.md),
-[Spectral library search](module_docs/id_spectral_library_search/spectral_library_search.md),
+[Spectral library search](module_docs/id_mzatlas_library_search/mzatlas.md),
 [Spectral/ Molecular Networking](module_docs/group_spectral_net/molecular_networking.md),
 DIA MS2 grouping (todo documentation)
 
@@ -292,10 +292,12 @@ Select if you want to annotate lipids. Lipid database scope can be defined in th
 #### Spectral library files
 
 Select all spectral libraries to import and use during spectral library matching to annotate
-compounds in the final aligned feature list.
+compounds in the final aligned feature list. See
+[supported spectral libraries](module_docs/io_spectral_library_import/supported_spectral_libraries.md)
+for the supported formats and downloads of open libraries.
 
 Influences batch steps:
-[Spectral library search](module_docs/id_spectral_library_search/spectral_library_search.md)
+[Spectral library search](module_docs/id_mzatlas_library_search/mzatlas.md)
 
 Influences batch steps:
 [Local compound database](module_docs/id_prec_local_cmpd_db/local-cmpd-db-search.md)
@@ -324,7 +326,7 @@ parameters.
 #### DDA
 
 The data-dependent acquisition workflow is the default non target workflow. We recommend to also use
-this workflow for targeted analysis and combine it with the [Local compound database search](module_docs/id_prec_local_cmpd_db/local-cmpd-db-search.md) or [Spectral library search](module_docs/id_spectral_library_search/spectral_library_search.md) annotation modules.
+this workflow for targeted analysis and combine it with the [Local compound database search](module_docs/id_prec_local_cmpd_db/local-cmpd-db-search.md) or [Spectral library search](module_docs/id_mzatlas_library_search/mzatlas.md) annotation modules.
 
 #### DIA
 

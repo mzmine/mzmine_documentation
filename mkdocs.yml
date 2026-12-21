@@ -165,7 +165,9 @@ nav:
           - Precursor search in local spectral MS/MS library: module_docs/id_prec_local_spectra_lib/local-spectra-lib-search.md
           - Manual compound annotation: module_docs/id_addmanualcomp/manual-annotation.md
       - Spectra search:
-          - Spectral library search: module_docs/id_spectral_library_search/spectral_library_search.md
+          - Supported spectral libraries: module_docs/io_spectral_library_import/supported_spectral_libraries.md
+          - Spectral library search: module_docs/id_mzatlas_library_search/mzatlas.md
+          - Spectral library search (legacy): module_docs/id_spectral_library_search/spectral_library_search.md
           - Analog spectral library search: module_docs/id_spectral_library_analog_search/analog-spectral-library-search.md
           - NIST MS search: module_docs/id_spectra_NIST/NIST-ms-search.md
           - Chemical formula prediction: module_docs/id_spectra_chem_formula/chem-formula-pred.md
@@ -222,6 +224,7 @@ nav:
 
   - Tools:
       - SIMSEF scheduler: module_docs/tools_simsef/simsef.md
+      - mzatlas databases: module_docs/tools_mzatlas_databases/mzatlas_databases.md
       - Spectral library to feature list: module_docs/tools_spectral_library_to_feature_list/spectral_library_to_feature_list.md
       - Save current batch: module_docs/batch_autosave/autosave_batch.md
       - Estimate parameters (wizard): module_docs/wizard_optimizer/wizard_estimate.md
