@@ -6084,6 +6084,17 @@
   
 </li>
       
+        <li class="md-nav__item">
+  <a href="#region-extraction" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Region extraction and compounds
+      
+    </span>
+  </a>
+  
+</li>
+      
     </ul>
   
 </nav>
@@ -7707,6 +7718,17 @@
   
 </li>
       
+        <li class="md-nav__item">
+  <a href="#region-extraction" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Region extraction and compounds
+      
+    </span>
+  </a>
+  
+</li>
+      
     </ul>
   
 </nav>
@@ -7728,7 +7750,9 @@
 
 
 <h1 id="statistics-dashboard">Statistics dashboard<a class="headerlink" href="#statistics-dashboard" title="Permanent link">&para;</a></h1>
-<p>The statistics dashboard gives you an overview of your dataset. The statistical insight is directly linked to the raw features, giving you direct access to the significant differences in your samples. Nevertheless, the dashboard is not meant to substitute downstream statistical analysis.</p>
+<p>The statistics dashboard gives you an overview of your dataset. The statistical insight is directly
+linked to the raw features, giving you direct access to the significant differences in your samples.
+Nevertheless, the dashboard is not meant to substitute downstream statistical analysis.</p>
 <div class="admonition warning">
 <p class="admonition-title">Warning</p>
 <p>The description here will be held in simple terms. For a more in-depth description refer to other sources.</p>
@@ -7739,33 +7763,93 @@
 </div>
 <h2 id="principal-component-analysis-pca">Principal component analysis (PCA)<a class="headerlink" href="#principal-component-analysis-pca" title="Permanent link">&para;</a></h2>
 <h3 id="plot-description">Plot description<a class="headerlink" href="#plot-description" title="Permanent link">&para;</a></h3>
-<p>Principal component analysis is a type of unsupervised, multivariate statistics, meaning multiple variables (here features) are analysed for each observation (sample/data file).
-The PCA will find features that show the most variance in your sample set and then cluster your samples based on the abundance of the features.</p>
-<p>The PCA consists of two plot, the Scores plot [1] and the Loadings plot [2]. The scores plot shows how your samples (= data files) have been clustered by the PCA. Each dot represents a single data file.
-The loadings plot shows how "<em>responsible</em>" the features are for the clustering. Each dot represents a single row (= multiple features across all your samples).</p>
-<p>Notice the identical axis titles in the Scores and Loadings plot. In general this means that features with a high x-axis value in the Loadings plot are responsible for shifting the data files in the scores plot towards high x-axis values. (The same counts for the y-axis)</p>
-<p>As seen in the screenshot, a feature on the right side of the loadings plot is selected. The scores plot shows that the "M1" group samples (blue) are located on the right. The bar chart [3] shows that the selected feature is upregulated on the in the "M1" group (blue) and downregulated in the "PA14" group (black), which is shifted to the left in the Scores plot [1].</p>
+<p>Principal component analysis is a type of unsupervised, multivariate statistics, meaning multiple
+variables (here features) are analysed for each observation (sample/data file).
+The PCA will find features that show the most variance in your sample set and then cluster your
+samples based on the abundance of the features.</p>
+<p>The PCA consists of two plot, the Scores plot [1] and the Loadings plot [2]. The scores plot shows
+how your samples (= data files) have been clustered by the PCA. Each dot represents a single data
+file.
+The loadings plot shows how "<em>responsible</em>" the features are for the clustering. Each dot represents
+a single row (= multiple features across all your samples).</p>
+<p>Notice the identical axis titles in the Scores and Loadings plot. In general this means that
+features with a high x-axis value in the Loadings plot are responsible for shifting the data files
+in the scores plot towards high x-axis values. (The same counts for the y-axis)</p>
+<p>As seen in the screenshot, a feature on the right side of the loadings plot is selected. The scores
+plot shows that the "M1" group samples (blue) are located on the right. The bar chart [3] shows that
+the selected feature is upregulated on the in the "M1" group (blue) and downregulated in the "PA14"
+group (black), which is shifted to the left in the Scores plot [1].</p>
 <p><img alt="pca-plot" src="stats_pca.png" /></p>
 <h3 id="controls">Controls<a class="headerlink" href="#controls" title="Permanent link">&para;</a></h3>
-<p><strong>Scaling</strong> Defines how the intesities of features are scaled before the PCA. All scaling methods perform mean-centering prior to scaling. <strong>Auto scaling</strong> scales by the standard deviation in a row and is the most common scaling method. <strong>Range scaling</strong> scales all features to values between -1 and 1, meaning every feature is equally important for the grouping. <strong>Pareto scaling</strong> scales by the square root of the standard deviation of the intensity in a row. This is common in metabolomics, but puts more emphasis ob the absolute intensity than auto scaling.</p>
-<p><strong>Missing values imputations</strong>: Defines how missing values (= no feature detected) are handled. Since missing values are not allowed in PCAs, they must be replaced by something. <strong>1/5 of  minimum</strong> assumes that the detector was not sensitive enough to detect something, but that there may be something below the LOD. <strong>Zero</strong> imputes missing values with 0 (less common).</p>
-<p><strong>Domain PC</strong> and <strong>Range PC</strong> define the axis in the plots. The dimensionality reduction by PCA creates more than one possible projections. In your dataset, more than principle component (PC)1 and PC2 may be relevant. The PCs are sorted by how much of the variance they expain in your dataset.</p>
-<p><strong>Coloring</strong> Selects a metadata column to color your samples in the Scores plot. This information has no influence on the grouping, since PCA is performed without any metadata.</p>
+<p><strong>Scaling</strong> Defines how the intesities of features are scaled before the PCA. All scaling methods
+perform mean-centering prior to scaling. <strong>Auto scaling</strong> scales by the standard deviation in a row
+and is the most common scaling method. <strong>Range scaling</strong> scales all features to values between -1
+and 1, meaning every feature is equally important for the grouping. <strong>Pareto scaling</strong> scales by the
+square root of the standard deviation of the intensity in a row. This is common in metabolomics, but
+puts more emphasis ob the absolute intensity than auto scaling.</p>
+<p><strong>Missing values imputations</strong>: Defines how missing values (= no feature detected) are handled.
+Since missing values are not allowed in PCAs, they must be replaced by something. <strong>1/5 of minimum</strong>
+assumes that the detector was not sensitive enough to detect something, but that there may be
+something below the LOD. <strong>Zero</strong> imputes missing values with 0 (less common).</p>
+<p><strong>Domain PC</strong> and <strong>Range PC</strong> define the axis in the plots. The dimensionality reduction by PCA
+creates more than one possible projections. In your dataset, more than principle component (PC)1 and
+PC2 may be relevant. The PCs are sorted by how much of the variance they expain in your dataset.</p>
+<p><strong>Coloring</strong> Selects a metadata column to color your samples in the Scores plot. This information
+has no influence on the grouping, since PCA is performed without any metadata.</p>
 <p><strong>Abundance</strong> Select which abundance measure shall be used to perform the PCA. Height or area.</p>
-<p><strong>Sample types</strong> Defines which sample types are used for the PCA. mzmine automagically detects the type of your sample by its naming. If the sampel name contains <em>blank</em> or <em>QC</em> mzmine will pick that up. The sample types can be set in the metadata table (CTRL + M).</p>
+<p><strong>Sample types</strong> Defines which sample types are used for the PCA. mzmine automagically detects the
+type of your sample by its naming. If the sampel name contains <em>blank</em> or <em>QC</em> mzmine will pick that
+up. The sample types can be set in the metadata table (CTRL + M).</p>
 <h2 id="volcano-plot">Volcano Plot<a class="headerlink" href="#volcano-plot" title="Permanent link">&para;</a></h2>
 <h3 id="plot-description_1">Plot description<a class="headerlink" href="#plot-description_1" title="Permanent link">&para;</a></h3>
-<p>The Volcano plot is a univariate statistical method to compare two sample groups. <strong>Each group must have at least 2 samples.</strong> To achieve this, the significance of the fold change difference (-log10(p)) is plotted against the log2 of the fold change between two groups (= avg(grp1)/avg(grp2)). </p>
-<p>To be classified as a significant change, the p-Value is usually set at 0.05. This means that the possibility for this change to happen randomly is lower than 5 percent. This "border" is shown in the plot by a horizontal marker. In simple terms, this means that a feature has different intensities in the two groups, while the standard deviation within a group is small.</p>
-<p>The two vertical markers at -1 (=log2(1/2)) and 1 (=log2(2/1)) indicate a down- or upregulation by a factor of two.</p>
+<p>The Volcano plot is a univariate statistical method to compare two sample groups. <strong>Each group must
+have at least 2 samples.</strong> To achieve this, the significance of the fold change difference (-log10
+(p)) is plotted against the log2 of the fold change between two groups (= avg (grp1)/avg (grp2)).</p>
+<p>To be classified as a significant change, the p-Value is usually set at 0.05. This means that the
+possibility for this change to happen randomly is lower than 5 percent. This "border" is shown in
+the plot by a horizontal marker. In simple terms, this means that a feature has different
+intensities in the two groups, while the standard deviation within a group is small.</p>
+<p>The two vertical markers at -1 (=log2 (1/2)) and 1 (=log2 (2/1)) indicate a down- or upregulation by
+a factor of two.</p>
 <p><img alt="volcano.png" src="stats_volcano.png" /></p>
 <h4 id="controls_1">Controls<a class="headerlink" href="#controls_1" title="Permanent link">&para;</a></h4>
-<p><strong>p-Value</strong> Controls the marker of the p value for features to be significant. All features below this p-Value (= above this marker, meaning significantly changed) are drawn as filled dots. All features below this marker (= higher p value, not significant) are drawn as outlined circles.</p>
+<p><strong>p-Value</strong> Controls the marker of the p value for features to be significant. All features below
+this p-Value (= above this marker, meaning significantly changed) are drawn as filled dots. All
+features below this marker (= higher p value, not significant) are drawn as outlined circles.</p>
 <p><strong>Abundance measure</strong> Define if height or area shall be used for the statistics.</p>
-<p><strong>Test type</strong> Define which test shall be used to calculate the p-Values. Only T-Test is available for now.</p>
+<p><strong>Test type</strong> Define which test shall be used to calculate the p-Values. Only T-Test is available
+for now.</p>
 <p><strong>Metadata column</strong> Select which metadata column shall be used to read the sample groups.</p>
-<p><strong>Test type</strong> Define if the samples originiate from a paired or unpaired experiment. Unpaired is the default and means that the, e.g., two sets of bacterial strains were taken for this analysis, in which one set was treated and the other one was not treated. Paired means that the test originates from a single set of, e.g., bacterial strains, which was untreated before and treated afterward (with samples being taken before and after the treatment). Paired testing requires equal group size.</p>
-<p><strong>Group A</strong> and <strong>Group B</strong> define the two groups in the <strong>Metadata column</strong> that are being compared in the volcano plot.</p>
+<p><strong>Test type</strong> Define if the samples originiate from a paired or unpaired experiment. Unpaired is the
+default and means that the, e.g., two sets of bacterial strains were taken for this analysis, in
+which one set was treated and the other one was not treated. Paired means that the test originates
+from a single set of, e.g., bacterial strains, which was untreated before and treated afterward
+(with samples being taken before and after the treatment). Paired testing requires equal group size.</p>
+<p><strong>Group A</strong> and <strong>Group B</strong> define the two groups in the <strong>Metadata column</strong> that are being compared
+in the volcano plot.</p>
+<h2 id="region-extraction">Region extraction and compounds<a class="headerlink" href="#region-extraction" title="Permanent link">&para;</a></h2>
+<p>If the feature list has
+a <a href="../../module_docs/group_compound_grouping/compound_grouping.html">compound list</a>,
+the feature table in the dashboard can switch between <strong>Compounds</strong>, <strong>All major ions</strong> and <strong>All
+feature rows</strong>. The PCA and the volcano plot are calculated on the rows of this selection.</p>
+<p>Extracting a region (<strong>PCA loadings region extraction</strong> and <strong>Volcano plot region extraction</strong>)
+works on the selected setting in the feature table (Compounds, All major ions, All feature rows).
+The compound grouping is left intact.</p>
+<ul>
+<li><strong>Compounds</strong>: each point is a compound. A compound inside a region is extracted as its member
+  feature rows, so the result is a regular feature list.</li>
+<li><strong>All major ions</strong>: each point is a member row of a compound. Only the rows inside a region are
+  extracted.</li>
+<li><strong>All feature rows</strong>: each point is a feature list row, as for feature lists without compound
+  list.</li>
+</ul>
+<p>The new feature list keeps the compound grouping of the extracted rows. Members that were not
+extracted are removed from their compound, and compounds without extracted members are removed.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>Without a compound list, all feature rows are used. Batches saved before the <strong>Row selection</strong>
+parameter existed also use all feature rows.</p>
+</div>
 
 
 
@@ -7786,7 +7870,7 @@ The loadings plot shows how "<em>responsible</em>" the features are for the clus
     <span class="md-icon" title="Last update">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1zM12.5 7v5.2l4 2.4-1 1L11 13V7zM11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2z"/></svg>
     </span>
-    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-datetime" title="April 9, 2025 13:30:39 UTC">April 9, 2025 13:30:39</span>
+    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-datetime" title="December 21, 2026 12:10:35 UTC">December 21, 2026 12:10:35</span>
   </span>
 
     
@@ -7797,12 +7881,13 @@ The loadings plot shows how "<em>responsible</em>" the features are for the clus
   <span class="md-source-file__fact">
     <span class="md-icon" title="Contributors">
       
-        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 4a4 4 0 0 1 4 4 4 4 0 0 1-4 4 4 4 0 0 1-4-4 4 4 0 0 1 4-4m0 10c4.42 0 8 1.79 8 4v2H4v-2c0-2.21 3.58-4 8-4"/></svg>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 5.5A3.5 3.5 0 0 1 15.5 9a3.5 3.5 0 0 1-3.5 3.5A3.5 3.5 0 0 1 8.5 9 3.5 3.5 0 0 1 12 5.5M5 8c.56 0 1.08.15 1.53.42-.15 1.43.27 2.85 1.13 3.96C7.16 13.34 6.16 14 5 14a3 3 0 0 1-3-3 3 3 0 0 1 3-3m14 0a3 3 0 0 1 3 3 3 3 0 0 1-3 3c-1.16 0-2.16-.66-2.66-1.62a5.54 5.54 0 0 0 1.13-3.96c.45-.27.97-.42 1.53-.42M5.5 18.25c0-2.07 2.91-3.75 6.5-3.75s6.5 1.68 6.5 3.75V20h-13zM0 20v-1.5c0-1.39 1.89-2.56 4.45-2.9-.59.68-.95 1.62-.95 2.65V20zm24 0h-3.5v-1.75c0-1.03-.36-1.97-.95-2.65 2.56.34 4.45 1.51 4.45 2.9z"/></svg>
       
     </span>
     <nav>
       
-        <a href="mailto:steffen.heuckeroth@gmx.de">Steffen Heuckeroth</a>
+        <a href="mailto:steffen.heuckeroth@gmx.de">Steffen Heuckeroth</a>, 
+        <a href="mailto:steffen.heuckeroth@mzio.io">Steffen Heuckeroth</a>
     </nav>
   </span>
 
