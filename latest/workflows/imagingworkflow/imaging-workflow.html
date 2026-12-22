@@ -14,7 +14,7 @@
         <link rel="prev" href="../gcmsworkflow/gcms-workflow.html">
       
       
-        <link rel="next" href="../batch_processing/batch-processing.html">
+        <link rel="next" href="lc-msms-ion-images.html">
       
       
         
@@ -25,7 +25,7 @@
     
     
       
-        <title>Untargeted MS imaging workflow - mzmine documentation</title>
+        <title>Detect features and view ion images - mzmine documentation</title>
       
     
     
@@ -129,7 +129,7 @@
         <div class="md-header__topic" data-md-component="header-topic">
           <span class="md-ellipsis">
             
-              Untargeted MS imaging workflow
+              Detect features and view ion images
             
           </span>
         </div>
@@ -6276,6 +6276,55 @@
   
   
   
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_16_5" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_16_5" id="__nav_16_5_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Untargeted MS imaging workflow
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_16_5_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_16_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Untargeted MS imaging workflow
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+    
+  
+  
+  
     <li class="md-nav__item md-nav__item--active">
       
       <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
@@ -6291,7 +6340,7 @@
   <span class="md-ellipsis">
     
   
-    Untargeted MS imaging workflow
+    Detect features and view ion images
   
 
     
@@ -6309,7 +6358,7 @@
   <span class="md-ellipsis">
     
   
-    Untargeted MS imaging workflow
+    Detect features and view ion images
   
 
     
@@ -6338,18 +6387,7 @@
   <a href="#supported-data-formats" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Supported data formats
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#procedure-overview" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Procedure overview
+        Import your imaging data
       
     </span>
   </a>
@@ -6360,7 +6398,7 @@
   <a href="#raw-data-import-and-processing" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Raw data import and processing
+        Inspect a spectrum and view your first ion image
       
     </span>
   </a>
@@ -6371,7 +6409,7 @@
   <a href="#feature-detection" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Feature detection
+        Build an imaging feature list
       
     </span>
   </a>
@@ -6379,43 +6417,66 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#isotope-pattern-and-annotation" class="md-nav__link">
+  <a href="#check-a-detected-feature-against-the-raw-image" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Isotope pattern and annotation
+        Check a detected feature against the raw image
       
     </span>
   </a>
   
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#co-localization" class="md-nav__link">
+    <nav class="md-nav" aria-label="Check a detected feature against the raw image">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#reproduce-the-imzml-feature" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Co-localization
+        Reproduce the imzML feature
       
     </span>
   </a>
   
 </li>
+        
+      </ul>
+    </nav>
+  
+</li>
       
         <li class="md-nav__item">
+  <a href="#interpret-a-feature" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What evidence do you have for this ion?
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="What evidence do you have for this ion?">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
   <a href="#lc-image-aligner" class="md-nav__link">
     <span class="md-ellipsis">
       
-        LC-Image aligner
+        If you also have LC-MS/MS data from the same specimen
       
     </span>
   </a>
   
 </li>
+        
+      </ul>
+    </nav>
+  
+</li>
       
         <li class="md-nav__item">
-  <a href="#feature-filtering" class="md-nav__link">
+  <a href="#published-maldi-example" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Feature filtering
+        MALDI protocol and webinar
       
     </span>
   </a>
@@ -6425,6 +6486,42 @@
     </ul>
   
 </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="lc-msms-ion-images.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Match LC-MS/MS features to ion images
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
       
     </li>
   
@@ -7771,18 +7868,7 @@
   <a href="#supported-data-formats" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Supported data formats
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#procedure-overview" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Procedure overview
+        Import your imaging data
       
     </span>
   </a>
@@ -7793,7 +7879,7 @@
   <a href="#raw-data-import-and-processing" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Raw data import and processing
+        Inspect a spectrum and view your first ion image
       
     </span>
   </a>
@@ -7804,7 +7890,7 @@
   <a href="#feature-detection" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Feature detection
+        Build an imaging feature list
       
     </span>
   </a>
@@ -7812,43 +7898,66 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#isotope-pattern-and-annotation" class="md-nav__link">
+  <a href="#check-a-detected-feature-against-the-raw-image" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Isotope pattern and annotation
+        Check a detected feature against the raw image
       
     </span>
   </a>
   
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#co-localization" class="md-nav__link">
+    <nav class="md-nav" aria-label="Check a detected feature against the raw image">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#reproduce-the-imzml-feature" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Co-localization
+        Reproduce the imzML feature
       
     </span>
   </a>
   
 </li>
+        
+      </ul>
+    </nav>
+  
+</li>
       
         <li class="md-nav__item">
+  <a href="#interpret-a-feature" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What evidence do you have for this ion?
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="What evidence do you have for this ion?">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
   <a href="#lc-image-aligner" class="md-nav__link">
     <span class="md-ellipsis">
       
-        LC-Image aligner
+        If you also have LC-MS/MS data from the same specimen
       
     </span>
   </a>
   
 </li>
+        
+      </ul>
+    </nav>
+  
+</li>
       
         <li class="md-nav__item">
-  <a href="#feature-filtering" class="md-nav__link">
+  <a href="#published-maldi-example" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Feature filtering
+        MALDI protocol and webinar
       
     </span>
   </a>
@@ -7875,68 +7984,162 @@
   
 
 
-<h1 id="imaging-workflow">Imaging Workflow<a class="headerlink" href="#imaging-workflow" title="Permanent link">&para;</a></h1>
-<p>This page describes the mzmine workflow for non targeted feature detection in imaging datasets. The
-workflow is designed for MS imaging data and tested with matrix-assisted laser
-desorption/ionisation (MALDI)-MS data.</p>
-<div class="admonition tip">
-<p class="admonition-title">Tip</p>
-<p>This workflow produces <a href="../../module_docs/lc-ms_featdet/featdet_results/featdet_results.html"><strong>Feature lists</strong></a> 
-as their result. Feature lists are a central part in visualizing the results in the 
-<a href="../../visualization_modules/statistics_dashboard/statistics_dashboard.html"><strong>Statistics dashboard</strong></a> 
-and in the <a href="../../visualization_modules/interactive_ion_id_netw/interactive_ion_id_netw.html"><strong>Interactive network visualizer</strong></a>. </p>
-</div>
-<h2 id="supported-data-formats">Supported data formats<a class="headerlink" href="#supported-data-formats" title="Permanent link">&para;</a></h2>
-<p>This workflow requires the spatial coordinates to be provided in the raw data file, which is the
-case in for the open-source imzML format. The native Bruker .d folders (with .tsf and .tdf data
-files) are also supported. Please note that ion mobility spectrometry (IMS) only supported in the
-native Bruker (tdf) format and not supported in imzML data.</p>
-<h2 id="procedure-overview">Procedure overview<a class="headerlink" href="#procedure-overview" title="Permanent link">&para;</a></h2>
-<p>The general procedure is similar to the <a href="../lcmsworkflow/lcms-workflow.html">LC-MS workflow</a>.
-The raw data is imported and noise is
-removed (<a href="#raw-data-import-and-processing">raw data processing</a>) prior
-to <a href="#feature-detection">feature detection</a>. Afterwards, multiple <a href="#feature-filtering">filters</a> are
-available to refine the data.</p>
-<p><img alt="workflow-image" src="mzmine_workflows_3_imaging.png" /></p>
-<h2 id="raw-data-import-and-processing">Raw data import and processing<a class="headerlink" href="#raw-data-import-and-processing" title="Permanent link">&para;</a></h2>
-<p>Raw data is imported by a simple drag-and-drop gesture to the MS data files tab in the main window (
-see <a href="../../module_docs/io/data-import.html">Raw data import</a>. After the data import, noise must be
-filtered from the raw data via
-the <a href="../../module_docs/featdet_mass_detection/mass-detection.html">Mass detection</a> module. Please note that this heavily impacts the performance of the whole workflow, since imaging spectra are usually
-richer in information than LC-MS spectra. If you experience performance (e.g., RAM issues), consider
-using a higher cutoff. IMS-MS imaging data sets require mass detection on the <a href="../../terminology/ion-mobility-terminology.html#accumulations-mobility-scans-and-frames">Frame</a>
-and <a href="../../terminology/ion-mobility-terminology.html#accumulations-mobility-scans-and-frames">mobility scan</a> level.</p>
-<h2 id="feature-detection">Feature detection<a class="headerlink" href="#feature-detection" title="Permanent link">&para;</a></h2>
-<p>After mass detection, the feature detection is performed by
-the <a href="../../module_docs/imaging_featdet/featdet_image_builder/image-builder.html">Image builder</a>.</p>
-<p>When working with IMS-MS imaging datasets, the ion mobility dimension should be added by
-the <a href="../../module_docs/lc-ims-ms_featdet/featdet_ims_expander/ims-expander.html">IMS expander</a>
-after the image detection. After expanding, the IMS dimension must
-be <a href="../../module_docs/featdet_resolver_local_minimum/local-minimum-resolver.html#resolving-the-ion-mobility-dimension">resolved</a>.</p>
-<h2 id="isotope-pattern-and-annotation">Isotope pattern and annotation<a class="headerlink" href="#isotope-pattern-and-annotation" title="Permanent link">&para;</a></h2>
-<p>Isotope filtering, pattern finding, and feature annotation can be performed analog as described in the <a href="../lcmsworkflow/lcms-workflow.html">LC-MS workflow</a>. </p>
-<div class="admonition warning">
-<p class="admonition-title">Warning</p>
-<p>Tools, such as spectral library matching require MS2 spectra. Make sure yoour imaging data was acquired with MS/MS experiments.</p>
-</div>
-<h2 id="co-localization">Co-localization<a class="headerlink" href="#co-localization" title="Permanent link">&para;</a></h2>
-<p>Find co-located molecules using the <a href="../../module_docs/group_imagecorrelate/image-colocalization.html">Image co-localization module</a>.  </p>
-<h2 id="lc-image-aligner">LC-Image aligner<a class="headerlink" href="#lc-image-aligner" title="Permanent link">&para;</a></h2>
-<!-- markdown-link-check-disable -->
-<p>If an LC-MS dataset was acquired for the imaging sample, the results can be aligned using
-the <a href="../../module_docs/align_lc-image/align_lc-image.html">LC-Image Aligner</a>. This allows integration
-of the two datasets and can be used for more confident identifications in imaging experiments. (
-see https://www.nature.com/articles/s41587-023-01690-2)</p>
-<!-- markdown-link-check-enable -->
-
-<p><img alt="workflow-image" src="mzmine_workflows_4_integrative_MALDI.png" /></p>
-<h2 id="feature-filtering">Feature filtering<a class="headerlink" href="#feature-filtering" title="Permanent link">&para;</a></h2>
-<p>After feature detection, the ion image features can be filtered to refine the results, for example
-by the <a href="../../module_docs/feature_filter/feature_filter.html">Feature filter</a> or
-the <a href="../../module_docs/feature_list_row_filter/feature_list_rows_filter.html">Rows filter</a>. Additional
-filters are found in the  <span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 15.61 19.59 17l-5.01-5 5.01-5L21 8.39 17.44 12zM3 6h13v2H3zm0 7v-2h10v2zm0 5v-2h13v2z"/></svg></span> <strong>Feature list methods → Feature filtering</strong> menu.
-When using the deisotoping modules, consider that there is no chromatographic separation.</p>
-<p><span class='git-page-authors git-authors'><a href="mailto:ansgar.korf@mzio.io">Ansgar Korf</a>, <a href="mailto:rschmid1789@gmail.com">Robin Schmid</a>, <a href="mailto:steffen.heuckeroth@gmx.de">Steffen Heuckeroth</a>, <a href="mailto:kyrasolaris01@gmail.com">kyrasolaris01</a></span></p>
+<h1 id="imaging-workflow">Analyze mass spectrometry imaging data in mzmine<a class="headerlink" href="#imaging-workflow" title="Permanent link">&para;</a></h1>
+<p><span id="procedure-overview"></span>mzmine builds ion images from mass spectrometry imaging data,
+including MALDI. An ion image shows the signal in one <em>m/z</em> window across the sample. The mass
+spectrum at a pixel shows which signals were measured at that position. Use this guide to open a
+raw acquisition with spatial coordinates, map a signal and find its image in a processed feature
+list. To try it with public data, <a href="#reproduce-the-imzml-feature">reproduce the imzML feature</a>.
+If you already have imaging and LC-MS/MS feature lists from the same specimen,
+<a href="lc-msms-ion-images.html#align-the-lc-and-imaging-features">match an LC feature to its ion image</a>.</p>
+<h2 id="supported-data-formats">Import your imaging data<a class="headerlink" href="#supported-data-formats" title="Permanent link">&para;</a></h2>
+<p>Open the <strong>MS data files</strong> tab in the mzmine main window. In your computer’s file browser, locate the
+data from your imaging experiment. For import options, see <a href="../../module_docs/io/data-import.html">Raw data import</a>.</p>
+<ul>
+<li><strong>imzML files (Windows, macOS or Linux).</strong> Drag only the <code>.imzML</code> file into the tab. Leave the
+  matching <code>.ibd</code> file in the same folder. For example, if your files are named <code>sample.imzML</code> and
+  <code>sample.ibd</code>, drag <code>sample.imzML</code>. mzmine reads the spectra from the companion file automatically.</li>
+<li><strong>Bruker imaging data (Windows or Linux).</strong> Drag the entire folder ending in <code>.d</code> into the tab, for
+  example <code>E39c_DHB_pos2.d</code>. Keep its contents together. TDF and TSF are formats Bruker stores
+  <em>inside</em> this folder. If you want to use recorded ion mobility for feature detection or matching,
+  import the original TDF folder. mzmine’s imzML importer does not read the mobility dimension. See
+  <a href="../../data_conversion.html">supported formats by operating system</a>.</li>
+</ul>
+<h2 id="raw-data-import-and-processing">Inspect a spectrum and view your first ion image<a class="headerlink" href="#raw-data-import-and-processing" title="Permanent link">&para;</a></h2>
+<ol>
+<li>When the dataset appears in <strong>MS data files</strong>, double-click its name to open the <strong>2D visualizer</strong>.
+   The two axes show positions on the sample.</li>
+<li>Click a measured pixel. The panel below the image shows the mass spectrum recorded there.</li>
+<li>Click a peak in that spectrum. The map now shows the intensity in that peak’s <em>m/z</em> window across
+   the sample. Note the <em>m/z</em> so you can compare the raw image with your processed result.</li>
+</ol>
+<p>To practice with a public electrospray imaging acquisition, follow the
+<a href="../../visualization_modules/intensity_map/intensity_map_visualizer.html#try-the-imzml-example">imzML pixel-spectrum exercise</a>.</p>
+<p>You now have an ion image for one <em>m/z</em> window. To find ion images systematically across the same
+acquisition, build a feature list.</p>
+<h2 id="feature-detection">Build an imaging feature list<a class="headerlink" href="#feature-detection" title="Permanent link">&para;</a></h2>
+<ol>
+<li>Open <strong>mzwizard</strong>. In the <strong>Data</strong> tab, add the acquisition under <strong>File names</strong>. For a MALDI
+   image, select <strong>MALDI</strong> under <strong>Sample introduction</strong> and <strong>Imaging</strong> under <strong>Workflow</strong>. Choose
+   the <strong>Ion mobility</strong> and <strong>Mass spectrometer</strong> settings that match the acquisition.</li>
+<li>Use the raw spectra to choose an MS1 noise threshold. Imaging spectra are dense and every pixel
+   adds a spectrum, so this <a href="../../module_docs/featdet_mass_detection/mass-detection.html">mass detection</a>
+   threshold largely determines processing time and memory use. If mzmine runs out of memory,
+   raise the noise level. The scan-to-scan <em>m/z</em> tolerance controls
+   which peaks mzmine groups across pixels. The minimum pixel count controls how small a spatial
+   feature it can retain. If the structure you care about spans only a few pixels, a larger minimum
+   can discard it. Leave <strong>Enable deisotoping</strong> off unless you need it. Without chromatographic
+   separation, deisotoping can remove unique features that overlap isotope signals. See the
+   <a href="../../wizard.html#imaging-based">imaging settings in mzwizard</a>.</li>
+<li>Choose <strong>Create batch</strong> and review the queue. Mass detection supplies the peaks and <strong>Image
+   builder</strong> groups them into ion images. For mobility-resolved TDF imaging, check mass detection at
+   frame and mobility-scan levels, followed by the
+   <a href="../../module_docs/lc-ims-ms_featdet/featdet_ims_expander/ims-expander.html">IMS expander</a> and
+   <a href="../../module_docs/featdet_resolver_local_minimum/local-minimum-resolver.html#resolving-the-ion-mobility-dimension">mobility resolving</a>.
+   Review the <a href="../../module_docs/imaging_featdet/featdet_image_builder/image-builder.html">Image builder settings</a>,
+   then choose <strong>OK</strong> to process.</li>
+</ol>
+<details>
+<summary>How mzmine builds ion images</summary>
+<p><img alt="Ion image feature detection and optional mobility processing" src="mzmine_workflows_3_imaging.png" /></p>
+<p>Mass detection and image building produce spatial features. Ion mobility acquisitions add
+mobility processing steps.</p>
+</details>
+<h2 id="check-a-detected-feature-against-the-raw-image">Check a detected feature against the raw image<a class="headerlink" href="#check-a-detected-feature-against-the-raw-image" title="Permanent link">&para;</a></h2>
+<p>In <strong>Feature lists</strong>, open the resulting list and find a row near the <em>m/z</em> you noted. Its <strong>Images</strong>
+cell shows the pixels where mzmine detected the feature. If the column is hidden, use the <strong>+</strong>
+button at the top right of the table to show it. To compare the detected feature with the raw
+signal, right-click its cell and choose <strong>Show → Image</strong>. The dialog prefills the feature’s <em>m/z</em>
+bounds and, for mobility-resolved data, its mobility range. Set <strong>Data source</strong> to <strong>Raw data</strong>
+and select <strong>OK</strong>. Look for the same spatial pattern in the thumbnail and the raw ion map.</p>
+<p><span id="feature-filtering"></span>If the signal has no corresponding row, check whether it meets
+your noise, intensity and minimum pixel thresholds. To refine the resulting list, use the
+<a href="../../module_docs/feature_filter/feature_filter.html">Feature filter</a> or
+<a href="../../module_docs/feature_list_row_filter/feature_list_rows_filter.html">Rows filter</a>. To share the
+feature table, use <strong>Feature list methods → Export feature list → CSV</strong> and choose the
+<a href="../../module_docs/io/feat-list-export.html#csv">CSV export settings</a>.</p>
+<p>To view intensity as height across the sample, right-click the row, choose <strong>Show → Feature in 3D</strong>
+and select <strong>OK</strong>. For scale bars, comparing several <em>m/z</em> windows and other display options, see the
+<a href="../../visualization_modules/intensity_map/intensity_map_visualizer.html#imaging-data">2D and 3D imaging controls</a>.</p>
+<h3 id="reproduce-the-imzml-feature">Reproduce the imzML feature<a class="headerlink" href="#reproduce-the-imzml-feature" title="Permanent link">&para;</a></h3>
+<p>This example uses one imaging acquisition from an Orbitrap without ion mobility, recorded in
+negative ion mode. Its imzML header lists a nanospray inlet as the ion source. In mzmine 4.11.0,
+you can reproduce the feature at <strong><em>m/z</em> 281.2487</strong> and see where its signal appears across the
+sample.</p>
+<ol>
+<li>Save <a href="https://raw.githubusercontent.com/mzmine/mzmine/0b8392161d8aca1fb6cb836d26830aa73ed7b280/mzmine-community/src/test/resources/rawdatafiles/additional/image-centroid.imzML">image-centroid.imzML</a>
+   and <a href="https://raw.githubusercontent.com/mzmine/mzmine/0b8392161d8aca1fb6cb836d26830aa73ed7b280/mzmine-community/src/test/resources/rawdatafiles/additional/image-centroid.ibd">image-centroid.ibd</a>
+   in the same folder (about 63 MB together). If the browser displays the XML, use <strong>Save Link As</strong>
+   to keep the <code>.imzML</code> filename. Download the <a download="imzml-example-4.11.mzbatch" href="imzml-example-4.11.mzbatch">mzmine 4.11 example batch</a>.</li>
+<li>Start in an empty mzmine project. The batch imports the imaging file for you. In
+   <strong>Project → Batch mode</strong>, save any queue you want to keep. Choose <strong>Load</strong>, select the batch,
+   then choose <strong>Replace</strong> in <strong>Add Batch Steps</strong>. The queue contains seven steps.</li>
+<li>Double-click the first step, <strong>Import MS data</strong>. Under <strong>File names</strong>, add your copy of
+   <code>image-centroid.imzML</code> with <code>image-centroid.ibd</code> beside it. Choose <strong>OK</strong> to save the input,
+   then <strong>OK</strong> in the batch window to run the queue. Wait for all seven steps to finish.
+   The last step, <strong>Save current batch</strong>, has no <strong>Save batch to</strong> path set. It therefore writes
+   a copy of the queue as <code>autosave_batch.mzbatch</code> into the folder of the imported data.</li>
+<li>
+<p>Open <strong>Aligned feature list peak</strong> under <strong>Feature lists</strong>. The example produced 16 rows.
+   Enter <code>281.2437 - 281.2537</code> in the <strong><em>m/z</em></strong> filter. Only <strong>row 3</strong> matches, at <strong><em>m/z</em> 281.2487</strong>
+   with a height of about <strong>5,500</strong>. Its <strong>Images</strong> cell shows a band of detected signal along the
+   upper and left edges, where the raw ion image also shows stronger signal. The feature image can
+   be sparser because it includes only detected signal. In negative mode, this <em>m/z</em> is within
+   1 ppm of a deprotonated C18H34O2 ion (<code>[M-H]-</code>, calculated <em>m/z</em> 281.2486). Several isomers,
+   such as octadecenoic acids, share this formula, so a compound assignment requires additional evidence.</p>
+</li>
+<li>
+<p>To reproduce the raw ion image below, select <code>image-centroid.imzML</code> in <strong>MS data files</strong> and
+   choose <strong>Visualization → Raw data → 2D visualizer</strong>. Set <strong>Data source</strong> to <strong>Raw data</strong> and select
+   <strong>OK</strong>. This reads the original scan data even after mass detection has created mass lists.</p>
+</li>
+<li>In the <strong>Overlays</strong> panel on the right, enter <code>281.2437-281.2537</code> in the <strong><em>m/z</em> or range</strong> field
+   and press <strong>Enter</strong>. Look for stronger signal along the upper and left edges, then compare the
+   pattern with the <strong>Images</strong> cell in row <strong>3</strong>.</li>
+</ol>
+<p><a href="imzml-example-ion-map-2d.png"><img alt="Raw 2D ion image at m/z 281.2437–281.2537 with stronger signal along the upper and left edges" src="imzml-example-ion-map-2d.png" /></a></p>
+<p>Raw ion image from mzmine 4.11.0 for comparison with the image in row 3. To see the spectrum
+at a single pixel, follow the <a href="../../visualization_modules/intensity_map/intensity_map_visualizer.html#try-the-imzml-example">pixel-spectrum exercise at (43, 8)</a>.</p>
+<p>To build the same method in mzwizard, select <strong>DESI</strong> under <strong>Sample introduction</strong>, <strong>Orbitrap</strong>
+under <strong>Mass spectrometer</strong> and <strong>Imaging</strong> under <strong>Workflow</strong>, and leave <strong>Ion mobility</strong> blank. Set <strong>Absolute intensity</strong> to 500
+for <strong>MS1</strong> and 100 for <strong>MS2..MSn</strong>, <strong>Minimum feature height</strong> to 1,000, <strong><em>m/z</em> tolerance
+(scan-to-scan)</strong> to 0.005 <em>m/z</em> or 10 ppm, and <strong>Minimum number of pixels</strong> to 25. Turn off
+<strong>Enable deisotoping</strong>, <strong>Co-localize images</strong> and <strong>Annotate lipids</strong>. The saved batch also
+records the Image builder's consecutive-scan setting of 5.</p>
+<h2 id="interpret-a-feature">What evidence do you have for this ion?<a class="headerlink" href="#interpret-a-feature" title="Permanent link">&para;</a></h2>
+<ul>
+<li><span id="co-localization"></span><strong>Spatial distribution.</strong> Run <a href="../../module_docs/group_imagecorrelate/image-colocalization.html">image co-localization</a>, then
+  right-click a feature and select <strong>Show → Co-located images</strong> to compare ions with similar distributions.
+  Shared spatial patterns can guide follow-up. Several compounds can share a pattern.</li>
+<li><span id="isotope-pattern-and-annotation"></span><strong>Isotope pattern.</strong> If your method ran the
+  <a href="../../module_docs/filter_isotope_finder/isotope_finder.html">Isotopic peaks finder</a>, right-click
+  the feature and select <strong>Show → Isotope pattern</strong>. Compare the measured pattern with the one
+  expected for a candidate formula.</li>
+<li><strong>MS/MS associated with the imaging feature.</strong> If
+  you acquired and assigned a fragmentation spectrum, import a reference library, right-click the
+  feature row and choose <strong>Search → Spectral library search</strong>. Examine the <a href="../../module_docs/id_spectral_library_search/spectral_library_search.html">matched fragment peaks</a>
+  before reporting a candidate annotation. An MS1 image alone describes where a signal occurs.</li>
+</ul>
+<h3 id="lc-image-aligner">If you also have LC-MS/MS data from the same specimen<a class="headerlink" href="#lc-image-aligner" title="Permanent link">&para;</a></h3>
+<p>With an imaging feature list and an LC-MS/MS feature list from the same specimen, you can ask
+whether an LC annotation helps explain a signal in the image. Follow
+<a href="lc-msms-ion-images.html">Match LC-MS/MS features to ion images</a> to align the lists and inspect the
+LC fragments alongside the image. The worked example uses published sheep-brain measurements
+and shows what you can conclude when two LC peaks fit the same image.</p>
+<details>
+<summary>How LC and imaging features are aligned</summary>
+<p><img alt="Integration of LC and MALDI imaging feature lists" src="mzmine_workflows_4_integrative_MALDI.png" /></p>
+<p>The LC-Image Aligner brings LC and imaging features into one list using <em>m/z</em> and, when available,
+ion mobility.</p>
+</details>
+<h2 id="published-maldi-example">MALDI protocol and webinar<a class="headerlink" href="#published-maldi-example" title="Permanent link">&para;</a></h2>
+<p>Procedure 3 of the <a href="https://www.nature.com/articles/s41596-024-00996-y">Nature Protocols paper</a> works
+through an ion mobility imaging experiment. Its public acquisition is <code>raw/Imaging/E39c_DHB_pos2.d/</code>
+in <a href="https://massive.ucsd.edu/ProteoSAFe/dataset_files.jsp?task=dad8dbba680347aa80711ab5200c0c42">MassIVE MSV000090328</a>.
+The <a href="https://static-content.springer.com/esm/art%3A10.1038%2Fs41596-024-00996-y/MediaObjects/41596_2024_996_MOESM2_ESM.zip">protocol supplement</a>
+contains a batch saved in mzmine 3.5.0 and a reference feature table for that protocol. You can also
+<a href="https://www.youtube.com/watch?v=cGA5WIKcMpM">watch Ansgar Korf set up an imaging workflow in mzwizard</a>.</p>
+<p><span class='git-page-authors git-authors'><a href="mailto:jonas.luebke@mzio.io">Jonas Lübke</a>, <a href="mailto:steffen.heuckeroth@gmx.de">Steffen Heuckeroth</a>, <a href="mailto:kyrasolaris01@gmail.com">kyrasolaris01</a></span></p>
 
 
 
@@ -7957,7 +8160,7 @@ When using the deisotoping modules, consider that there is no chromatographic se
     <span class="md-icon" title="Last update">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1zM12.5 7v5.2l4 2.4-1 1L11 13V7zM11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2z"/></svg>
     </span>
-    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-datetime" title="August 15, 2025 19:03:26 UTC">August 15, 2025 19:03:26</span>
+    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-datetime" title="December 7, 2026 11:11:33 UTC">December 7, 2026 11:11:33</span>
   </span>
 
     
@@ -7973,8 +8176,7 @@ When using the deisotoping modules, consider that there is no chromatographic se
     </span>
     <nav>
       
-        <a href="mailto:ansgar.korf@mzio.io">Ansgar Korf</a>, 
-        <a href="mailto:rschmid1789@gmail.com">Robin Schmid</a>, 
+        <a href="mailto:jonas.luebke@mzio.io">Jonas Lübke</a>, 
         <a href="mailto:steffen.heuckeroth@gmx.de">Steffen Heuckeroth</a>, 
         <a href="mailto:kyrasolaris01@gmail.com">kyrasolaris01</a>
     </nav>

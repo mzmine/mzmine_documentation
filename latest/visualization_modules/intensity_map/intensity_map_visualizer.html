@@ -6556,9 +6556,20 @@
   
   
   
-    <li class="md-nav__item">
-      <a href="../../workflows/imagingworkflow/imaging-workflow.html" class="md-nav__link">
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
         
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_16_5" >
+        
+          
+          <label class="md-nav__link" for="__nav_16_5" id="__nav_16_5_label" tabindex="0">
+            
   
   
   <span class="md-ellipsis">
@@ -6572,7 +6583,79 @@
   
   
 
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_16_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_16_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Untargeted MS imaging workflow
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../workflows/imagingworkflow/imaging-workflow.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Detect features and view ion images
+  
+
+    
+  </span>
+  
+  
+
       </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../workflows/imagingworkflow/lc-msms-ion-images.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Match LC-MS/MS features to ion images
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
     </li>
   
 
@@ -8171,7 +8254,7 @@
 <p><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 15.61 19.59 17l-5.01-5 5.01-5L21 8.39 17.44 12zM3 6h13v2H3zm0 7v-2h10v2zm0 5v-2h13v2z"/></svg></span> <strong>Visualization → Raw data → 2D visualizer</strong> or <strong>3D visualizer</strong></p>
 <p>The 2D and 3D visualizers show raw data as an intensity map: a flat, color-coded map in the 2D
 visualizer and a relief in the 3D visualizer. Both share one interface and work with LC-MS and
-GC-MS data, ion mobility data, and imaging data. Several raw data files and m/z windows can be
+GC-MS data, ion mobility data, and imaging data. Several raw data files and <em>m/z</em> windows can be
 compared in one view, either overlaid or side by side.</p>
 <p><img alt="3D visualizer with the spectrum of the most intense scan" src="img/lc_3d.png" /></p>
 <p>The axes follow the data:</p>
@@ -8188,7 +8271,7 @@ compared in one view, either overlaid or side by side.</p>
 <tr>
 <td>LC-MS, GC-MS</td>
 <td>Retention time</td>
-<td>m/z</td>
+<td><em>m/z</em></td>
 <td>Color, height in 3D</td>
 </tr>
 <tr>
@@ -8199,7 +8282,7 @@ compared in one view, either overlaid or side by side.</p>
 </tr>
 <tr>
 <td>Ion mobility frame</td>
-<td>m/z</td>
+<td><em>m/z</em></td>
 <td>Mobility</td>
 <td>Color, height in 3D</td>
 </tr>
@@ -8228,7 +8311,7 @@ Schmid R., Heuckeroth S., Korf A., et al. Integrative analysis of multimodal mas
 <li><strong>Right-click on raw data files → Show 2D visualizer</strong> or <strong>Show 3D visualizer</strong> does the same
   from the raw data list.</li>
 <li><strong>Double-click on an imaging file</strong> opens it as an image in the 2D visualizer.</li>
-<li><strong>Right-click on a feature list row:</strong><ul>
+<li><strong>Right-click on a feature list row → Show:</strong><ul>
 <li><strong>Feature in 2D</strong> and <strong>Feature in 3D</strong> open the feature in all raw data files of the feature
   list, side by side, see <a href="#features-from-the-feature-table">Features from the feature table</a>.</li>
 <li><strong>Image</strong> opens the image of an imaging feature.</li>
@@ -8249,12 +8332,12 @@ and imaging files have to be opened separately.</p>
 <p>The raw data files to show, one overlay per file. Several files open side by side.</p>
 <h4 id="data-dimensions">Data dimensions<a class="headerlink" href="#data-dimensions" title="Permanent link">&para;</a></h4>
 <ul>
-<li><strong>Automatic:</strong> imaging files show images, all other files retention time and m/z.</li>
-<li><strong>LC-MS (retention time, m/z):</strong> for LC-MS and GC-MS data.</li>
+<li><strong>Automatic:</strong> imaging files show images, all other files retention time and <em>m/z</em>.</li>
+<li><strong>LC-MS (retention time, <em>m/z</em>):</strong> for LC-MS and GC-MS data.</li>
 <li><strong>Ion mobility (retention time, mobility):</strong> ion mobility data with retention time against
   mobility, see <a href="#ion-mobility-data">Ion mobility data</a>. Files without ion mobility show retention
-  time and m/z instead.</li>
-<li><strong>Ion mobility frame (m/z, mobility):</strong> one frame of ion mobility data, see
+  time and <em>m/z</em> instead.</li>
+<li><strong>Ion mobility frame (<em>m/z</em>, mobility):</strong> one frame of ion mobility data, see
   <a href="#ion-mobility-data">Ion mobility data</a>.</li>
 <li><strong>Imaging (x, y):</strong> imaging data.</li>
 </ul>
@@ -8263,7 +8346,7 @@ and imaging files have to be opened separately.</p>
 scans of the lowest selected MS level are shown, usually MS1. For imaging data, the retention time
 filter is ignored, since pixels have no meaningful retention time.</p>
 <p>For ion mobility data, a mobility range limits the data to the mobility scans inside the range.
-Retention time against m/z and images then sum only these mobility scans instead of the complete
+Retention time against <em>m/z</em> and images then sum only these mobility scans instead of the complete
 frames, so ions separated by their mobility are not mixed.</p>
 <p>See <a href="../../module_docs/scan_selection/scan_selection.html">Scan selection filters</a> for all options.</p>
 <div class="admonition warning">
@@ -8280,8 +8363,8 @@ a warning on top of the plot names the file.</p>
   <a href="../../module_docs/featdet_mass_detection/mass-detection.html">mass detection</a>. If none of the
   selected scans has a mass list, a warning asks to run mass detection or to use the raw data.</li>
 </ul>
-<h4 id="mz-optional">m/z <em>(Optional)</em><a class="headerlink" href="#mz-optional" title="Permanent link">&para;</a></h4>
-<p>Limits the m/z range. Leave it empty for the complete range of the files.</p>
+<h4 id="mz-optional"><em>m/z</em> <em>(Optional)</em><a class="headerlink" href="#mz-optional" title="Permanent link">&para;</a></h4>
+<p>Limits the <em>m/z</em> range. Leave it empty for the complete range of the files.</p>
 <hr />
 <h2 id="the-view">The view<a class="headerlink" href="#the-view" title="Permanent link">&para;</a></h2>
 <p>The toolbar is on top, the overlays are listed on the right, and the spectrum at the selected
@@ -8328,7 +8411,7 @@ position is shown below the plot.</p>
 <li><strong>?:</strong> the mouse and keyboard controls.</li>
 </ul>
 <h3 id="overlays">Overlays<a class="headerlink" href="#overlays" title="Permanent link">&para;</a></h3>
-<p>Every overlay is one raw data file with one m/z window. The panel on the right lists them:</p>
+<p>Every overlay is one raw data file with one <em>m/z</em> window. The panel on the right lists them:</p>
 <ul>
 <li>The color square changes the overlay color, the checkbox shows or hides the overlay.</li>
 <li>The <strong>color range</strong> slider spans zero to the maximum intensity. Drag its handles to clip the
@@ -8336,22 +8419,22 @@ position is shown below the plot.</p>
   the highest color, and the whole paint scale lies in between. Double-click resets the range.</li>
 <li>The <strong>···</strong> menu, also on right click, sets the opacity, shows only this overlay, or removes it.</li>
 <li><strong>+</strong> next to the title adds the raw data files selected in the project.</li>
-<li><strong>Reset</strong> shows the complete m/z range again and removes all m/z windows.</li>
+<li><strong>Reset</strong> shows the complete <em>m/z</em> range again and removes all <em>m/z</em> windows.</li>
 </ul>
-<h4 id="adding-mz-windows">Adding m/z windows<a class="headerlink" href="#adding-mz-windows" title="Permanent link">&para;</a></h4>
-<p>Enter m/z values or ranges, separated by commas, e.g. <code>400.1234, 512.3-512.5</code>, and press <strong>+</strong>.
-Single values use the tolerance below the field, by default 0.01 m/z or 15 ppm, whichever is
-larger. Every m/z window is added for every raw data file.</p>
+<h4 id="adding-mz-windows">Adding <em>m/z</em> windows<a class="headerlink" href="#adding-mz-windows" title="Permanent link">&para;</a></h4>
+<p>Enter <em>m/z</em> values or ranges, separated by commas, e.g. <code>400.1234, 512.3-512.5</code>, and press <strong>+</strong>.
+Single values use the tolerance below the field, by default 0.01 <em>m/z</em> or 15 ppm, whichever is
+larger. Every <em>m/z</em> window is added for every raw data file.</p>
 <p>The spectrum below the plot offers the same:</p>
 <ul>
-<li>Click a signal to show its m/z window for all files instead of the current ones.</li>
-<li>Ctrl/⌘ + click adds an m/z window, or removes it if the click falls into a shown window.</li>
-<li>Ctrl/⌘ + drag adds the dragged m/z range.</li>
+<li>Click a signal to show its <em>m/z</em> window for all files instead of the current ones.</li>
+<li>Ctrl/⌘ + click adds an <em>m/z</em> window, or removes it if the click falls into a shown window.</li>
+<li>Ctrl/⌘ + drag adds the dragged <em>m/z</em> range.</li>
 </ul>
-<p>Shown m/z windows are marked in the spectrum.</p>
-<p>Several narrow m/z windows of LC-MS or GC-MS data are drawn as lanes: every window gets a band of
-the same height, labeled with its center m/z, and all windows of one raw data file share one tile
-side by side. Without an m/z axis, e.g. retention time against mobility, every m/z window gets a
+<p>Shown <em>m/z</em> windows are marked in the spectrum.</p>
+<p>Several narrow <em>m/z</em> windows of LC-MS or GC-MS data are drawn as lanes: every window gets a band of
+the same height, labeled with its center <em>m/z</em>, and all windows of one raw data file share one tile
+side by side. Without an <em>m/z</em> axis, e.g. retention time against mobility, every <em>m/z</em> window gets a
 tile of its own, since the windows would cover each other.</p>
 <p><img alt="Three m/z windows in two samples, side by side" src="img/lanes.png" /></p>
 <h3 id="navigation">Navigation<a class="headerlink" href="#navigation" title="Permanent link">&para;</a></h3>
@@ -8418,11 +8501,11 @@ tile of its own, since the windows would cover each other.</p>
 <hr />
 <h2 id="feature-labels">Feature labels<a class="headerlink" href="#feature-labels" title="Permanent link">&para;</a></h2>
 <p>The labels menu in the toolbar chooses a feature list whose features are labeled at their apex,
-e.g. with the annotation name or the m/z, followed by the ion notation. Opening a feature from the
+e.g. with the annotation name or the <em>m/z</em>, followed by the ion notation. Opening a feature from the
 feature table selects its feature list automatically.</p>
 <ul>
 <li><strong>Search labels</strong> in the toolbar shows only the labels that contain the text, e.g. a compound
-  name, an ion, or an m/z.</li>
+  name, an ion, or an <em>m/z</em>.</li>
 <li><strong>Annotated only</strong> shows only labels of annotated features.</li>
 <li><strong>Hovering a label</strong> highlights the features grouped with it and their isotopes, and dims the
   rest of the data. Groups come from the compound grouping, the ion identity networks, or the
@@ -8437,7 +8520,7 @@ image titles.</p>
 <p><strong>Feature in 2D</strong> and <strong>Feature in 3D</strong> open the parameter dialog prefilled with the bounds of the
 selected features, taken from the feature data:</p>
 <ul>
-<li>the m/z windows of the features,</li>
+<li>the <em>m/z</em> windows of the features,</li>
 <li>their retention time range,</li>
 <li>for ion mobility data, their mobility range.</li>
 </ul>
@@ -8452,7 +8535,7 @@ range of the features.</p>
 single feature may cover only a part of it. In the 3D visualizer, every opened feature therefore
 shows its stored data on top of the raw data:</p>
 <ul>
-<li>a dashed <strong>outline</strong> on the floor marks the retention time and m/z range of the feature, or its
+<li>a dashed <strong>outline</strong> on the floor marks the retention time and <em>m/z</em> range of the feature, or its
   retention time and mobility range,</li>
 <li>the stored <strong>ion trace</strong> follows the data points of the feature, e.g. to spot a trimmed tail or a
   merged neighbor.</li>
@@ -8465,8 +8548,33 @@ shows its stored data on top of the raw data:</p>
 in pixels. The origin is at the top left, and every image starts
 with its color range at the 50 % and 98 % quantiles of its intensities.</p>
 <p><img alt="Image with scale bar" src="img/image_2d.png" /></p>
+<p><span id="try-the-imzml-example"></span></p>
+<details open="open">
+<summary>Reproduce this pixel spectrum in mzmine 4.11</summary>
+<ol>
+<li>Save <a href="https://raw.githubusercontent.com/mzmine/mzmine/0b8392161d8aca1fb6cb836d26830aa73ed7b280/mzmine-community/src/test/resources/rawdatafiles/additional/image-centroid.imzML">image-centroid.imzML</a>
+   and <a href="https://raw.githubusercontent.com/mzmine/mzmine/0b8392161d8aca1fb6cb836d26830aa73ed7b280/mzmine-community/src/test/resources/rawdatafiles/additional/image-centroid.ibd">image-centroid.ibd</a>
+   in the same folder (about 63 MB together). If your browser displays the XML, right-click
+   the link and use <strong>Save Link As</strong> to keep the original filename. This Orbitrap imaging
+   acquisition was recorded in negative ion mode.</li>
+<li>If the file is not yet in <strong>MS data files</strong>, drag only the <code>.imzML</code> file into the tab.
+   Select <code>image-centroid.imzML</code> and choose <strong>Visualization → Raw data → 2D visualizer</strong>.
+   Set <strong>Data source</strong> to <strong>Raw data</strong> and select <strong>OK</strong>.</li>
+<li>Select pixel <strong>(43, 8)</strong>, near <strong>(3,870 µm, 720 µm)</strong> on the map. Its spectrum (scan 1116) has
+   its strongest peak at <strong><em>m/z</em> 281.2487</strong>. Under <strong>Overlays</strong>, enter <code>281.2437-281.2537</code>
+   in <strong><em>m/z</em> or range</strong> and press <strong>Enter</strong>. Look for stronger signal along parts of the upper
+   and left edges.</li>
+<li>Select the imaging file in <strong>MS data files</strong>, then choose <strong>Visualization → Raw data →
+   3D visualizer</strong>. Set <strong>Data source</strong> to <strong>Raw data</strong>. In the two <strong><em>m/z</em></strong> fields, enter
+   <code>281.2437</code> for the lower bound and <code>281.2537</code> for the upper bound. Select <strong>OK</strong>. The
+   bright band from the 2D map appears as a raised band in the 3D view.</li>
+</ol>
+<p><a href="img/imzml-example-ion-map-3d.png"><img alt="Raw 3D ion image from mzmine 4.11.0 showing the raised band along the upper-left edge" src="img/imzml-example-ion-map-3d.png" /></a></p>
+<p>To find this signal in a processed feature table, follow the
+<a href="../../workflows/imagingworkflow/imaging-workflow.html#reproduce-the-imzml-feature">imzML feature example in the imaging workflow</a>.</p>
+</details>
 <ul>
-<li>Several m/z windows of one file are shown side by side, one image each. The titles show the m/z
+<li>Several <em>m/z</em> windows of one file are shown side by side, one image each. The titles show the <em>m/z</em>
   and, with a feature list chosen in the labels menu, the annotations in this window.</li>
 <li>The scale bar button adds a scale bar of a round length, in µm or mm, to every image. It is only
   offered for files with a pixel size in the 2D visualizer, since perspective makes lengths change
@@ -8484,13 +8592,13 @@ start at the weakest pixel, so differences stand out.</p>
 <h3 id="retention-time-and-mobility">Retention time and mobility<a class="headerlink" href="#retention-time-and-mobility" title="Permanent link">&para;</a></h3>
 <p>With <strong>Ion mobility (retention time, mobility)</strong> as data dimensions, the visualizers show
 retention time on the x axis and mobility on the y axis. Every overlay sums the intensity of its
-m/z window in every mobility scan, so ions of the same m/z that differ in mobility appear as
+<em>m/z</em> window in every mobility scan, so ions of the same <em>m/z</em> that differ in mobility appear as
 separate peaks. Clicking the map shows the spectrum of the mobility scan at that position.</p>
 <p>LC-IMS-MS features open in this view from the feature table. A mobility range in the scan filters
 limits the mobility axis.</p>
 <h3 id="mobility-frames">Mobility frames<a class="headerlink" href="#mobility-frames" title="Permanent link">&para;</a></h3>
-<p>With <strong>Ion mobility frame (m/z, mobility)</strong> as data dimensions, the visualizers show one frame
-with m/z on the x axis and mobility on the y axis. Instead of a spectrum, a base peak
+<p>With <strong>Ion mobility frame (<em>m/z</em>, mobility)</strong> as data dimensions, the visualizers show one frame
+with <em>m/z</em> on the x axis and mobility on the y axis. Instead of a spectrum, a base peak
 chromatogram of the frames is shown below the plot: click it to show the closest frame, or
 Ctrl/⌘ + drag to average the frames of a retention time range.</p>
 <hr />
@@ -8515,7 +8623,7 @@ Ctrl/⌘ + drag to average the frames of a retention time range.</p>
     <span class="md-icon" title="Last update">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1zM12.5 7v5.2l4 2.4-1 1L11 13V7zM11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2z"/></svg>
     </span>
-    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-datetime" title="December 3, 2026 12:10:29 UTC">December 3, 2026 12:10:29</span>
+    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-datetime" title="December 7, 2026 11:11:33 UTC">December 7, 2026 11:11:33</span>
   </span>
 
     
