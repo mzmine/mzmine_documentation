@@ -139,7 +139,9 @@ using regular expressions. This step runs after the metadata file import.
 If selected, the raw data will be colored based on *sample_type*, which covers **blank**, **QC**, and **sample**.
 
 ### **Spectral library files**
-Select all spectral library files you want to import.
+Select all spectral library files you want to import. See
+[supported spectral libraries](../io_spectral_library_import/supported_spectral_libraries.md)
+for the supported formats and downloads of open libraries.
 
 
 {{ git_page_authors }}

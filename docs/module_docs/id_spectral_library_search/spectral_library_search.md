@@ -1,43 +1,31 @@
-# **Spectral library search**
+# **Spectral library search (legacy)**
+
+!!! warning "Replaced by the new spectral library search"
+
+    This module has been replaced by the new
+    [Spectral library search](../id_mzatlas_library_search/mzatlas.md). The new module searches
+    imported [spectral libraries](../io_spectral_library_import/supported_spectral_libraries.md)
+    from open formats (.mgf, .json, .msp, and more) and
+    [mzatlas databases](../tools_mzatlas_databases/mzatlas_databases.md) such as the latest NIST
+    library (NIST26) obtained through [mzio.io/nist](https://mzio.io/nist/), all in one run. It ranks all matches by annotation
+    quality and handles MS2 and GC-EI-MS data with one setup.
+
+    The legacy module stays available so that existing batches keep working. Use the new
+    [Spectral library search](../id_mzatlas_library_search/mzatlas.md) for new workflows.
 
 ## **Description**
 
 :material-menu-open: **Feature list methods → Annotation → Search spectra → Spectral library
-search** 
+search (legacy)** 
 or
 :material-menu-open: with a right click on one or multiple selected feature rows **Search → Spectral library search**
 
-The spectral library search module can be performed on feature lists, individual features (contained in feature list rows), or single scans. 
+The legacy spectral library search module can be performed on feature lists, individual features (contained in feature list rows), or single scans. 
 
 Depending on the **MS level** (MS1 or MS2), all corresponding query scans (e.g., extracted from the rows) will be matched against selected spectral libraries that were previously imported.
 
-:material-lightbulb: Preferred ways to import libraries are in this order:
-
-- together with spectral data files in the advanced data import:
-
-    **Raw data methods → Raw data import → MS data (advanced)**
-
-- drag and drop into the main window
-
-- with a dedicated import module: 
-
-    **Raw data methods → Raw data import → Spectral library import** or from **Feature list methods → Annotation → Search spectra → Import spectral libraries.**
-
-### Downloads for open spectral libraries
-
-- MassBank of North America: [download](https://mona.fiehnlab.ucdavis.edu/downloads) (download .json)
-- MassBankEU: [download](https://github.com/MassBank/MassBank-data/releases/latest) (download *_NIST.msp)
-- GNPS (ALL_GNPS_NO_PROPOGATED): [download](https://external.gnps2.org/gnpslibrary) (download .json)
-- MSnLib: [download](https://zenodo.org/records/11163381) (download .mgf)
-- GC/EI-HRMS for lipids: [download](https://github.com/gc-hrms-spectra/Database-of-archeological-relevant-compounds) (download .json)
-
-### **Supported library formats**
-
-- *.json: MassBank of North America (MoNA)
-- *.json: The Global Natural Product Social Molecular Networking (GNPS) (format from the spectral DB submission module)
-- *.mgf: GNPS
-- *.msp: MoNA, MassBankEU (NIST compatible), National Institute of Standards and Technology (NIST)
-- *.jdx: JCAMP-DX
+See [supported spectral libraries](../io_spectral_library_import/supported_spectral_libraries.md)
+for the supported formats, downloads of open libraries, and how to import them.
 
 ## **Parameters**
 
@@ -45,8 +33,10 @@ Depending on the **MS level** (MS1 or MS2), all corresponding query scans (e.g.,
 
 #### **Spectral libraries**
 
-The spectral libraries of interest need to be imported before applying spectral library search. 
-Either uses all imported spectral libraries or only the selected libraries.
+The spectral libraries of interest need to be
+[imported](../io_spectral_library_import/supported_spectral_libraries.md#import-spectral-libraries)
+before applying spectral library search. Either uses all imported spectral libraries or only the
+selected libraries.
 
 #### **Merge & select fragment scans**
 

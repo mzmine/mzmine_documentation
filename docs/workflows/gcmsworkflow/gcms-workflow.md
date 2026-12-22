@@ -58,7 +58,7 @@ A compound may still be split into several rows, e.g., if different quantifier i
 For more information, see the [GC-EI duplicate row filter](../../module_docs/filter_duplicate_features_gc_ei/gc-ei-duplicate-filter.md) module.
 
 ## Annotation, Filtering, Statistics and Export
-Depending on the downstream analyses, there are several options which are accessible through the **Feature list methods** menu. Annotate compounds using [spectral library search](../../module_docs/id_spectral_library_search/spectral_library_search.md),
+Depending on the downstream analyses, there are several options which are accessible through the **Feature list methods** menu. Annotate compounds using [spectral library search](../../module_docs/id_mzatlas_library_search/mzatlas.md),
 apply various filtering criteria, explore the results using the statistics dashboard, or export the results.
 
 ## Page Contributors
