@@ -8142,15 +8142,18 @@
 <p>mzmine uses a variety of annotation methods. These methods include spectral library matches,
 compound database annotations, lipid annotations, and manual annotation.</p>
 <h2 id="spectral-library-matches">Spectral library matches<a class="headerlink" href="#spectral-library-matches" title="Permanent link">&para;</a></h2>
-<p>To annotate compounds by matching experimental <strong>MS2 (or MSn)</strong> or GC-EI-MS spectra against
+<p>To annotate compounds by matching experimental <strong>MS2</strong> or GC-EI-MS spectra against
 spectral libraries, use the
 <a href="../module_docs/id_mzatlas_library_search/mzatlas.html">Spectral library search</a> module. mzmine
 supports several open library formats (see
 <a href="../module_docs/io_spectral_library_import/supported_spectral_libraries.html">supported spectral libraries</a>)
 and <a href="../module_docs/tools_mzatlas_databases/mzatlas_databases.html">mzatlas databases</a>
-such as the NIST library. mzmine also features a
+such as the NIST library. If your feature
+has no match, check <a href="../module_docs/id_spectral_library_search/spectral_library_search.html#no-library-match">whether mzmine searched its spectrum and whether the library covers the
+expected ion</a>. 
+mzmine also features a
 <a href="../workflows/librarygeneration/library_generation.html">workflow</a> to build your own spectral
-libraries.</p>
+libraries. </p>
 <h2 id="compound-database-annotations">Compound database annotations<a class="headerlink" href="#compound-database-annotations" title="Permanent link">&para;</a></h2>
 <p>The compound database annotation matches experimental <strong>MS1</strong> data (m/z, RT, CCS, RI) against a
 library using
@@ -8287,6 +8290,7 @@ score will be displayed for GC-EI workflows, as will RI for LC-MS.</p>
     <nav>
       
         <a href="mailto:jonas.luebke@mzio.io">Jonas Lübke</a>, 
+        <a href="mailto:docs-review@localhost">Local docs review</a>, 
         <a href="mailto:rschmid1789@gmail.com">Robin Schmid</a>, 
         <a href="mailto:steffen.heuckeroth@gmx.de">Steffen Heuckeroth</a>, 
         <a href="mailto:steffen.heuckeroth@mzio.io">Steffen Heuckeroth</a>
