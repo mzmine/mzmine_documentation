@@ -11,7 +11,7 @@
         <link rel="canonical" href="https://mzmine.github.io/mzmine_documentation/latest/module_docs/id_spectral_library_search/spectral_library_search.html">
       
       
-        <link rel="prev" href="../id_addmanualcomp/manual-annotation.html">
+        <link rel="prev" href="../id_mzatlas_library_search/mzatlas.html">
       
       
         <link rel="next" href="../id_spectral_library_analog_search/analog-spectral-library-search.html">
@@ -25,7 +25,7 @@
     
     
       
-        <title>Spectral library search - mzmine documentation</title>
+        <title>Spectral library search (legacy) - mzmine documentation</title>
       
     
     
@@ -78,7 +78,7 @@
     <div data-md-component="skip">
       
         
-        <a href="#spectral-library-search" class="md-skip">
+        <a href="#spectral-library-search-legacy" class="md-skip">
           Skip to content
         </a>
       
@@ -129,7 +129,7 @@
         <div class="md-header__topic" data-md-component="header-topic">
           <span class="md-ellipsis">
             
-              Spectral library search
+              Spectral library search (legacy)
             
           </span>
         </div>
@@ -4762,6 +4762,62 @@
                 
   
   
+  
+  
+    <li class="md-nav__item">
+      <a href="../io_spectral_library_import/supported_spectral_libraries.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Supported spectral libraries
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../id_mzatlas_library_search/mzatlas.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Spectral library search
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
     
   
   
@@ -4781,7 +4837,7 @@
   <span class="md-ellipsis">
     
   
-    Spectral library search
+    Spectral library search (legacy)
   
 
     
@@ -4799,7 +4855,7 @@
   <span class="md-ellipsis">
     
   
-    Spectral library search
+    Spectral library search (legacy)
   
 
     
@@ -4832,34 +4888,6 @@
       
     </span>
   </a>
-  
-    <nav class="md-nav" aria-label="Description">
-      <ul class="md-nav__list">
-        
-          <li class="md-nav__item">
-  <a href="#downloads-for-open-spectral-libraries" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Downloads for open spectral libraries
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#supported-library-formats" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Supported library formats
-      
-    </span>
-  </a>
-  
-</li>
-        
-      </ul>
-    </nav>
   
 </li>
       
@@ -6756,6 +6784,34 @@
   
   
     <li class="md-nav__item">
+      <a href="../tools_mzatlas_databases/mzatlas_databases.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    mzatlas databases
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../tools_spectral_library_to_feature_list/spectral_library_to_feature_list.html" class="md-nav__link">
         
   
@@ -7788,34 +7844,6 @@
     </span>
   </a>
   
-    <nav class="md-nav" aria-label="Description">
-      <ul class="md-nav__list">
-        
-          <li class="md-nav__item">
-  <a href="#downloads-for-open-spectral-libraries" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Downloads for open spectral libraries
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#supported-library-formats" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Supported library formats
-      
-    </span>
-  </a>
-  
-</li>
-        
-      </ul>
-    </nav>
-  
 </li>
       
         <li class="md-nav__item">
@@ -8037,49 +8065,35 @@
   
 
 
-<h1 id="spectral-library-search"><strong>Spectral library search</strong><a class="headerlink" href="#spectral-library-search" title="Permanent link">&para;</a></h1>
+<h1 id="spectral-library-search-legacy"><strong>Spectral library search (legacy)</strong><a class="headerlink" href="#spectral-library-search-legacy" title="Permanent link">&para;</a></h1>
+<div class="admonition warning">
+<p class="admonition-title">Replaced by the new spectral library search</p>
+<p>This module has been replaced by the new
+<a href="../id_mzatlas_library_search/mzatlas.html">Spectral library search</a>. The new module searches
+imported <a href="../io_spectral_library_import/supported_spectral_libraries.html">spectral libraries</a>
+from open formats (.mgf, .json, .msp, and more) and
+<a href="../tools_mzatlas_databases/mzatlas_databases.html">mzatlas databases</a> such as the latest NIST
+library (NIST26) obtained through <a href="https://mzio.io/nist/">mzio.io/nist</a>, all in one run. It ranks all matches by annotation
+quality and handles MS2 and GC-EI-MS data with one setup.</p>
+<p>The legacy module stays available so that existing batches keep working. Use the new
+<a href="../id_mzatlas_library_search/mzatlas.html">Spectral library search</a> for new workflows.</p>
+</div>
 <h2 id="description"><strong>Description</strong><a class="headerlink" href="#description" title="Permanent link">&para;</a></h2>
 <p><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 15.61 19.59 17l-5.01-5 5.01-5L21 8.39 17.44 12zM3 6h13v2H3zm0 7v-2h10v2zm0 5v-2h13v2z"/></svg></span> <strong>Feature list methods → Annotation → Search spectra → Spectral library
-search</strong> 
+search (legacy)</strong> 
 or
 <span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 15.61 19.59 17l-5.01-5 5.01-5L21 8.39 17.44 12zM3 6h13v2H3zm0 7v-2h10v2zm0 5v-2h13v2z"/></svg></span> with a right click on one or multiple selected feature rows <strong>Search → Spectral library search</strong></p>
-<p>The spectral library search module can be performed on feature lists, individual features (contained in feature list rows), or single scans. </p>
+<p>The legacy spectral library search module can be performed on feature lists, individual features (contained in feature list rows), or single scans. </p>
 <p>Depending on the <strong>MS level</strong> (MS1 or MS2), all corresponding query scans (e.g., extracted from the rows) will be matched against selected spectral libraries that were previously imported.</p>
-<p><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 2a7 7 0 0 0-7 7c0 2.38 1.19 4.47 3 5.74V17a1 1 0 0 0 1 1h6a1 1 0 0 0 1-1v-2.26c1.81-1.27 3-3.36 3-5.74a7 7 0 0 0-7-7M9 21a1 1 0 0 0 1 1h4a1 1 0 0 0 1-1v-1H9z"/></svg></span> Preferred ways to import libraries are in this order:</p>
-<ul>
-<li>
-<p>together with spectral data files in the advanced data import:</p>
-<p><strong>Raw data methods → Raw data import → MS data (advanced)</strong></p>
-</li>
-<li>
-<p>drag and drop into the main window</p>
-</li>
-<li>
-<p>with a dedicated import module: </p>
-<p><strong>Raw data methods → Raw data import → Spectral library import</strong> or from <strong>Feature list methods → Annotation → Search spectra → Import spectral libraries.</strong></p>
-</li>
-</ul>
-<h3 id="downloads-for-open-spectral-libraries">Downloads for open spectral libraries<a class="headerlink" href="#downloads-for-open-spectral-libraries" title="Permanent link">&para;</a></h3>
-<ul>
-<li>MassBank of North America: <a href="https://mona.fiehnlab.ucdavis.edu/downloads">download</a> (download .json)</li>
-<li>MassBankEU: <a href="https://github.com/MassBank/MassBank-data/releases/latest">download</a> (download *_NIST.msp)</li>
-<li>GNPS (ALL_GNPS_NO_PROPOGATED): <a href="https://external.gnps2.org/gnpslibrary">download</a> (download .json)</li>
-<li>MSnLib: <a href="https://zenodo.org/records/11163381">download</a> (download .mgf)</li>
-<li>GC/EI-HRMS for lipids: <a href="https://github.com/gc-hrms-spectra/Database-of-archeological-relevant-compounds">download</a> (download .json)</li>
-</ul>
-<h3 id="supported-library-formats"><strong>Supported library formats</strong><a class="headerlink" href="#supported-library-formats" title="Permanent link">&para;</a></h3>
-<ul>
-<li>*.json: MassBank of North America (MoNA)</li>
-<li>*.json: The Global Natural Product Social Molecular Networking (GNPS) (format from the spectral DB submission module)</li>
-<li>*.mgf: GNPS</li>
-<li>*.msp: MoNA, MassBankEU (NIST compatible), National Institute of Standards and Technology (NIST)</li>
-<li>*.jdx: JCAMP-DX</li>
-</ul>
+<p>See <a href="../io_spectral_library_import/supported_spectral_libraries.html">supported spectral libraries</a>
+for the supported formats, downloads of open libraries, and how to import them.</p>
 <h2 id="parameters"><strong>Parameters</strong><a class="headerlink" href="#parameters" title="Permanent link">&para;</a></h2>
 <p><a href="spectral_library_search.png"><img alt="Spectral library search with the weighted cosine similarity controls and Advanced settings expanded in the same window" src="spectral_library_search.png" /></a></p>
 <h4 id="spectral-libraries"><strong>Spectral libraries</strong><a class="headerlink" href="#spectral-libraries" title="Permanent link">&para;</a></h4>
-<p>The spectral libraries of interest need to be imported before applying spectral library search. 
-Either uses all imported spectral libraries or only the selected libraries.</p>
+<p>The spectral libraries of interest need to be
+<a href="../io_spectral_library_import/supported_spectral_libraries.html#import-spectral-libraries">imported</a>
+before applying spectral library search. Either uses all imported spectral libraries or only the
+selected libraries.</p>
 <h4 id="merge-select-fragment-scans"><strong>Merge &amp; select fragment scans</strong><a class="headerlink" href="#merge-select-fragment-scans" title="Permanent link">&para;</a></h4>
 <p>This parameter controls how fragment spectra are filtered, merged, and selected for downstream analysis 
 (see <a href="../filter_scan_merge_select/scan_merge_select.html">detailed description</a>). Briefly, either choose
@@ -8166,7 +8180,7 @@ signals. All other signals are ignored during the matching. For example, if quer
 methods, e.g., mass range, fragmentation energy or mode, it can be helpful to crop the spectra to their overlapping m/z range (+ m/z tolerance). 
 This is done by using the maximum m/z range where both spectra contain signals. However, this tends to return more false
 positive matches. Therefore, we recommend extra curation of the matching results when this option is enabled.</p>
-<p><span class='git-page-authors git-authors'><a href="mailto:ansgar.korf@mzio.io">Ansgar Korf</a>, <a href="mailto:jonas.luebke@mzio.io">Jonas Lübke</a>, <a href="mailto:rschmid1789@gmail.com">Robin Schmid</a>, <a href="mailto:steffen.heuckeroth@gmx.de">Steffen Heuckeroth</a>, <a href="mailto:wchu@bccrc.ca">William Chu</a>, <a href="mailto:corinna.brungs@wwu.de">corinnabrungs</a>, <a href="mailto:53823597+corinnabrungs@users.noreply.github.com">corinnabrungs</a>, <a href="mailto:mokshinaelena@ukr.net">omokshyna</a></span></p>
+<p><span class='git-page-authors git-authors'><a href="mailto:jonas.luebke@mzio.io">Jonas Lübke</a>, <a href="mailto:rschmid1789@gmail.com">Robin Schmid</a>, <a href="mailto:wchu@bccrc.ca">William Chu</a>, <a href="mailto:corinna.brungs@wwu.de">corinnabrungs</a>, <a href="mailto:mokshinaelena@ukr.net">omokshyna</a></span></p>
 
 
 
@@ -8187,7 +8201,7 @@ positive matches. Therefore, we recommend extra curation of the matching results
     <span class="md-icon" title="Last update">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1zM12.5 7v5.2l4 2.4-1 1L11 13V7zM11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2z"/></svg>
     </span>
-    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-datetime" title="December 15, 2026 09:47:19 UTC">December 15, 2026 09:47:19</span>
+    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-datetime" title="December 21, 2026 13:16:07 UTC">December 21, 2026 13:16:07</span>
   </span>
 
     
@@ -8203,13 +8217,10 @@ positive matches. Therefore, we recommend extra curation of the matching results
     </span>
     <nav>
       
-        <a href="mailto:ansgar.korf@mzio.io">Ansgar Korf</a>, 
         <a href="mailto:jonas.luebke@mzio.io">Jonas Lübke</a>, 
         <a href="mailto:rschmid1789@gmail.com">Robin Schmid</a>, 
-        <a href="mailto:steffen.heuckeroth@gmx.de">Steffen Heuckeroth</a>, 
         <a href="mailto:wchu@bccrc.ca">William Chu</a>, 
         <a href="mailto:corinna.brungs@wwu.de">corinnabrungs</a>, 
-        <a href="mailto:53823597+corinnabrungs@users.noreply.github.com">corinnabrungs</a>, 
         <a href="mailto:mokshinaelena@ukr.net">omokshyna</a>
     </nav>
   </span>

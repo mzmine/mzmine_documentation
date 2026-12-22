@@ -5357,7 +5357,35 @@
   
   
     <li class="md-nav__item">
-      <a href="module_docs/id_spectral_library_search/spectral_library_search.html" class="md-nav__link">
+      <a href="module_docs/io_spectral_library_import/supported_spectral_libraries.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Supported spectral libraries
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="module_docs/id_mzatlas_library_search/mzatlas.html" class="md-nav__link">
         
   
   
@@ -5365,6 +5393,34 @@
     
   
     Spectral library search
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="module_docs/id_spectral_library_search/spectral_library_search.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Spectral library search (legacy)
   
 
     
@@ -7043,6 +7099,34 @@
     
   
     SIMSEF scheduler
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="module_docs/tools_mzatlas_databases/mzatlas_databases.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    mzatlas databases
   
 
     
@@ -8815,7 +8899,7 @@ accuracy between scans in the same raw data file.</p>
 <a href="module_docs/lc-ms_featdet/featdet_adap_chromatogram_builder/adap-chromatogram-builder.html">Chromatogram builder</a>,
 <a href="module_docs/gapfill_peak_finder/gap-filling.html">Gap filling</a>,
 <a href="module_docs/id_lipid_annotation/lipid-annotation.html">Lipid annotation (MS2)</a>,
-<a href="module_docs/id_spectral_library_search/spectral_library_search.html">Spectral library search</a>,
+<a href="module_docs/id_mzatlas_library_search/mzatlas.html">Spectral library search</a>,
 <a href="module_docs/group_spectral_net/molecular_networking.html">Spectral/ Molecular Networking</a>,
 DIA MS2 grouping (todo documentation)</p>
 <h4 id="feature-to-feature-mz-tolerance">Feature-to-feature m/z tolerance<a class="headerlink" href="#feature-to-feature-mz-tolerance" title="Permanent link">&para;</a></h4>
@@ -8875,9 +8959,11 @@ maximum of an absolute and relative value.</p>
 <p>Select if you want to annotate lipids. Lipid database scope can be defined in the <a href="module_docs/id_lipid_annotation/lipid-annotation.html">Lipid annotation</a>.</p>
 <h4 id="spectral-library-files">Spectral library files<a class="headerlink" href="#spectral-library-files" title="Permanent link">&para;</a></h4>
 <p>Select all spectral libraries to import and use during spectral library matching to annotate
-compounds in the final aligned feature list.</p>
+compounds in the final aligned feature list. See
+<a href="module_docs/io_spectral_library_import/supported_spectral_libraries.html">supported spectral libraries</a>
+for the supported formats and downloads of open libraries.</p>
 <p>Influences batch steps:
-<a href="module_docs/id_spectral_library_search/spectral_library_search.html">Spectral library search</a></p>
+<a href="module_docs/id_mzatlas_library_search/mzatlas.html">Spectral library search</a></p>
 <p>Influences batch steps:
 <a href="module_docs/id_prec_local_cmpd_db/local-cmpd-db-search.html">Local compound database</a></p>
 <h2 id="7-workflows">[7] Workflows<a class="headerlink" href="#7-workflows" title="Permanent link">&para;</a></h2>
@@ -8900,7 +8986,7 @@ parameters.</p>
 <h3 id="workflow-parameters-and-descriptions">Workflow parameters and descriptions<a class="headerlink" href="#workflow-parameters-and-descriptions" title="Permanent link">&para;</a></h3>
 <h4 id="dda">DDA<a class="headerlink" href="#dda" title="Permanent link">&para;</a></h4>
 <p>The data-dependent acquisition workflow is the default non target workflow. We recommend to also use
-this workflow for targeted analysis and combine it with the <a href="module_docs/id_prec_local_cmpd_db/local-cmpd-db-search.html">Local compound database search</a> or <a href="module_docs/id_spectral_library_search/spectral_library_search.html">Spectral library search</a> annotation modules.</p>
+this workflow for targeted analysis and combine it with the <a href="module_docs/id_prec_local_cmpd_db/local-cmpd-db-search.html">Local compound database search</a> or <a href="module_docs/id_mzatlas_library_search/mzatlas.html">Spectral library search</a> annotation modules.</p>
 <h4 id="dia">DIA<a class="headerlink" href="#dia" title="Permanent link">&para;</a></h4>
 <p>The data-independent acquisition workflow can process any type of MSe, broad band CID, or all ion
 fragmentation experiments. <strong>DIA pseudo MS2 algorithm</strong> selects how MS2 fragments are paired with
@@ -9015,7 +9101,7 @@ even better results. There are two ways to optimize the wizard workflow.</p>
     <span class="md-icon" title="Last update">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1zM12.5 7v5.2l4 2.4-1 1L11 13V7zM11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2z"/></svg>
     </span>
-    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-datetime" title="December 17, 2026 08:04:38 UTC">December 17, 2026 08:04:38</span>
+    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-datetime" title="December 21, 2026 13:16:07 UTC">December 21, 2026 13:16:07</span>
   </span>
 
     
