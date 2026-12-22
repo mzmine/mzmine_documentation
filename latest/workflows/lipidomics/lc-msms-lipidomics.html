@@ -1,0 +1,8681 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Annotate lipids in LC-MS/MS data with mzmine. Set up DDA or DIA processing and use a worked Thermo RAW example to tell which fragments support individual chains or sum composition.">
+      
+      
+      
+        <link rel="canonical" href="https://mzmine.github.io/mzmine_documentation/latest/workflows/lipidomics/lc-msms-lipidomics.html">
+      
+      
+        <link rel="prev" href="../lcmsworkflow/lcms-workflow.html">
+      
+      
+        <link rel="next" href="../imsworkflow/ion-mobility-data-processing-workflow.html">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
+    
+    
+      
+        <title>LC-MS/MS lipidomics workflow for lipid annotation - mzmine documentation</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../css/extra.css">
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  
+
+  </head>
+  
+  
+    
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="custom" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#analyze-lc-msms-lipidomics-data-in-mzmine" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+      <div data-md-color-scheme="default" data-md-component="outdated" hidden>
+        
+          <aside class="md-banner md-banner--warning">
+            <div class="md-banner__inner md-grid md-typeset">
+              
+  You are viewing the documentation of an mzmine release, which may be outdated.
+  <a href="../../..">
+    <strong>Click here to go to the latest documentation.</strong>
+  </a>
+
+            </div>
+            <script>var el=document.querySelector("[data-md-component=outdated]"),base=new URL("../.."),outdated=__md_get("__outdated",sessionStorage,base);!0===outdated&&el&&(el.hidden=!1)</script>
+          </aside>
+        
+      </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../../index.html" title="mzmine documentation" class="md-header__button md-logo" aria-label="mzmine documentation" data-md-component="logo">
+      
+  <img src="../../img/mzmine_logo_white.png" alt="logo">
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            mzmine documentation
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              LC-MS/MS lipidomics workflow for lipid annotation
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+    
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/mzmine/mzmine_documentation" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    mzmine/mzmine_documentation
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../../index.html" title="mzmine documentation" class="md-nav__button md-logo" aria-label="mzmine documentation" data-md-component="logo">
+      
+  <img src="../../img/mzmine_logo_white.png" alt="logo">
+
+    </a>
+    mzmine documentation
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/mzmine/mzmine_documentation" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    mzmine/mzmine_documentation
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home page
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../getting_started.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Getting started
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Use an AI assistant with mzassist
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Use an AI assistant with mzassist
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../pro/agent-assisted-mzmine.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Overview
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../pro/mzassist-setup.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Set up mzassist
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../pro/mzassist-data-sharing.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Data sharing and agent controls
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../pro/mzassist-first-analysis.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Process your first dataset
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../pro/mzassist-methods.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Build and improve a method
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../pro/mzassist-results.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Explore and evaluate results
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_7" >
+        
+          
+          <label class="md-nav__link" for="__nav_3_7" id="__nav_3_7_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Scientific analyses
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_7_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3_7">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Scientific analyses
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../pro/scientific-analysis.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Scientific analyses with mzassist
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../pro/analysis/quantification.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Quantification
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../pro/analysis/batch-diagnostics.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Batch diagnostics
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../pro/analysis/study-comparison.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Study comparison
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../pro/analysis/activity-association.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Activity association
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../pro/analysis/exposure-calculation.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Exposure calculation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../pro/mzassist-saving.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Save and reproduce your work
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../pro/mzassist-troubleshooting.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Troubleshooting
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../services/users.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    User account
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../learners_corner.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Learners corner
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../main-window-overview.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Main window overview
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../wizard.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Processing wizard
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../data_conversion.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Data conversion
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../module_docs/project_metadata/project_metadata.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Sample metadata
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../preferences.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Preferences
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_11" >
+        
+          
+          <label class="md-nav__link" for="__nav_11" id="__nav_11_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Performance & Benchmarking
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_11_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_11">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Performance & Benchmarking
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../performance.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Performance options
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../performance/benchmarking.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Benchmarking
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../commandline_tool.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Command line tool (batch mode)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tool_integration.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Integration to other tools
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_14" >
+        
+          
+          <label class="md-nav__link" for="__nav_14" id="__nav_14_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Processing modules
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_14_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_14">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Processing modules
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_14_1" >
+        
+          
+          <label class="md-nav__link" for="__nav_14_1" id="__nav_14_1_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    I/O
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_14_1_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_14_1">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    I/O
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../module_docs/io/data-import.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Raw data import
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../module_docs/io/data-export.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Raw data export
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../module_docs/io/feat-list-import.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Feature list import
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../module_docs/io/feat-list-export.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Feature list export
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../module_docs/project_io/project_io.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Projects
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../module_docs/io/data-exchange-with-other-software.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Export to other software
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../module_docs/io_spectral_library_export/spectral_library_generation.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Spectral library generation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../module_docs/io_spectral_library_export/merge_libraries.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Merge spectral libraries
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../module_docs/io_scans_feature/export-scans-feature.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Export scans (feature list)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../module_docs/io_mrmtotsv/mrm-to-tsv.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Export MRM to TSV
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../module_docs/io_export_feature_data/export-feature-data.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Export feature data
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../module_docs/io_annotationgraphics/export_annotation_graphics.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Annotation graphics export
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../module_docs/io_export_msn_tree/msn_tree_export.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Export MSn trees
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../module_docs/io_export_ccsbase/ccsbase_export.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    CCSBase export
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../module_docs/io_export_library_analysis/library_analysis_csv_export.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Library analysis csv export
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../module_docs/io_export_msmsquality/msms_quality_export.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    MS2 quality export
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_14_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_14_2" id="__nav_14_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    File merging
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_14_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_14_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    File merging
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../module_docs/featdet_file_merging/raw-files-merging.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Raw data files merging
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../module_docs/featdet_mobility_scan_merging/mobility-scan-merging.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Mobility scan merging
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_14_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_14_3" id="__nav_14_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Raw data filtering
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_14_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_14_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Raw data filtering
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../module_docs/filter_raw_data/filter-scan-by-scan.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Scan by scan filtering
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../module_docs/filter_raw_data/crop-filter.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Crop filter
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../module_docs/filter_raw_data/align-scans.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Align scans
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../module_docs/filter_raw_data/scan_smoothing.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Scan smoothing
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_14_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_14_4" id="__nav_14_4_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Mass detection
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_14_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_14_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Mass detection
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../module_docs/featdet_mass_detection/mass-detection.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Mass detection
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../module_docs/featdet_mass_detection/mass-detection-algorithms.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Mass detection algorithms
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../module_docs/featdet_mass_detection/adaptive-local-max.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Adaptive local maximum
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../module_docs/featdet_mass_detection/FTMS-shoulder-peak-filter.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    FTMS shoulder peak finder
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../module_docs/featdet_mass_detection/mass-calibration.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Mass calibration
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_14_5" >
+        
+          
+          <label class="md-nav__link" for="__nav_14_5" id="__nav_14_5_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    LC-MS feature detection
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_14_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_14_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    LC-MS feature detection
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../module_docs/lc-ms_featdet/featdet_adap_chromatogram_builder/adap-chromatogram-builder.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Chromatogram builder
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../module_docs/featuredet_msn_tree/msn_tree_builder.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    MSn tree builder
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../module_docs/lc-ms_featdet/featdet_gridmass/gridmass.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    GridMass
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../module_docs/lc-ms_featdet/targeted_featdet/targeted-featdet.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Targeted feature detection
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../module_docs/lc-ms_featdet/featdet_results/featdet_results.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Feature detection results
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_14_6" >
+        
+          
+          <label class="md-nav__link" for="__nav_14_6" id="__nav_14_6_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    LC-IMS-MS feature detection
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_14_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_14_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    LC-IMS-MS feature detection
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../module_docs/lc-ims-ms_featdet/featdet_ims_expander/ims-expander.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Ion mobility expander
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../module_docs/lc-ims-ms_featdet/featdet_ion_mobility_trace_builder/ion-mobility-trace-builder.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Ion mobility trace builder
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../module_docs/lc-ims-ms_featdet/recursive_ims_builder/recursive-ims-builder.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Recursive IMS builder
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_14_7" >
+        
+          
+          <label class="md-nav__link" for="__nav_14_7" id="__nav_14_7_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    MS imaging feature detection
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_14_7_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_14_7">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    MS imaging feature detection
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../module_docs/imaging_featdet/featdet_image_builder/image-builder.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Image builder
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../module_docs/featdet_maldispotfeaturedetection/maldi_spot_feature_detection.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    MALDI spot feature detection
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_14_8" >
+        
+          
+          <label class="md-nav__link" for="__nav_14_8" id="__nav_14_8_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    MRM feature detection
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_14_8_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_14_8">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    MRM feature detection
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../module_docs/mrm_mrmtoscans/mrm-to-scans.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    MRM to Scans
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../module_docs/mrm_setquant/mrm-set-quant-mass.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Set MRM quantifiers
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../module_docs/featdet_smoothing/smoothing.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Smoothing
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../module_docs/uv/uv_baseline_correction/uv_baseline_correction.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Baseline correction
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_14_11" >
+        
+          
+          <label class="md-nav__link" for="__nav_14_11" id="__nav_14_11_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Resolving
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_14_11_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_14_11">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Resolving
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../module_docs/featdet_resolver_local_minimum/local-minimum-resolver.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Local minimum resolver
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../module_docs/featdet_resolver_wavelet/wavelet_resolver.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Wavelet resolver
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../module_docs/featdet_resolver_baseline/baseline-resolver.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Baseline resolver
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../module_docs/featdet_resolver_noise_ampl/noise-ampl-resolver.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Noise amplitude resolver
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../module_docs/featdet_resolver_savitzky-golay/savitzky-golay-resolver.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Savitzky-Golay resolver
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_14_12" >
+        
+          
+          <label class="md-nav__link" for="__nav_14_12" id="__nav_14_12_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Spectral deconvolution (GC)
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_14_12_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_14_12">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Spectral deconvolution (GC)
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../module_docs/featdet_spectraldeconvolutiongc/spectraldeconvolutiongc.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    GC-EI spectral deconvolution
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../module_docs/id_ccs_calibration/ccs_calibration.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    CCS calibration
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../module_docs/featdet_ms2_scan_pairing/ms2_scan_pairing.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    MS2 scan pairing
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../module_docs/featdet_ms2_scan_pairing/ms2_maldi_scan_pairing.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    MALDI MS2 scan pairing (SIMSEF)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../module_docs/filter_diams2/dia_pseudo_ms2_builder.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    DIA pseudo MS2 builder
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../module_docs/filter_ims_msms_refinement/ims_ms2_refinement.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Refine IMS-MS2 spectra
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../module_docs/feat_ms2_similarity_intra/intra_row_ms2_similarity.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Score intra-row purity by MS2 similarity
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_14_19" >
+        
+          
+          <label class="md-nav__link" for="__nav_14_19" id="__nav_14_19_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Isotope filtering
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_14_19_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_14_19">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Isotope filtering
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../module_docs/filter_isotope_filter/isotope_filter.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    13C isotope filter (isotope grouper)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../module_docs/filter_isotope_finder/isotope_finder.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Isotope pattern finder
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../module_docs/filter_isotope_peak_scanner/isotope_peak_scanner.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Isotope peak scanner
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_14_20" >
+        
+          
+          <label class="md-nav__link" for="__nav_14_20" id="__nav_14_20_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Feature grouping
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_14_20_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_14_20">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Feature grouping
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../module_docs/id_ion_networking/metacorr/metacorr.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Correlation grouping
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../module_docs/id_ion_networking/iin/iin.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Ion Identity Networking
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../module_docs/group_compound_grouping/compound_grouping.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Compound grouping (beta)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../module_docs/group_compound_grouping/config_compound_representations.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Configure compound representations
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../module_docs/group_spectral_net/molecular_networking.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Spectral / Molecular Networking
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_14_21" >
+        
+          
+          <label class="md-nav__link" for="__nav_14_21" id="__nav_14_21_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Feature list filtering
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_14_21_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_14_21">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Feature list filtering
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../module_docs/filter_duplicate_features/duplicate_feature_filter.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Duplicate feature filter
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../module_docs/filter_duplicate_features_gc_ei/gc-ei-duplicate-filter.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    GC-EI duplicate row filter
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../module_docs/feature_list_row_filter/feature_list_rows_filter.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Feature list rows filter
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../module_docs/feature_filter/feature_filter.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Feature filter
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../module_docs/filter_peakcomparison_row_filter/filter_peakcomparison_row_filter.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Peak comparison rows filter
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../module_docs/filter_neutral_loss/filter_neutral_loss.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Neutral loss filter
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../module_docs/filter_mobilitymzregionextraction/filter_mobilitymzregionextraction.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    m/z mobility region extraction
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../module_docs/filter_blanksubtraction/filter_chrom_blanksubtraction.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Chromatogram blank subtraction
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../module_docs/filter_blanksubtraction/filter_blanksubtraction.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Feature list blank subtraction
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../module_docs/filter_splitaligned/split_aligned_feature_list.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Split aligned feature list
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../module_docs/filter_clearannotations/clear_feature_annotations.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Clear feature list annotations
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../module_docs/filter_featurelistpreferences/feature_list_preferences.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Feature list preferences
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_14_22" >
+        
+          
+          <label class="md-nav__link" for="__nav_14_22" id="__nav_14_22_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Alignment
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_14_22_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_14_22">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Alignment
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../module_docs/align_join_aligner/join_aligner.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Join aligner
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../module_docs/align_merge_lists/align_merge_lists.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Merge lists
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../module_docs/align_ransac/align_ransac.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    RANSAC aligner
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../module_docs/align_gcei/align_gc_ei.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    GC-EI aligner
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../module_docs/align_lc-image/align_lc-image.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    LC Image Aligner
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../module_docs/align_mrm/mrm-aligner.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    MRM aligner
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_14_23" >
+        
+          
+          <label class="md-nav__link" for="__nav_14_23" id="__nav_14_23_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Gap filling
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_14_23_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_14_23">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Gap filling
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../module_docs/gapfill_peak_finder/gap-filling.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Peak finder
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../module_docs/gapfill_same_mz_and_RT_range/same_mz_and_RT_range_gap_filler.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Same RT and m/z range gap filler
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../module_docs/gapfill_gc_ei/gc-ei-gap-filling.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    GC-EI gap filling
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_14_24" >
+        
+          
+          <label class="md-nav__link" for="__nav_14_24" id="__nav_14_24_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Normalization
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_14_24_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_14_24">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Normalization
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../module_docs/norm_rt_calibration/norm_rt_calibration.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Retention time calibration
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../module_docs/norm_rt_calibration_scans/scan-based-rt-corr.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Retention time calibration (scans)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../module_docs/norm_remove_scanrtcal/remove_scan_rt_correction.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Clear retention time correction (scans)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../module_docs/norm_intensity/norm_intensity.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Intensity normalizer
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../module_docs/norm_stand_cmpd/norm_stand_cmpd.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Standard compound normalizer
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../module_docs/norm_ri/norm_ri.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Retention index calculation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_14_25" >
+        
+          
+          <label class="md-nav__link" for="__nav_14_25" id="__nav_14_25_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Precursor mass search
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_14_25_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_14_25">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Precursor mass search
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../module_docs/id_prec_local_cmpd_db/local-cmpd-db-search.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Local database search
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../module_docs/id_biotransformer/biotransformer.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    BioTransformer
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../module_docs/id_prec_local_spectra_lib/local-spectra-lib-search.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Precursor search in local spectral MS/MS library
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../module_docs/id_addmanualcomp/manual-annotation.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Manual compound annotation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_14_26" >
+        
+          
+          <label class="md-nav__link" for="__nav_14_26" id="__nav_14_26_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Spectra search
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_14_26_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_14_26">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Spectra search
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../module_docs/io_spectral_library_import/supported_spectral_libraries.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Supported spectral libraries
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../module_docs/id_mzatlas_library_search/mzatlas.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Spectral library search
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../module_docs/id_spectral_library_search/spectral_library_search.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Spectral library search (legacy)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../module_docs/id_spectral_library_analog_search/analog-spectral-library-search.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Analog spectral library search
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../module_docs/id_spectra_NIST/NIST-ms-search.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    NIST MS search
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../module_docs/id_spectra_chem_formula/chem-formula-pred.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Chemical formula prediction
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../module_docs/id_lipid_annotation/lipid-annotation.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Lipid annotation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../module_docs/id_ms2_similarity/ms2-similarity-search.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    MS2 similarity search
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_14_27" >
+        
+          
+          <label class="md-nav__link" for="__nav_14_27" id="__nav_14_27_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Other parameters
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_14_27_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_14_27">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Other parameters
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../module_docs/scan_selection/scan_selection.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Scan selection filters
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../module_docs/filter_scan_merge_select/scan_merge_select.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Merge & select fragment scans
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../module_docs/align_join_aligner/spectra_similarity.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Spectra similarity
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_14_28" >
+        
+          
+          <label class="md-nav__link" for="__nav_14_28" id="__nav_14_28_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Other detectors (UV)
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_14_28_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_14_28">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Other detectors (UV)
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../module_docs/uv/uv_spectra_chromatogram_builder/spectrachrombuilder.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Chromatogram builder (Other spectral data)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../module_docs/uv/uv_shift_trim_bin_traces/uv_shift_trim_bin_traces.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Shift, trim, and bin traces (Other detectors)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../module_docs/uv/uv_baseline_correction/uv_baseline_correction.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Baseline correction
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../module_docs/uv/uv_resolve_traces/uv_local_min_resolver.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Local minimum resolver (Other detectors)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../module_docs/uv/uv_ms_other_aligner/uv_ms_other_aligner.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Correlate MS features with other detectors
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../module_docs/uv/uv_clear_correlated_traces/uv_clear_correlated_traces.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Clear correlated traces (Other detectors)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_15" >
+        
+          
+          <label class="md-nav__link" for="__nav_15" id="__nav_15_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Visualization modules
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_15_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_15">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Visualization modules
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../visualization_modules/visualization_overview/visualization-overview.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Visualization overview
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_15_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_15_2" id="__nav_15_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    MS data visualisation
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_15_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_15_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    MS data visualisation
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../visualization_modules/raw_data_overview/raw_data_overview.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Raw data overview
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../visualization_modules/raw_data_overview/raw_data_additional.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Additional tools
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../visualization_modules/intensity_map/intensity_map_visualizer.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    2D and 3D visualizer
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../visualization_modules/ims_raw_data_overview/IM-data-visualisation.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Ion mobility data visualisation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../visualization_modules/image_raw_data/image_viewer.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Imaging data viewer
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../module_docs/group_imagecorrelate/image-colocalization.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Image co-localization
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_15_6" >
+        
+          
+          <label class="md-nav__link" for="__nav_15_6" id="__nav_15_6_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Processed data visualization
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_15_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_15_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Processed data visualization
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../visualization_modules/msmsplot/msms-plot.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    MSMS Visualizer
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../visualization_modules/interactive_ion_id_netw/interactive_ion_id_netw.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Interactive Ion Identity Molecular Networks
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../visualization_modules/feature_histograms/feature_hist.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Feature histograms
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../visualization_modules/kendrickmass/kendrick_mass_plot.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    4D features plot (Kendrick)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../visualization_modules/vankrevelen/van_krevelen_plot.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Van Krevelen plot
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../visualization_modules/ecn_plots/ecn_plots.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ECN (Equivalent Carbon Number) models
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../visualization_modules/lipid_annotation_summary/lipid_annotation_summary.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Lipid annotation summary
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../visualization_modules/lipid_annotation_qc_dashboard/lipid_annotation_qc_dashboard.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Lipid annotation quality control dashboard
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../visualization_modules/processed_additional/processed_additional.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Additional tools
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../visualization_modules/massvoltammogram/massvoltammogram.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Massvoltammogram
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../visualization_modules/statistics_dashboard/statistics_dashboard.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Statistics dashboard
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../visualization_modules/integration_dashboard/integration_dashboard.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Integration dashboard
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../module_docs/uv/uv_multi_detector_visualizer/uv_multi_detector_visualizer.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Multi detector visualizer
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../module_docs/uv/uv_correlation_dashboard/uv_correlation_dashboard.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Correlation dashboard
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_16" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_16" id="__nav_16_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Workflows
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_16_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_16">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Workflows
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../lcmsworkflow/lcms-workflow.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Untargeted LC-MS workflow
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    LC-MS/MS lipidomics
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="lc-msms-lipidomics.html" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    LC-MS/MS lipidomics
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#get-the-raw-file-and-batch" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Run the Thermo RAW plasma example
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Run the Thermo RAW plasma example">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#review-the-two-lipids" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Review the two lipids in the dashboard
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Review the two lipids in the dashboard">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#row-4102-identifies-three-fatty-acyl-chains" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        TG chain losses support a molecular-species annotation
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#row-1992-supports-only-the-combined-chain-composition" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        PC precursor mass and headgroup fragments support the sum composition
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#start-from-a-feature-list" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Start from a processed feature list
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#using-your-own-data" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Using your own data
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Using your own data">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#choose-how-to-obtain-a-spectrum-for-each-feature" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Choose the workflow for your acquisition
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#set-up-with-mzassist" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Set up the analysis with mzassist
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#build-an-lc-batch" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Set up the analysis in mzwizard
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#estimate-the-peak-detection-settings" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        When should I use Estimate or Optimize?
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#follow-a-feature-through-the-batch" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Check the processing settings
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#check-a-pilot-before-processing-the-full-study" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Run the test files and inspect the result
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Run the test files and inspect the result">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#verify-a-lipid-annotation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Verify a lipid annotation
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#run-the-full-study" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Decide whether to use the method on more files
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#other-acquisition-types" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Other acquisition types
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#few-lipid-annotations" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Why did I get fewer lipid annotations than I expected?
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#inspect-the-settings-used-in-the-example" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Inspect the settings used in the example
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../imsworkflow/ion-mobility-data-processing-workflow.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Untargeted LC-IMS-MS workflow
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../gcmsworkflow/gcms-workflow.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Untargeted GC-MS workflow
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../imagingworkflow/imaging-workflow.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Untargeted MS imaging workflow
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../batch_processing/batch-processing.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Batch processing
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../librarygeneration/library_generation.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Library generation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../simsef/simsef_workflow.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    SIMSEF
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../mrmworkflow/mrm-workflow.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    MRM workflow
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../optimization/workflow_optimization.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Workflow optimization
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../pro/workflows.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Pro workflows
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_17" >
+        
+          
+          <label class="md-nav__link" for="__nav_17" id="__nav_17_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Tools
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_17_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_17">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Tools
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../module_docs/tools_simsef/simsef.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    SIMSEF scheduler
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../module_docs/tools_mzatlas_databases/mzatlas_databases.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    mzatlas databases
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../module_docs/tools_spectral_library_to_feature_list/spectral_library_to_feature_list.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Spectral library to feature list
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../module_docs/batch_autosave/autosave_batch.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Save current batch
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../module_docs/wizard_optimizer/wizard_estimate.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Estimate parameters (wizard)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../module_docs/wizard_optimizer/wizard_optimize.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Optimize parameters (wizard)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_18" >
+        
+          
+          <label class="md-nav__link" for="__nav_18" id="__nav_18_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Additional resources
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_18_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_18">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Additional resources
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_18_1" >
+        
+          
+          <label class="md-nav__link" for="__nav_18_1" id="__nav_18_1_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Installation
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_18_1_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_18_1">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Installation
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../install_windows.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Install on Windows
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../install_linux.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Install on Linux
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../install_macos.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Install on macOS
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../system_requirements.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    System requirements
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../terminology/general-terminology.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    General Terminology
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../terminology/ion-mobility-terminology.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    IMS Terminology
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../imsworkflow/lc-ms-and-lc-ims-ms-data-comparison.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    LC-MS and LC-IMS-MS data comparison
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../terminology/annotations.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Annotations
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ions/ions.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Ion types & libraries
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../module_docs/id_spectral_library_search/spectral-similarity-measures.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Spectral similarity measures
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../module_docs/uv/otherdetector_glossary.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Other detector terminology
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../additional_resources.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Additional resources
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../pro/index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    mzmine Pro reference
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_20" >
+        
+          
+          <label class="md-nav__link" for="__nav_20" id="__nav_20_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Contribute
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_20_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_20">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Contribute
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_20_1" >
+        
+          
+          <label class="md-nav__link" for="__nav_20_1" id="__nav_20_1_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Coding
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_20_1_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_20_1">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Coding
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../coding/general_structure.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    General structure
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../contribute_intellij.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    mzmine development (in IntelliJ)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../coding/upgrade_jdk_version.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Upgrade JDK version
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../coding/module_development.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Module development
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../coding/module_list.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Modules list
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../contribute.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Contribute to documentation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../contribute_docu_template.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Documentation template
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../wikiacknowledgements.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Acknowledgements
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../troubleshooting.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Troubleshooting
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../changelog.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Changelog
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../workshops.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Workshops
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#get-the-raw-file-and-batch" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Run the Thermo RAW plasma example
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Run the Thermo RAW plasma example">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#review-the-two-lipids" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Review the two lipids in the dashboard
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Review the two lipids in the dashboard">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#row-4102-identifies-three-fatty-acyl-chains" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        TG chain losses support a molecular-species annotation
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#row-1992-supports-only-the-combined-chain-composition" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        PC precursor mass and headgroup fragments support the sum composition
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#start-from-a-feature-list" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Start from a processed feature list
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#using-your-own-data" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Using your own data
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Using your own data">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#choose-how-to-obtain-a-spectrum-for-each-feature" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Choose the workflow for your acquisition
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#set-up-with-mzassist" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Set up the analysis with mzassist
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#build-an-lc-batch" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Set up the analysis in mzwizard
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#estimate-the-peak-detection-settings" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        When should I use Estimate or Optimize?
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#follow-a-feature-through-the-batch" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Check the processing settings
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#check-a-pilot-before-processing-the-full-study" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Run the test files and inspect the result
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Run the test files and inspect the result">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#verify-a-lipid-annotation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Verify a lipid annotation
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#run-the-full-study" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Decide whether to use the method on more files
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#other-acquisition-types" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Other acquisition types
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#few-lipid-annotations" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Why did I get fewer lipid annotations than I expected?
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#inspect-the-settings-used-in-the-example" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Inspect the settings used in the example
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+  
+  
+
+
+<h1 id="analyze-lc-msms-lipidomics-data-in-mzmine">Analyze LC-MS/MS lipidomics data in mzmine<a class="headerlink" href="#analyze-lc-msms-lipidomics-data-in-mzmine" title="Permanent link">&para;</a></h1>
+<p>How specifically can you name a lipid from an LC-MS/MS measurement? In mzmine, start with a
+chromatographic feature and its associated MS/MS spectrum. <strong>Lipid Annotation</strong> uses the
+precursor <em>m/z</em> to propose candidate lipid ions and checks their expected fragments against
+the spectrum. Headgroup fragments can support the lipid class while leaving several chain
+combinations consistent with the precursor mass. Chain-specific fragments can show how that
+total is divided among the fatty acyl chains.</p>
+<ul>
+<li><strong>Learning to interpret an annotation?</strong> <a href="#get-the-raw-file-and-batch">Run the plasma example</a>
+  and compare two features in the Lipid dashboard. One spectrum supports the three chains of
+  <strong>TG 16:0_18:0_18:1</strong>. The other supports <strong>PC 38:4</strong>, the sum across two chains.</li>
+<li><strong>Starting with your own LC files?</strong> <a href="#using-your-own-data">Set up a DDA or DIA lipidomics workflow</a>
+  for your acquisition and test it on a representative injection.</li>
+<li><strong>Already have a feature list?</strong> <a href="#start-from-a-feature-list">Search its associated spectra or review an existing lipid
+  match</a>. The built-in fragmentation rules work without a spectral library.</li>
+</ul>
+<h2 id="get-the-raw-file-and-batch">Run the Thermo RAW plasma example<a class="headerlink" href="#get-the-raw-file-and-batch" title="Permanent link">&para;</a></h2>
+<p>Use a fresh mzmine 4.11 project to reproduce two different levels of lipid annotation
+from the same positive-ion DDA acquisition. mzmine reads this Thermo <code>.raw</code> file directly on
+Windows, Linux and macOS. Follow the <a href="../../getting_started.html#install-update">installation</a>
+and <a href="../../getting_started.html#sign-in-sign-up">sign-in instructions</a> if you are new to mzmine.</p>
+<ol>
+<li>Download the <a href="https://massive.ucsd.edu/ProteoSAFe/DownloadResultFile?file=f.MSV000085508/raw/Raw_Spectrum_Files/Reference_pop_plasma_lipid/UDN_BG_B_P_QC-NIST_L_002_POS_22Sep16_Lola-WCSH8005.raw&amp;forceDownload=true">NIST plasma RAW file (44.8 MB)</a>
+   and the <a href="nist-plasma-hcd-4.11.mzbatch">processing batch (.mzbatch)</a>. The RAW file contains
+   the spectra. The batch stores the seven processing steps and their settings for this single
+   positive-mode injection.</li>
+<li>Open <strong>Project → Batch mode</strong>. Click <strong>Load</strong> and select
+   <code>nist-plasma-hcd-4.11.mzbatch</code>. In <strong>Add Batch Steps</strong>, choose <strong>Replace</strong>. You can inspect
+   the <a href="#inspect-the-settings-used-in-the-example">plasma batch settings</a> in this queue.</li>
+<li>Select <strong>Import MS data</strong>, the first step, and click <strong>Setup</strong>. Next to <strong>File names</strong>,
+   click <strong>Select files</strong> and choose the downloaded <code>.raw</code> file. Click <strong>OK</strong> to return to the
+   queue. Click <strong>OK</strong> in the batch window to start processing.</li>
+<li>Follow progress in the task overview. When processing finishes, open the <strong>Feature lists</strong>
+   tab on the left and look for the list ending in <strong>eics sm r deiso</strong>. In mzmine 4.11.0
+   on macOS (Apple Silicon), it contained <strong>2,836 feature rows</strong>, of which <strong>270</strong> had
+   lipid annotations.</li>
+</ol>
+<details class="note">
+<summary>Acquisition and file details</summary>
+<p>This is a NIST SRM 1950 plasma quality-control injection from a Thermo Scientific Orbitrap
+Velos Pro with reversed-phase LC and positive electrospray ionization. The instrument
+selected four DDA precursors per survey scan and fragmented each by higher-energy
+collisional dissociation (HCD, normalized collision energy 30) and ion-trap
+collision-induced dissociation (CID, 35). Kyle and colleagues describe the full acquisition
+in the <a href="https://doi.org/10.1038/s41597-021-00894-y">dataset paper</a>. The file is available under
+CC0 in <a href="https://doi.org/10.25345/C5P11F">MassIVE deposit MSV000085508</a>.</p>
+<p>The RAW is 44,805,896 bytes. Its SHA-256 checksum is
+<code>fb4a1b63b4655281a2b695cecc5a14833bd522eaf0a8b7a761279ca7f5d6945b</code>.</p>
+</details>
+<p><a id="inspect-the-two-spectra"></a></p>
+<h3 id="review-the-two-lipids">Review the two lipids in the dashboard<a class="headerlink" href="#review-the-two-lipids" title="Permanent link">&para;</a></h3>
+<ol>
+<li>In the main window’s <strong>Feature lists</strong> pane, right-click the list ending in <strong>eics sm r
+   deiso</strong> and choose <strong>Show lipid dashboard</strong>.</li>
+<li>In the table at the bottom of the dashboard, enter <strong>4102</strong> in the <strong>ID</strong> filter and
+   select the row. <strong>ID</strong> identifies the feature in this list. Read the preferred annotation
+   and its adduct in <strong>Lipid annotation quality</strong>, then check the highlighted peaks in
+   <strong>Matched lipid signals</strong>.</li>
+<li>Right-click the row and choose <strong>Show → Matched lipid signals</strong> to open the spectrum
+   in a separate window. In the panel to the right of the spectrum, below <strong>Lipid information</strong>,
+   <strong>Raw data information → Matched Scan number</strong> should show <strong>5285</strong>. The scan number identifies
+   the spectrum in the RAW file. The plot labels show calculated <em>m/z</em> values, which can differ
+   slightly from the measured values in the tables below.</li>
+</ol>
+<p><a href="nist-plasma-lipid-dashboard.png"><img alt="Lipid dashboard with 4102 in the ID filter at the bottom, the TG quality card in the upper center and the three annotated fragment peaks at upper right." src="nist-plasma-lipid-dashboard.png" /></a></p>
+<p>With row 4102 selected, <strong>Lipid annotation summary</strong> still counts all 270 annotated rows.
+In the quality card for the selected TG match, <strong>Overall quality</strong> is <strong>68%</strong> and the
+<strong>MS2 diagnostics</strong> row shows <strong>60% explained intensity</strong>.</p>
+<h4 id="row-4102-identifies-three-fatty-acyl-chains">TG chain losses support a molecular-species annotation<a class="headerlink" href="#row-4102-identifies-three-fatty-acyl-chains" title="Permanent link">&para;</a></h4>
+<p>Keep row <strong>4102</strong> selected (<em>m/z</em> <strong>878.81614</strong>, <strong>28.820 min</strong>) and return to the
+<strong>Matched lipid signals</strong> window opened in step 3. In HCD scan <strong>5285</strong> at <strong>28.864 min</strong>, look
+for three fragment ions from the ammonium adduct <code>[M+NH4]+</code>. Each fragment ion forms when the
+precursor loses ammonia and one fatty acid. The mass lost identifies the carbon count and
+number of double bonds in that chain.</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: right;">Measured fragment ion <em>m/z</em></th>
+<th>Fatty acid lost with ammonia</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;">605.5516</td>
+<td>16:0</td>
+</tr>
+<tr>
+<td style="text-align: right;">577.5195</td>
+<td>18:0</td>
+</tr>
+<tr>
+<td style="text-align: right;">579.5343</td>
+<td>18:1</td>
+</tr>
+</tbody>
+</table>
+<p><a href="tg-chain-losses.png"><img alt="Matched lipid signals for HCD scan 5285, zoomed in on the three peaks labeled with acyl chains 18:0, 18:1 and 16:0." src="tg-chain-losses.png" /></a></p>
+<p><strong>Matched lipid signals</strong> for scan <strong>5285</strong>, zoomed in on the chain-loss fragment ions. Click the
+image to read the peak labels and scan number at full size.</p>
+<p>For example, the fragment ion at <em>m/z</em> 579.5343 supports an 18-carbon fatty acid with one
+double bond (18:1). Together, these losses support the triacylglycerol <strong>TG 16:0_18:0_18:1</strong> at
+<em>molecular-species level</em>. The underscores leave the positions on glycerol unspecified.
+The 18:1 loss also leaves the position of its double bond open. To compare with the authors’ result, open
+<a href="https://doi.org/10.6084/m9.figshare.12440351">Kyle et al.’s supplementary Table S5</a>. Row 291 of
+the <code>lipid_mz_rt_ions</code> sheet reports the same TG and three losses at 28.81 min.</p>
+<h4 id="row-1992-supports-only-the-combined-chain-composition">PC precursor mass and headgroup fragments support the sum composition<a class="headerlink" href="#row-1992-supports-only-the-combined-chain-composition" title="Permanent link">&para;</a></h4>
+<p>Return to the dashboard and replace <strong>4102</strong> with <strong>1992</strong> in the <strong>ID</strong> filter. Select
+the feature at <em>m/z</em> <strong>832.58110</strong> and <strong>20.693 min</strong>. Open <strong>Show → Matched lipid signals</strong>
+from the row and inspect HCD scan <strong>3413</strong> at <strong>20.630 min</strong>. The precursor is the sodium
+adduct <code>[M+Na]+</code>. All three matched fragment ions reflect the phosphocholine headgroup.</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: right;">Measured fragment ion <em>m/z</em></th>
+<th>Assignment</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;">146.9818</td>
+<td>Sodium-containing headgroup ion, C₂H₅O₄PNa⁺</td>
+</tr>
+<tr>
+<td style="text-align: right;">649.5171</td>
+<td>Loss of phosphocholine (C₅H₁₄NO₄P) from the precursor</td>
+</tr>
+<tr>
+<td style="text-align: right;">773.5097</td>
+<td>Loss of trimethylamine (C₃H₉N) from the precursor</td>
+</tr>
+</tbody>
+</table>
+<p><a href="pc-headgroup-signals.png"><img alt="Matched lipid signals for HCD scan 3413, showing the three labeled phosphocholine headgroup signals." src="pc-headgroup-signals.png" /></a></p>
+<p><strong>Matched lipid signals</strong> for scan <strong>3413</strong>. Click the image to read the peak labels and scan
+number at full size. The header shows <strong>78.3% explained intensity</strong>. The dashboard reports
+<strong>Overall quality</strong> separately.</p>
+<p>The precursor mass alone does not settle the ion. The protonated <code>[M+H]+</code> ion of PC 40:7
+(theoretical <em>m/z</em> 832.5851) is about 5 ppm from this feature, inside the batch's 0.005 Da MS1
+window. The sodium-specific evidence supports <code>[M+Na]+</code> of PC 38:4: the sodium-containing ion at
+<em>m/z</em> 146.9818, and the losses of trimethylamine (59 Da) and phosphocholine (183 Da) from the
+precursor. The protonated phosphocholine ion at <em>m/z</em> 184.0733, which typically dominates
+spectra of <code>[M+H]+</code> PCs, is not visible in this spectrum. An unlabeled peak near <em>m/z</em> 627.5 is
+consistent with loss of sodium cholinephosphate (205 Da, theoretical <em>m/z</em> 627.5347).</p>
+<p>Together, these support <strong>PC 38:4</strong> at <em>species level</em>. Its two chains contain 38 carbons and
+four double bonds in total. Several chain pairs fit that sum, for example 18:0 + 20:4,
+18:1 + 20:3 or 16:0 + 22:4. A weak peak at <em>m/z</em> 526.3277 is compatible with loss of a 20:3
+fatty acid, but the complementary 18:1 fragment ions are absent.
+Keep the summed label. This PC scores <strong>74% overall quality</strong>, higher than the TG at
+<strong>68%</strong>. The matched ions determine which chain details you can report.</p>
+<p>To extend the review to other rows, return to the lipid dashboard and clear the table’s
+<strong>ID</strong> filter. Click a lipid class in <strong>Lipid annotation summary</strong>, then click a point in the
+<strong>Kendrick mass plot</strong> to select its row and inspect its spectrum. Follow the
+<a href="../../visualization_modules/lipid_annotation_qc_dashboard/lipid_annotation_qc_dashboard.html#typical-review-workflow">dashboard review workflow</a>
+to assess outliers, compare candidates and decide whether to edit an annotation.</p>
+<h2 id="start-from-a-feature-list">Start from a processed feature list<a class="headerlink" href="#start-from-a-feature-list" title="Permanent link">&para;</a></h2>
+<p>If your feature list already contains lipid matches, right-click it under <strong>Feature lists</strong> and
+choose <strong>Show lipid dashboard</strong>. Select the row you want to review. Read its proposed name and
+adduct in <strong>Lipid annotation quality</strong>, then check the highlighted ions in <strong>Matched lipid signals</strong>.
+Use the <a href="#review-the-two-lipids">two annotated plasma spectra</a> to recognize the difference
+between chain and headgroup evidence.</p>
+<p>If the list has associated MS/MS spectra and you still need lipid names, open <strong>Feature list
+methods → Annotation → Search spectra → Lipid Annotation</strong>. Select the list, choose the
+classes and adducts relevant to your sample and enable the fragment search. The
+<a href="../../module_docs/id_lipid_annotation/lipid-annotation.html#configure-a-search">Lipid Annotation setup</a>
+shows where to set the tolerances and require fragment evidence. When the search finishes,
+open the Lipid dashboard for the resulting list.</p>
+<h2 id="using-your-own-data">Using your own data<a class="headerlink" href="#using-your-own-data" title="Permanent link">&para;</a></h2>
+<p>The plasma batch processes one positive-mode DDA injection. For another acquisition, use
+your instrument’s <a href="../../data_conversion.html">supported file format or conversion route</a> and
+build the method for your data. Feature detection, lipid annotation and fragment review
+carry over between vendors. How you associate fragments with a feature depends on the
+acquisition method.</p>
+<p>Start with a representative study sample or a pooled quality-control (QC) injection acquired
+with your LC method. One injection is enough to follow a peak into the feature table and
+inspect its MS/MS spectrum. To check how well the same peak aligns across injections,
+include a second sample or QC with peaks in common. If you want to compare alternative
+processing settings, <a href="#estimate-the-peak-detection-settings">use Optimize with at least three comparable injections</a>.</p>
+<h3 id="choose-how-to-obtain-a-spectrum-for-each-feature">Choose the workflow for your acquisition<a class="headerlink" href="#choose-how-to-obtain-a-spectrum-for-each-feature" title="Permanent link">&para;</a></h3>
+<p><a id="build-a-batch-for-your-lc-dda-study"></a></p>
+<p>The acquisition method determines how mzmine associates fragments with a feature. Check the
+instrument method for data-dependent acquisition (DDA) or data-independent acquisition (DIA).
+Use that information with mzassist or in <strong>mzwizard → Processing wizard</strong>. mzmine labels fragment
+spectra <strong>MS2</strong> in these controls.</p>
+<ul>
+<li><strong>LC-DDA.</strong> Choose <strong>Workflow → DDA</strong>. In DDA, the instrument selects a precursor for each
+  MS/MS scan. mzmine pairs the acquired scans to chromatographic peaks using precursor
+  <em>m/z</em> and retention time. The <a href="../../module_docs/featdet_ms2_scan_pairing/ms2_scan_pairing.html">scan pairing reference</a>
+  explains the pairing settings.</li>
+<li><strong>LC-DIA.</strong> Choose <strong>Workflow → DIA</strong> for HPLC, UHPLC or HILIC. In windowed DIA or
+  all-ion fragmentation, several precursors can contribute fragments to one scan. mzmine
+  compares precursor and fragment chromatograms to build a pseudo MS/MS spectrum for each
+  feature. For windowed DIA, confirm that import preserves the isolation windows as well as
+  the MS1 and MS/MS scans. See <a href="../../module_docs/filter_diams2/dia_pseudo_ms2_builder.html">DIA pseudo MS2 builder</a>
+  for spectrum construction.</li>
+<li><strong>LC with ion mobility.</strong> Choose DDA or DIA according to how the fragments were acquired
+  and select the matching <strong>Ion mobility</strong> preset. Import must retain the mobility dimension
+  so you can check fragment assignments in the precursor’s retention time and mobility ranges.
+  Follow the <a href="../imsworkflow/ion-mobility-data-processing-workflow.html">LC ion mobility workflow</a>.</li>
+</ul>
+<p>For one of these LC methods, <a href="#set-up-with-mzassist">configure the wizard with mzassist</a> or
+<a href="#build-an-lc-batch">set it up yourself</a>. For infusion, imaging, targeted MRM or MS1-only data,
+see <a href="#other-acquisition-types">other acquisition types</a>.</p>
+<h3 id="set-up-with-mzassist">Set up the analysis with mzassist<a class="headerlink" href="#set-up-with-mzassist" title="Permanent link">&para;</a></h3>
+<p><a id="estimate-lc-settings-with-mzassist"></a></p>
+<p><a href="../../pro/mzassist-setup.html">Connect mzassist to mzmine</a> and tell the assistant what you
+acquired and what you want to learn. Ask it to import the test files, then select them
+yourself in mzmine’s file chooser. If the files are already loaded, ask it to use them. Here is a
+request for a positive-mode DDA study.</p>
+<blockquote>
+<p>I want to know which lipids I can annotate in these positive-mode LC-DDA files and which
+individual chains the fragments support. Configure the processing wizard for this acquisition,
+enable lipid annotation, and estimate peak-detection settings from the selected samples.
+Show me the batch before running it. Help me check a peak and its matched fragments afterward.</p>
+</blockquote>
+<p>mzassist can set the chromatography, instrument, ion mobility and acquisition presets, apply
+wizard settings such as <strong>Annotate lipids</strong>, and show the resulting batch. For DIA, it can
+also set the minimum correlation and number of points used to associate fragments with a
+precursor. If the first method splits a peak or aligns repeat injections poorly, mzassist can
+<a href="#estimate-the-peak-detection-settings">optimize selected settings and compare the trial results</a>.
+It can also run the reviewed batch and open the resulting feature table. To change lipid-specific
+controls such as chain ranges or adduct exclusions, ask mzassist to open the batch, then
+edit <strong>Lipid Annotation → Setup</strong> in mzmine. The
+<a href="../../pro/mzassist-methods.html">mzassist method guide</a> covers reviewing, editing and running a method.</p>
+<h3 id="build-an-lc-batch">Set up the analysis in mzwizard<a class="headerlink" href="#build-an-lc-batch" title="Permanent link">&para;</a></h3>
+<ol>
+<li><a href="../../getting_started.html">Install mzmine and sign in</a>. Open <strong>mzwizard → Processing wizard</strong>.
+   In <strong>Data</strong>, select the study injections you chose for the test. Use the supported native
+   file or acquisition directory for your instrument. If you need to convert to mzML, retain
+   MS1 and MS/MS scans, precursor information and retention times. Check the <a href="../../data_conversion.html">file format
+   and conversion options</a>.</li>
+<li>Select your <strong>Sample introduction</strong> and <strong>Mass spectrometer</strong> presets. Set <strong>Ion mode</strong>
+   to the polarity you want to analyze. Prepare separate positive and negative runs for a
+   polarity-switching file. Leave <strong>Ion mobility</strong> off unless your acquisition measured it.</li>
+<li>Choose <strong>Workflow → DDA</strong> or <strong>Workflow → DIA</strong> and enable
+   <a href="../../wizard.html#annotate-lipids"><strong>Annotation → Annotate lipids</strong></a>. For DIA, the
+   <a href="../../wizard.html#dia"><strong>DIA pseudo MS2 algorithm</strong></a> defaults to <strong>Auto</strong>. Choose
+   <strong>RT correlation</strong> to set the minimum correlation and number of correlated points yourself.</li>
+<li>Click <strong>Create batch</strong> and review the <strong>Lipid Annotation</strong> step. The wizard starts with all
+   lipid classes selected and chains of 4 to 26 carbons. The plasma batch is narrower, with
+   10 classes and 12 to 26 carbons per chain. Reduce the classes and chain range to those
+   plausible in your samples, as described in <a href="#follow-a-feature-through-the-batch">Check the processing settings</a>.</li>
+</ol>
+<h3 id="estimate-the-peak-detection-settings">When should I use Estimate or Optimize?<a class="headerlink" href="#estimate-the-peak-detection-settings" title="Permanent link">&para;</a></h3>
+<p>Use <strong>Estimate</strong> for a starting method. From one LC file it can estimate quantities such as
+peak width, minimum consecutive scans, minimum feature height and scan-to-scan <em>m/z</em> tolerance.
+With the absolute-intensity detector, it estimates MS1 noise from the intensities at which
+isotope signals fade into noise in that file.
+With features shared by at least two files it can also estimate sample-to-sample <em>m/z</em> and
+retention-time tolerances. Click <strong>Estimate</strong> in the wizard or ask mzassist to run it and
+show which values changed. The wizard derives starting MS2 settings from MS1. Check that the
+MS2 noise threshold retains weak diagnostic ions and that the fragment tolerance covers their
+measured mass errors. The <a href="../../module_docs/wizard_optimizer/wizard_estimate.html#estimated-parameters">estimation reference</a>
+explains how the values are obtained.</p>
+<p>Use <strong>Optimize</strong> when you have a specific processing problem and at least three comparable
+LC files. For example, if a QC peak shifts in retention time and falls into different rows
+across injections, ask mzassist to compare retention-time alignment settings or select
+<strong>Inter sample RT tolerance</strong> under <strong>Optimize</strong> in the wizard.
+The optimizer starts from a data-based estimate and runs trials with different settings.
+Its default score rewards consistent isotope ratios across injections. Repeat injections
+of a pooled QC work well for this comparison. You can also use similar study samples
+acquired with the same method. Apply a candidate and check that the peak now aligns in
+the lipidomics batch. The trials skip lipid annotation. Check the fragments in the
+completed test run to assess the lipid assignment. The
+<a href="../../module_docs/wizard_optimizer/wizard_optimize.html#parameters-to-optimize">optimizer guide</a>
+lists the settings and scoring options.</p>
+<p><strong>Where does a blank fit?</strong> A blank lets you check whether a peak also occurs in the
+background. Both Estimate and Optimize can run on study samples alone. The wizard
+<a href="../../module_docs/wizard_optimizer/wizard_estimate.html#representative-files">chooses files for tuning by filename</a>.
+For example, with two sample injections and one blank selected, it uses all three.
+In that case, estimate settings on the two samples, then include the blank when you
+process them together. With three QC injections recognized by filename and a blank,
+the wizard uses the three QCs for tuning.</p>
+<p>Estimate or optimize before making custom batch edits. Estimation replaces the selected
+files’ MS1 mass lists, and applying either the estimates or an optimizer candidate resets
+the wizard’s <strong>Customization</strong> step.</p>
+<h3 id="follow-a-feature-through-the-batch">Check the processing settings<a class="headerlink" href="#follow-a-feature-through-the-batch" title="Permanent link">&para;</a></h3>
+<p>Review the batch preview with mzassist, or click <strong>Create batch</strong> in mzwizard. To change
+a step with mzassist, ask it to open the batch in mzmine. Select the step and click <strong>Setup</strong>.
+Under <strong>Import MS data</strong>, confirm that the batch includes the test injections and any blank
+you want to use for the background comparison.</p>
+<p>If you loaded the plasma batch as a starting point, check <strong>Import MS data → Advanced import
+→ Scan filters</strong>. Its <code>FTMS*</code> filter keeps the high-resolution scans in the example. Clear
+<strong>Scan definition</strong> to include other scan descriptions and check the polarity and MS levels
+you intend to process. Choose noise levels, peak widths and mass tolerances from your own data.</p>
+<p>Use the table to choose the starting settings and to find the step to revisit if a peak or
+fragment is lost in the test run.</p>
+<table>
+<thead>
+<tr>
+<th>Batch step</th>
+<th>What to check on your test files</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Import MS data → Advanced import</strong></td>
+<td>Check scan levels and polarity. Set MS1 and MS2 noise separately so weak reproducible peaks and diagnostic fragments survive mass detection. In the <a href="../../visualization_modules/raw_data_overview/raw_data_overview.html">raw data overview</a>, inspect the spectrum and enable <strong>Show mass list</strong> to see which ions survived.</td>
+</tr>
+<tr>
+<td><strong>Chromatogram builder</strong>, <strong>Smoothing</strong>, and <strong>Local minimum feature resolver</strong></td>
+<td>Open extracted-ion chromatograms of standards or representative peaks. Make sure a narrow peak has enough scans to meet the minimum scan count. Check that the <em>m/z</em> window covers the measured drift and that smoothing preserves separate peak apices.</td>
+</tr>
+<tr>
+<td><strong>MS/MS scan pairing</strong> for DDA</td>
+<td>Compare the recorded precursor <em>m/z</em> with the feature <em>m/z</em> to check the pairing tolerance. <strong>Use feature edges</strong> limits pairing to scans acquired within the peak boundaries. Inspect the isolation window for nearby precursors that could contribute fragments.</td>
+</tr>
+<tr>
+<td><strong>DIA pseudo MS2 builder</strong> for DIA</td>
+<td>Check which <a href="../../module_docs/filter_diams2/dia_pseudo_ms2_builder.html#algorithm">algorithm</a> applies to your data. For <strong>RT correlation</strong>, compare the minimum points with the number of scans that sampled the window across a typical peak. Use a standard or familiar lipid to check that the correlation threshold retains diagnostic fragments that follow the precursor peak and excludes traces that peak elsewhere.</td>
+</tr>
+<tr>
+<td><strong>Lipid Annotation</strong></td>
+<td>Choose the separation under <strong>Lipid analysis type</strong>, such as reversed phase or HILIC. Select <strong>Lipid classes</strong> and click <strong>Show</strong> beside <strong>Side chain parameters</strong> to set chain lengths and double bond equivalents. Use <strong>Advanced → Ions to ignore</strong> to exclude adducts incompatible with your polarity and mobile-phase additives. Every checked ion type is excluded. Wizard-built batches save every ion type as checked, so clear the list before you enable <strong>Advanced</strong>, then check only the adducts to exclude.</td>
+</tr>
+<tr>
+<td><strong>Lipid Annotation → Search for lipid class specific fragments in MS/MS spectra</strong></td>
+<td>Enable the search and click <strong>Show</strong> to configure the fragment tolerance and which spectra to search. Leave <strong>Keep unconfirmed annotations</strong> off for assignments that require fragment evidence. Set MS1 and MS2 tolerances from mass errors measured at each level. See the <a href="../../module_docs/id_lipid_annotation/lipid-annotation.html#configure-a-search">Lipid Annotation settings reference</a> for the search options.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="check-a-pilot-before-processing-the-full-study">Run the test files and inspect the result<a class="headerlink" href="#check-a-pilot-before-processing-the-full-study" title="Permanent link">&para;</a></h3>
+<p>When the batch contains your test files and lipid settings, ask mzassist to run the reviewed
+method. If you have the queue open in <strong>Batch mode</strong>, click <strong>Save</strong> to keep that version as a
+<code>.mzbatch</code> file and <strong>OK</strong> to run it. When processing finishes, open the resulting list in <strong>Feature lists</strong>
+or ask mzassist to open it and help you inspect a row.</p>
+<h4 id="verify-a-lipid-annotation">Verify a lipid annotation<a class="headerlink" href="#verify-a-lipid-annotation" title="Permanent link">&para;</a></h4>
+<ol>
+<li><strong>Find the peak.</strong> Pick a standard or familiar lipid with an expected precursor <em>m/z</em> and retention time.
+   If you have no standard, choose an annotated row with a clear peak and use its <em>m/z</em> and
+   retention time to locate the signal in the raw data.
+   In <strong>MS data files</strong>, double-click the raw file to open <strong>Raw data overview</strong>. Select
+   <strong>Show XIC</strong> and enter a mass range around the expected <em>m/z</em> to display its extracted-ion
+   chromatogram. Find the peak at the expected retention time, then look for the corresponding
+   <em>m/z</em> and retention time in the feature list.
+   If the raw peak is missing from the list, use the
+   <a href="../optimization/workflow_optimization.html#determine-which-step-to-optimize">workflow optimization guide</a>
+   to find where it disappears.</li>
+<li><strong>Check which fragments belong to it.</strong> For DDA, right-click the row and choose
+   <strong>Show → Most intense MS/MS</strong> to see whether it has a paired scan. Compare the scan time
+   with the feature’s peak boundaries and check the isolation window for nearby precursors.
+   If the row has no paired scan, check whether the instrument fragmented that precursor
+   during the peak before changing the pairing settings.
+   For DIA, right-click the row and choose <strong>Show → Show Pseudo Spectrum</strong> to compare each
+   diagnostic fragment trace with the precursor peak. Co-eluting lipids can contribute
+   fragments to the same window. See the <a href="../../module_docs/filter_diams2/dia_pseudo_ms2_builder.html#visualization">DIA spectrum view</a>
+   for details.</li>
+<li><strong>Choose the structural detail you can report.</strong> If the row has a lipid annotation, right-click the list in <strong>Feature lists</strong> and choose
+   <strong>Show lipid dashboard</strong>. Select the row in the table and read the annotation and adduct in
+   <strong>Lipid annotation quality</strong>. In <strong>Matched lipid signals</strong>, check whether the highlighted
+   peaks establish the class or also support individual chains. For a row with an assigned
+   spectrum but no lipid name, check the candidate classes and adducts, then use the
+   <a href="#few-lipid-annotations">cutoff example</a> to see how score filtering affects retained results.
+   To review more rows, follow the <a href="../../visualization_modules/lipid_annotation_qc_dashboard/lipid_annotation_qc_dashboard.html#typical-review-workflow">dashboard review workflow</a>.</li>
+</ol>
+<h4 id="run-the-full-study">Decide whether to use the method on more files<a class="headerlink" href="#run-the-full-study" title="Permanent link">&para;</a></h4>
+<p>With repeat injections, inspect the chromatograms for the same lipid. Its measured peaks
+should fall in the same aligned row. If you included a blank, compare its signal at that
+<em>m/z</em> and retention time with the sample signal before attributing the peak to your sample.
+If processing splits a peak, pairs the wrong spectrum or filters out a fragment visible in
+the raw spectrum, adjust the relevant step and rerun the same files to see whether it fixes
+that problem. For an alignment problem, use the measured differences between injections
+to check the <a href="../lcmsworkflow/lcms-workflow.html#feature-alignment">alignment tolerances</a>.</p>
+<p>Once the settings preserve the peaks and fragment evidence you inspected, save the
+<a href="../batch_processing/batch-processing.html#recreating-a-batch-from-processed-results">batch that produced the result</a>.
+For a single file, continue reviewing lipids in that table. For a larger study acquired with
+the same method, ask mzassist to use the verified settings with the complete set of files and
+show you the batch. To reuse the saved batch yourself, open <strong>Project → Batch mode</strong>, load it
+and select the complete set in <strong>Import MS data → Setup</strong>. Include the test injections when
+aligning the study together. Check the files, alignment step and lipid settings, run the
+batch, and locate the checked feature in the resulting table. Repeat the small test when
+the acquisition method changes.</p>
+<details class="example">
+<summary>Why run each polarity separately?</summary>
+<p>The <strong>Chromatogram builder</strong> builds features from MS1 scans of the polarity selected in
+its scan filter. The plasma batch selects positive scans, so a negative-mode feature list
+needs a second run. <strong>Lipid Annotation</strong> only matches each row to candidate ions of the
+row's polarity. Positive and negative ions form different adducts, are checked against
+different fragmentation rules, and depend on different mobile-phase additives. A separate
+run per polarity lets you set <strong>Advanced → Ions to ignore</strong> for that polarity, for example
+to keep either formate or acetate adducts in negative mode, and review each list on its own.</p>
+<p>We also ran the plasma batch settings on a polarity-switching Q Exactive HF file.
+To repeat the test, find <code>raw/Lipidomics/1-1.raw</code> in the
+<a href="https://massive.ucsd.edu/ProteoSAFe/dataset_files.jsp?task=4e56eb11276f4e9b9a80552b50b5c986">MassIVE MSV000084187 file list</a>.
+All 7,465 scans passed the <code>FTMS*</code> import filter, including 627 MS1 surveys of each polarity.
+With the builder set to positive, mzmine returned 255 rows with positive-ion lipid matches.
+A separate run selecting negative polarity at import and in the builder returned
+93 rows with negative-ion matches. That negative run excluded no ion types, so formate and
+acetate adducts were both searched. Because they differ by CH₂, the same mass difference as one
+chain carbon, the <a href="../../module_docs/id_lipid_annotation/lipid-annotation.html#ions-to-ignore">Lipid Annotation page</a>
+warns that this combination can produce false positives. Treat the 93 rows as unreviewed
+candidates, and check the adducts and spectra for each run before reporting them.</p>
+</details>
+<h3 id="other-acquisition-types">Other acquisition types<a class="headerlink" href="#other-acquisition-types" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>Direct infusion or flow injection with DDA.</strong> Select <strong>Direct</strong> or <strong>Flow inject</strong> under
+  <strong>Sample introduction</strong>, choose <strong>Workflow → DDA</strong> and enable <strong>Annotation → Annotate lipids</strong>. The
+  lipid analysis type is <strong>Direct infusion</strong>. Check the precursor, adduct and diagnostic
+  fragments. These data have no chromatographic elution order for the dashboard to score.</li>
+<li><strong>Imaging.</strong> Follow the <a href="../imagingworkflow/imaging-workflow.html">imaging workflow</a> to build
+  features. The imaging wizard starts with a mass-only lipid search. If MS/MS spectra have
+  been assigned to image features, enable the fragment search in <strong>Lipid Annotation</strong> to
+  review that evidence.</li>
+<li><strong>Targeted MRM.</strong> Follow the <a href="../mrmworkflow/mrm-workflow.html">MRM workflow</a> to group the
+  acquired precursor–product transitions and select quantifiers. A headgroup transition may
+  be shared by several chain compositions. Interpret the transitions acquired for the target.</li>
+<li><strong>MS1-only features.</strong> A <a href="../../module_docs/id_lipid_annotation/lipid-annotation.html#configure-a-search">mass-only lipid search</a>
+  can return unconfirmed candidates. Report them as such. Resolving individual chains from
+  fragment ions requires an MS/MS measurement.</li>
+</ul>
+<h2 id="few-lipid-annotations">Why did I get fewer lipid annotations than I expected?<a class="headerlink" href="#few-lipid-annotations" title="Permanent link">&para;</a></h2>
+<p>In the plasma example, lowering <strong>Minimum overall quality score</strong> from <strong>60% to 50%</strong>
+increased the number of features with a lipid annotation from <strong>270 to 313</strong>. Both runs
+detected the same <strong>2,836 features</strong>, and the same <strong>1,100</strong> had assigned MS/MS spectra.
+The cutoff determines which candidate annotations mzmine keeps. To choose a cutoff for
+your data, inspect the fragment evidence for candidates that appear when you lower it.</p>
+<details class="example">
+<summary>Reproduce the cutoff test in mzmine 4.11</summary>
+<p>Run the <a href="#get-the-raw-file-and-batch">plasma example</a> at 60%. In a fresh project, load
+the same batch and select the same RAW file. In <strong>Lipid Annotation → Setup</strong>, change
+<strong>Minimum overall quality score [%]</strong> to <strong>50%</strong>. Keep the fragment search enabled and
+<strong>Keep unconfirmed annotations</strong> off. Run the batch. Open the dashboard for each result
+using the <a href="#review-the-two-lipids">dashboard steps</a> and compare the totals under
+<strong>Summary filters → Count mode → Rows</strong>.</p>
+<p>Row <strong>4272</strong> (<em>m/z</em> 958.87890, 29.633 min) is present in both feature lists. Its proposed
+<code>TG 18:1_18:2_22:0</code> scores <strong>57%</strong>, so the lipid name appears only in the 50% result.
+Enter <strong>4272</strong> in the dashboard’s <strong>ID</strong> filter. Right-click that row and choose
+<strong>Show → Matched lipid signals</strong> to inspect the three chain losses in HCD scan <strong>5442</strong>.</p>
+</details>
+<p>When comparing counts across programs, check whether both require MS/MS evidence and
+report lipids at the same structural level.</p>
+<p>If expected chromatographic peaks are missing from the feature table itself, use the
+<a href="../optimization/workflow_optimization.html#determine-which-step-to-optimize">workflow optimization guide</a>
+to find the processing step where they disappear.</p>
+<h2 id="inspect-the-settings-used-in-the-example">Inspect the settings used in the example<a class="headerlink" href="#inspect-the-settings-used-in-the-example" title="Permanent link">&para;</a></h2>
+<p>In <strong>Project → Batch mode</strong>, select a step and click <strong>Setup</strong>. The import filter keeps
+668 survey scans and 2,672 HCD scans, leaving out 2,672 lower-resolution CID scans. Check
+the scan definitions and analyzers in your own file before applying any scan filter.</p>
+<table>
+<thead>
+<tr>
+<th>Batch step</th>
+<th>Setting in the plasma batch</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Import MS data → Advanced import</strong></td>
+<td>Under <strong>Scan filters</strong>, <strong>Scan definition</strong> is <code>FTMS*</code>. <strong>MS1 detector</strong> and <strong>MS2 detector</strong> both use <strong>Auto</strong>, with noise levels of 2,000 and 100 respectively.</td>
+</tr>
+<tr>
+<td><strong>Chromatogram builder</strong> and <strong>Smoothing</strong></td>
+<td>Select positive MS1. Require 3 consecutive scans at 5,000 intensity and a peak height of 30,000. The scan-to-scan tolerance is 0.003 Da or 7 ppm. Smooth with a 5-scan Savitzky–Golay window.</td>
+</tr>
+<tr>
+<td><strong>Local minimum feature resolver → MS/MS scan pairing</strong></td>
+<td>Resolve peaks with at least 3 scans and a height of 30,000. Pair within the feature edges using a precursor tolerance of 0.01 Da or 10 ppm.</td>
+</tr>
+<tr>
+<td><strong>¹³C isotope filter</strong> and <strong>Isotopic peaks finder</strong></td>
+<td>Keep <strong>Never remove feature with MS2</strong> enabled. The finder records the isotope envelope on the retained feature.</td>
+</tr>
+<tr>
+<td><strong>Lipid Annotation</strong></td>
+<td>Choose <strong>LC-MS (reversed phase)</strong>. The batch searches 10 lipid classes, with 12–26 carbons and 0–6 double bond equivalents per chain. Odd chains are allowed.</td>
+</tr>
+<tr>
+<td><strong>Lipid Annotation → Search for lipid class specific fragments in MS/MS spectra</strong></td>
+<td>Enable the search. Select <strong>Input scans → All scans</strong> and leave <strong>Keep unconfirmed annotations</strong> off. Use 0.005 Da or 5 ppm for MS1, 0.005 Da or 10 ppm for MS/MS, and a minimum overall quality score of 60%.</td>
+</tr>
+</tbody>
+</table>
+<p><a href="nist-plasma-lipid-settings.png"><img alt="Lipid Annotation setup showing TG and PC subclasses, the precursor tolerance and the enabled MS/MS search." src="nist-plasma-lipid-settings.png" /></a></p>
+<p>In <strong>Project → Batch mode</strong>, select <strong>Lipid Annotation</strong> and choose <strong>Setup</strong> to open this dialog.
+Check that <strong>TG Triacylglycerols</strong> and <strong>PC Diacylglycerophosphocholines</strong> are selected, the MS1
+tolerance is <strong>0.005 Da or 5 ppm</strong>, and the MS/MS fragment search is enabled. Expand the list below
+to see all ten selected classes.</p>
+<details class="note">
+<summary>Which ten lipid classes are selected?</summary>
+<p>The batch includes DG, TG, diacyl PC, alkylacyl PC, LPC, PE, LPE, ceramides
+(N-acylsphingosines and N-acylsphinganines), sphingomyelins and cholesterol esters.
+For the two examples, the relevant selections are <strong>TG Triacylglycerols</strong> and
+<strong>PC Diacylglycerophosphocholines</strong>. See the <a href="../../module_docs/id_lipid_annotation/lipid-annotation.html#configure-a-search">Lipid Annotation setup</a>
+for class selection, adduct exclusions and the settings that control which matches are retained.</p>
+</details>
+
+
+
+
+
+
+
+  
+    
+  
+  
+
+
+  <aside class="md-source-file">
+    
+      
+  <span class="md-source-file__fact">
+    <span class="md-icon" title="Last update">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1zM12.5 7v5.2l4 2.4-1 1L11 13V7zM11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2z"/></svg>
+    </span>
+    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-datetime" title="December 7, 2026 11:10:19 UTC">December 7, 2026 11:10:19</span>
+  </span>
+
+    
+    
+    
+      
+  
+  <span class="md-source-file__fact">
+    <span class="md-icon" title="Contributors">
+      
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 5.5A3.5 3.5 0 0 1 15.5 9a3.5 3.5 0 0 1-3.5 3.5A3.5 3.5 0 0 1 8.5 9 3.5 3.5 0 0 1 12 5.5M5 8c.56 0 1.08.15 1.53.42-.15 1.43.27 2.85 1.13 3.96C7.16 13.34 6.16 14 5 14a3 3 0 0 1-3-3 3 3 0 0 1 3-3m14 0a3 3 0 0 1 3 3 3 3 0 0 1-3 3c-1.16 0-2.16-.66-2.66-1.62a5.54 5.54 0 0 0 1.13-3.96c.45-.27.97-.42 1.53-.42M5.5 18.25c0-2.07 2.91-3.75 6.5-3.75s6.5 1.68 6.5 3.75V20h-13zM0 20v-1.5c0-1.39 1.89-2.56 4.45-2.9-.59.68-.95 1.62-.95 2.65V20zm24 0h-3.5v-1.75c0-1.03-.36-1.97-.95-2.65 2.56.34 4.45 1.51 4.45 2.9z"/></svg>
+      
+    </span>
+    <nav>
+      
+        <a href="mailto:jonas.luebke@mzio.io">Jonas Lübke</a>, 
+        <a href="mailto:docs-review@localhost">Local docs review</a>
+    </nav>
+  </span>
+
+    
+    
+  </aside>
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+    <div class="md-copyright__highlight">
+      This documentation is licensed under the MIT License (MIT).
+    </div>
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": [], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": {"alias": true, "default": "latest", "provider": "mike"}}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+        <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+      
+    
+  </body>
+</html>

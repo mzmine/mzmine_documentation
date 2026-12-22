@@ -6785,6 +6785,34 @@
   
   
     <li class="md-nav__item">
+      <a href="workflows/lipidomics/lc-msms-lipidomics.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    LC-MS/MS lipidomics
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="workflows/imsworkflow/ion-mobility-data-processing-workflow.html" class="md-nav__link">
         
   
@@ -8886,7 +8914,7 @@ for <a href="terminology/ion-mobility-terminology.html#accumulations-mobility-sc
 <a href="module_docs/lc-ms_featdet/featdet_adap_chromatogram_builder/adap-chromatogram-builder.html">Chromatogram builder</a>,
 <a href="module_docs/featdet_resolver_local_minimum/local-minimum-resolver.html">Local minimum feature resolver (RT dimension)</a>,
 <a href="module_docs/featdet_resolver_local_minimum/local-minimum-resolver.html">Local minimum feature resolver (IMS dimension)</a>,
-DIA MS2 grouping (todo documentation),
+<a href="module_docs/filter_diams2/dia_pseudo_ms2_builder.html">DIA pseudo MS2 builder</a>,
 <a href="module_docs/norm_rt_calibration/norm_rt_calibration.html">RT Calibration</a></p>
 <h4 id="scan-to-scan-mz-tolerance">Scan-to-scan m/z tolerance<a class="headerlink" href="#scan-to-scan-mz-tolerance" title="Permanent link">&para;</a></h4>
 <p>Relative and absolute m/z tolerance. Always applies the maximum tolerance based on the m/z this
@@ -8901,7 +8929,7 @@ accuracy between scans in the same raw data file.</p>
 <a href="module_docs/id_lipid_annotation/lipid-annotation.html">Lipid annotation (MS2)</a>,
 <a href="module_docs/id_mzatlas_library_search/mzatlas.html">Spectral library search</a>,
 <a href="module_docs/group_spectral_net/molecular_networking.html">Spectral/ Molecular Networking</a>,
-DIA MS2 grouping (todo documentation)</p>
+<a href="module_docs/filter_diams2/dia_pseudo_ms2_builder.html">DIA pseudo MS2 builder</a></p>
 <h4 id="feature-to-feature-mz-tolerance">Feature-to-feature m/z tolerance<a class="headerlink" href="#feature-to-feature-mz-tolerance" title="Permanent link">&para;</a></h4>
 <p>Relative and absolute m/z tolerance. Always applies the maximum tolerance based on the m/z this
 means that smaller and higher values are stronger affected by the absolute and relative tolerance,
@@ -8956,7 +8984,22 @@ maximum of an absolute and relative value.</p>
 </li>
 </ul>
 <h4 id="annotate-lipids">Annotate lipids<a class="headerlink" href="#annotate-lipids" title="Permanent link">&para;</a></h4>
-<p>Select if you want to annotate lipids. Lipid database scope can be defined in the <a href="module_docs/id_lipid_annotation/lipid-annotation.html">Lipid annotation</a>.</p>
+<p>For LC lipidomics, choose <strong>DDA</strong> or <strong>DIA</strong> under <strong>Workflow</strong> according to how the
+instrument acquired the fragment spectra. Enable <strong>Annotate lipids</strong> under <strong>Annotation</strong>.
+Select <strong>Create batch</strong>, then open <strong>Lipid Annotation</strong> in the queue to <a href="module_docs/id_lipid_annotation/lipid-annotation.html#configure-a-search">configure the
+lipid search</a>.
+Set the lipid classes, chain ranges, adduct exclusions and fragment search for your acquisition.</p>
+<p>The wizard's lipid step starts broad. It selects <strong>all</strong> lipid classes and allows chains of 4 to
+26 carbons with 0 to 6 double bond equivalents. The MS1 tolerance comes from
+<a href="#sample-to-sample-mz-tolerance">Sample-to-sample m/z tolerance</a> (for QTOF presets, its absolute
+value with 5 ppm), and the MS2 tolerance from <a href="#scan-to-scan-mz-tolerance">Scan-to-scan m/z tolerance</a>.
+<strong>Lipid analysis type</strong> follows the <strong>Sample introduction</strong> preset, and the fragment search uses
+<strong>Input scans → All scans</strong>. The supplied plasma example batch is narrower: 10 classes and 12 to
+26 carbons per chain. Under <strong>Advanced</strong>, the generated step lists every ion type in <strong>Ions to
+ignore</strong>. If you enable <strong>Advanced</strong>, clear that list first and select only the adducts you want
+to exclude. Otherwise every ion type is excluded and no lipid is annotated.</p>
+<p>Use the <a href="workflows/lipidomics/lc-msms-lipidomics.html#using-your-own-data">LC-MS/MS lipidomics guide</a>
+to set up a batch with mzassist or in the wizard and check a lipid assignment on your own files.</p>
 <h4 id="spectral-library-files">Spectral library files<a class="headerlink" href="#spectral-library-files" title="Permanent link">&para;</a></h4>
 <p>Select all spectral libraries to import and use during spectral library matching to annotate
 compounds in the final aligned feature list. See
@@ -8988,10 +9031,11 @@ parameters.</p>
 <p>The data-dependent acquisition workflow is the default non target workflow. We recommend to also use
 this workflow for targeted analysis and combine it with the <a href="module_docs/id_prec_local_cmpd_db/local-cmpd-db-search.html">Local compound database search</a> or <a href="module_docs/id_mzatlas_library_search/mzatlas.html">Spectral library search</a> annotation modules.</p>
 <h4 id="dia">DIA<a class="headerlink" href="#dia" title="Permanent link">&para;</a></h4>
-<p>The data-independent acquisition workflow can process any type of MSe, broad band CID, or all ion
-fragmentation experiments. <strong>DIA pseudo MS2 algorithm</strong> selects how MS2 fragments are paired with
-MS1 features in the
-<a href="module_docs/filter_diams2/dia_pseudo_ms2_builder.html">DIA pseudo MS2 builder</a>:</p>
+<p>The data-independent acquisition workflow processes MSe, broadband CID and all-ion fragmentation
+experiments, as well as windowed DIA. Choose <strong>DIA</strong> with an HPLC, UHPLC or HILIC preset.
+Before alignment, the <a href="module_docs/filter_diams2/dia_pseudo_ms2_builder.html">DIA pseudo MS2 builder</a>
+assembles a pseudo MS/MS spectrum for each feature. <strong>DIA pseudo MS2 algorithm</strong> determines
+how mzmine pairs fragments with MS1 features.</p>
 <ul>
 <li><strong>Auto</strong> <em>(default)</em> — selects the algorithm and its correlation settings per file, see
   <a href="module_docs/filter_diams2/dia_pseudo_ms2_builder.html#auto-recommended">Auto</a>. Files without DIA data are
@@ -9080,7 +9124,7 @@ even better results. There are two ways to optimize the wizard workflow.</p>
 </ol>
 <p>A step-by-step approach is detailed in the 
 <a href="workflows/optimization/workflow_optimization.html">workflow optimization guide</a>.</p>
-<p><span class='git-page-authors git-authors'><a href="mailto:ansgar.korf@mzio.io">Ansgar Korf</a>, <a href="mailto:jonas.luebke@mzio.io">Jonas Lübke</a>, <a href="mailto:rschmid1789@gmail.com">Robin Schmid</a>, <a href="mailto:steffen.heuckeroth@gmx.de">Steffen Heuckeroth</a>, <a href="mailto:steffen.heuckeroth@mzio.io">Steffen Heuckeroth</a>, <a href="mailto:corinna.brungs@wwu.de">corinnabrungs</a></span></p>
+<p><span class='git-page-authors git-authors'><a href="mailto:ansgar.korf@mzio.io">Ansgar Korf</a>, <a href="mailto:jonas.luebke@mzio.io">Jonas Lübke</a>, <a href="mailto:docs-review@localhost">Local docs review</a>, <a href="mailto:rschmid1789@gmail.com">Robin Schmid</a>, <a href="mailto:steffen.heuckeroth@gmx.de">Steffen Heuckeroth</a>, <a href="mailto:steffen.heuckeroth@mzio.io">Steffen Heuckeroth</a>, <a href="mailto:corinna.brungs@wwu.de">corinnabrungs</a></span></p>
 
 
 
@@ -9119,6 +9163,7 @@ even better results. There are two ways to optimize the wizard workflow.</p>
       
         <a href="mailto:ansgar.korf@mzio.io">Ansgar Korf</a>, 
         <a href="mailto:jonas.luebke@mzio.io">Jonas Lübke</a>, 
+        <a href="mailto:docs-review@localhost">Local docs review</a>, 
         <a href="mailto:rschmid1789@gmail.com">Robin Schmid</a>, 
         <a href="mailto:steffen.heuckeroth@gmx.de">Steffen Heuckeroth</a>, 
         <a href="mailto:steffen.heuckeroth@mzio.io">Steffen Heuckeroth</a>, 
