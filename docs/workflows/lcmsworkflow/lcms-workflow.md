@@ -13,6 +13,10 @@ The workflow proposed herein is intended as a general pipeline for untargeted LC
 The magenta steps only refer to ion mobility data processing and are omitted here.
 
 
+The [LC-MS/MS lipidomics guide](../lipidomics/lc-msms-lipidomics.md) follows a plasma sample
+from raw data to two lipid annotations and shows how to prepare a DDA or DIA batch for your
+own samples.
+
 ## Raw data processing
 The raw data processing consists of essentially two steps: [Data import](../../module_docs/io/data-import.md#ms-data) and [Mass detection](../../module_docs/featdet_mass_detection/mass-detection.md)
   
@@ -55,6 +59,9 @@ Feature alignment enables alignment of corresponding features across all samples
 This module aligns detected peaks in different samples through a match score. The score is calculated based on the mass
 and retention time of each peak and ranges of tolerance stipulated in the parameter setup dialog.
 For more information, see the [join aligner](../../module_docs/align_join_aligner/join_aligner.md) module. 
+
+If you also imaged tissue from the same specimen, [compare the LC feature and its fragment
+spectrum with the ion image](../imagingworkflow/lc-msms-ion-images.md).
 
 ## Gap-filling 
 Absence of features in some samples can either reflect the truth - the metabolite is absent in the given sample, or it can be due to data preprocessing.To account for  this, gap filling is applied as the next step.

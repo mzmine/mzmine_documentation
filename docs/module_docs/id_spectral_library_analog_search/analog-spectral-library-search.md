@@ -11,7 +11,7 @@ library search**
 The analog spectral library search compares feature list rows against imported spectral libraries
 with similarity algorithms that can detect structurally related compounds even when the precursor
 m/z differs from the library entry. It is intended as a complement to the regular
-[spectral library search](../id_spectral_library_search/spectral_library_search.md): direct precursor-mass matches are skipped so
+[spectral library search](../id_mzatlas_library_search/mzatlas.md): direct precursor-mass matches are skipped so
 the result list focuses on analog or modification-aware candidates.
 
 The module searches selected feature lists, uses MS/MS fragment spectra from each row, and stores
@@ -27,8 +27,9 @@ and compound identifiers separate from regular spectral-library annotations.
 
 !!! tip
 
-    Use the regular spectral library search first when you want identity-style matches within a
-    narrow precursor m/z tolerance. Use analog spectral library search when you want to find related
+    Use the regular [spectral library search](../id_mzatlas_library_search/mzatlas.md) first when
+    you want identity-style matches within a narrow precursor m/z tolerance, also against mzatlas
+    databases such as NIST. Use analog spectral library search when you want to find related
     library compounds across precursor mass shifts.
 
 ## Recommended citations
@@ -65,7 +66,8 @@ Select the feature list rows to search. Rows without suitable fragment spectra a
 #### **Spectral libraries**
 
 Select the imported spectral libraries to search. The library import options and supported file
-formats are described in the [spectral library search documentation](../id_spectral_library_search/spectral_library_search.md).
+formats are described in [supported spectral libraries](../io_spectral_library_import/supported_spectral_libraries.md).
+mzatlas databases are not searched by this module.
 
 #### **Algorithm**
 

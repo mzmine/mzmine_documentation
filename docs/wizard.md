@@ -198,7 +198,7 @@ Influences batch steps:
 [Chromatogram builder](module_docs/lc-ms_featdet/featdet_adap_chromatogram_builder/adap-chromatogram-builder.md),
 [Local minimum feature resolver (RT dimension)](module_docs/featdet_resolver_local_minimum/local-minimum-resolver.md),
 [Local minimum feature resolver (IMS dimension)](module_docs/featdet_resolver_local_minimum/local-minimum-resolver.md),
-DIA MS2 grouping (todo documentation),
+[DIA pseudo MS2 builder](module_docs/filter_diams2/dia_pseudo_ms2_builder.md),
 [RT Calibration](module_docs/norm_rt_calibration/norm_rt_calibration.md)
 
 #### Scan-to-scan m/z tolerance
@@ -214,9 +214,9 @@ Influences batch steps:
 [Chromatogram builder](module_docs/lc-ms_featdet/featdet_adap_chromatogram_builder/adap-chromatogram-builder.md),
 [Gap filling](module_docs/gapfill_peak_finder/gap-filling.md),
 [Lipid annotation (MS2)](module_docs/id_lipid_annotation/lipid-annotation.md),
-[Spectral library search](module_docs/id_spectral_library_search/spectral_library_search.md),
+[Spectral library search](module_docs/id_mzatlas_library_search/mzatlas.md),
 [Spectral/ Molecular Networking](module_docs/group_spectral_net/molecular_networking.md),
-DIA MS2 grouping (todo documentation)
+[DIA pseudo MS2 builder](module_docs/filter_diams2/dia_pseudo_ms2_builder.md)
 
 #### Feature-to-feature m/z tolerance
 
@@ -287,15 +287,35 @@ Influences batch steps:
     - Select data types present in local compound database
 
 #### Annotate lipids
-Select if you want to annotate lipids. Lipid database scope can be defined in the [Lipid annotation](module_docs/id_lipid_annotation/lipid-annotation.md).
+
+For LC lipidomics, choose **DDA** or **DIA** under **Workflow** according to how the
+instrument acquired the fragment spectra. Enable **Annotate lipids** under **Annotation**.
+Select **Create batch**, then open **Lipid Annotation** in the queue to [configure the
+lipid search](module_docs/id_lipid_annotation/lipid-annotation.md#configure-a-search).
+Set the lipid classes, chain ranges, adduct exclusions and fragment search for your acquisition.
+
+The wizard's lipid step starts broad. It selects **all** lipid classes and allows chains of 4 to
+26 carbons with 0 to 6 double bond equivalents. The MS1 tolerance comes from
+[Sample-to-sample m/z tolerance](#sample-to-sample-mz-tolerance) (for QTOF presets, its absolute
+value with 5 ppm), and the MS2 tolerance from [Scan-to-scan m/z tolerance](#scan-to-scan-mz-tolerance).
+**Lipid analysis type** follows the **Sample introduction** preset, and the fragment search uses
+**Input scans → All scans**. The supplied plasma example batch is narrower: 10 classes and 12 to
+26 carbons per chain. Under **Advanced**, the generated step lists every ion type in **Ions to
+ignore**. If you enable **Advanced**, clear that list first and select only the adducts you want
+to exclude. Otherwise every ion type is excluded and no lipid is annotated.
+
+Use the [LC-MS/MS lipidomics guide](workflows/lipidomics/lc-msms-lipidomics.md#using-your-own-data)
+to set up a batch with mzassist or in the wizard and check a lipid assignment on your own files.
 
 #### Spectral library files
 
 Select all spectral libraries to import and use during spectral library matching to annotate
-compounds in the final aligned feature list.
+compounds in the final aligned feature list. See
+[supported spectral libraries](module_docs/io_spectral_library_import/supported_spectral_libraries.md)
+for the supported formats and downloads of open libraries.
 
 Influences batch steps:
-[Spectral library search](module_docs/id_spectral_library_search/spectral_library_search.md)
+[Spectral library search](module_docs/id_mzatlas_library_search/mzatlas.md)
 
 Influences batch steps:
 [Local compound database](module_docs/id_prec_local_cmpd_db/local-cmpd-db-search.md)
@@ -324,14 +344,15 @@ parameters.
 #### DDA
 
 The data-dependent acquisition workflow is the default non target workflow. We recommend to also use
-this workflow for targeted analysis and combine it with the [Local compound database search](module_docs/id_prec_local_cmpd_db/local-cmpd-db-search.md) or [Spectral library search](module_docs/id_spectral_library_search/spectral_library_search.md) annotation modules.
+this workflow for targeted analysis and combine it with the [Local compound database search](module_docs/id_prec_local_cmpd_db/local-cmpd-db-search.md) or [Spectral library search](module_docs/id_mzatlas_library_search/mzatlas.md) annotation modules.
 
 #### DIA
 
-The data-independent acquisition workflow can process any type of MSe, broad band CID, or all ion
-fragmentation experiments. **DIA pseudo MS2 algorithm** selects how MS2 fragments are paired with
-MS1 features in the
-[DIA pseudo MS2 builder](module_docs/filter_diams2/dia_pseudo_ms2_builder.md):
+The data-independent acquisition workflow processes MSe, broadband CID and all-ion fragmentation
+experiments, as well as windowed DIA. Choose **DIA** with an HPLC, UHPLC or HILIC preset.
+Before alignment, the [DIA pseudo MS2 builder](module_docs/filter_diams2/dia_pseudo_ms2_builder.md)
+assembles a pseudo MS/MS spectrum for each feature. **DIA pseudo MS2 algorithm** determines
+how mzmine pairs fragments with MS1 features.
 
 - **Auto** _(default)_ — selects the algorithm and its correlation settings per file, see
   [Auto](module_docs/filter_diams2/dia_pseudo_ms2_builder.md#auto-recommended). Files without DIA data are
