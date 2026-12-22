@@ -2,9 +2,9 @@
 
 :material-menu-open: **mzassist → Set up mzassist**
 
-mzassist connects mzmine to Claude Desktop or a supported OpenAI desktop application on the same
-computer. After installing and opening mzmine, choose **mzassist → Set up mzassist** from its menu
-to install the connection and workflow plugin.
+To connect mzmine to your desktop assistant, follow the instructions for
+[Claude Desktop](#claude-desktop), [ChatGPT desktop / Work / Codex](#chatgpt-desktop-or-codex),
+or the [GitHub Copilot app](#github-copilot) (experimental).
 
 ## Before you begin
 
@@ -78,11 +78,59 @@ not offer local plugin installation, check its version and your organization's s
 continuing. Follow the setup instructions for the application you are actually using.
 See also [OpenAI's plugin installation guide](https://learn.chatgpt.com/docs/plugins).
 
+## GitHub Copilot app (experimental) {#github-copilot}
+
+Install the [GitHub Copilot desktop app](https://docs.github.com/en/copilot/get-started/quickstart-copilot-app)
+on the computer running mzmine and sign in with your GitHub account. These steps do not apply
+to Microsoft 365 Copilot.
+
+The app can use the [same local tools and skills as Copilot CLI](https://docs.github.com/en/copilot/how-tos/github-copilot-app/customize-github-copilot-app).
+On macOS, Copilot CLI recognized all three workflow skills and successfully queried the
+mzmine knowledge pack. The full connection to mzmine through the desktop app remains unverified.
+
+1. In mzmine, open **mzassist → Set up mzassist** and click **Show plugin ZIP** to open the
+   folder containing all mzassist packages. The button appears only when **AI application**
+   is set to **Claude Desktop** (the default).
+2. Extract the `mzassist-plugin-openai` ZIP for your computer into a dedicated folder such as
+   `Documents/mzassist`. It includes the connector, the mzmine knowledge pack and the workflow
+   skills. Keep all extracted files together, including the hidden `.mcp.json` file.
+
+    - Windows x64 — `mzassist-plugin-openai-windows-x86_64.zip`
+    - macOS on Apple silicon — `mzassist-plugin-openai-darwin-aarch64.zip`
+
+3. Open the extracted folder containing `server`, `knowledge` and `skills`. Create a folder
+   named `.github` alongside them. Copy the entire `skills` folder into `.github`, leaving
+   the original in place.
+
+    If Finder prevents you from creating `.github` on macOS,
+    [open Terminal in the extracted folder](https://support.apple.com/guide/terminal/open-new-terminal-windows-and-tabs-trmlb20c7888/mac)
+    and run `mkdir -p .github && cp -R skills .github/` to perform this step.
+
+    ```text
+    mzassist/
+    ├── .github/
+    │   └── skills/
+    │       ├── ask-mzmine/
+    │       ├── build-mzmine-workflow/
+    │       └── evaluate-mzmine-results/
+    ├── .mcp.json
+    ├── knowledge/
+    ├── server/
+    └── skills/
+    ```
+
+4. In the GitHub Copilot app, [start a session](https://docs.github.com/en/copilot/how-tos/github-copilot-app/agent-sessions).
+   Under **Start session in**, choose **Open local folder** and select the folder containing
+   `server`, `knowledge` and `.mcp.json`. Set **Environment** to **This computer**.
+5. If Copilot asks for approval, check that the folder and the `mzmine-mcp` connector come
+   from the ZIP you extracted. [Check the connection](#check-the-connection) in that session.
+   Open the same folder for future mzassist sessions.
+
 ## Check the connection
 
 The local connection is on by default. In mzmine, open **mzassist → Agent activity**; if it was
 disconnected, click **Enable local connection** in that tab.
-In a new assistant chat, ask:
+Send this message in a new chat or in the local Copilot session you just opened.
 
 > Connect to mzmine and tell me which instance you connected to. Do not start an analysis yet.
 
@@ -102,6 +150,9 @@ Install the newer mzmine release from
 Keep the connector and plugin from the same release.
 For Claude, update both the connector and the plugin. Restart the assistant and start a new chat
 so it loads the updated tools and instructions.
+
+For GitHub Copilot, [repeat the setup](#github-copilot) in a new folder. Open that folder
+in Copilot for subsequent sessions.
 
 If your project is already open, save it before updating. Check the connection again after the
 update; an earlier sharing decision or workflow review may no longer apply.
