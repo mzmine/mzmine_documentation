@@ -228,6 +228,7 @@ nav:
       - mzatlas databases: module_docs/tools_mzatlas_databases/mzatlas_databases.md
       - Spectral library to feature list: module_docs/tools_spectral_library_to_feature_list/spectral_library_to_feature_list.md
       - Save current batch: module_docs/batch_autosave/autosave_batch.md
+      - Reporting: module_docs/tools_reporting/reporting.md
       - Estimate parameters (wizard): module_docs/wizard_optimizer/wizard_estimate.md
       - Optimize parameters (wizard): module_docs/wizard_optimizer/wizard_optimize.md
 
