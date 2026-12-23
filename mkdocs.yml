@@ -221,7 +221,9 @@ nav:
           - Detect features and view ion images: workflows/imagingworkflow/imaging-workflow.md
           - Match LC-MS/MS features to ion images: workflows/imagingworkflow/lc-msms-ion-images.md
 
-      - Batch processing: workflows/batch_processing/batch-processing.md
+      - Batch processing:
+          - Create and reuse a batch: workflows/batch_processing/batch-processing.md
+          - Run a batch on a Linux cluster with Slurm: workflows/batch_processing/linux-cluster-batch.md
       - Library generation: workflows/librarygeneration/library_generation.md
       - SIMSEF: workflows/simsef/simsef_workflow.md
       - MRM workflow: workflows/mrmworkflow/mrm-workflow.md
